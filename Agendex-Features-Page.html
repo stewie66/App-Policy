@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>document.documentElement.classList.add('js')</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agendex — a paper-style diary for iPhone, iPad and Mac</title>
+  <meta name="description" content="Agendex brings your appointments, anniversaries and to-dos together in a paper-style diary, with a year planner, a four-week busy view, to-dos that follow you to today, and printable pages.">
+  <meta property="og:title" content="Agendex — a paper-style diary">
+  <meta property="og:description" content="Day, week, busy and year views, anniversaries with ages, to-dos that carry forward, and printable planners.">
+  <meta property="og:image" content="https://stewie66.github.io/App-Policy/agendex/images/week.jpg">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --background: #f5f5fa;
+      --surface: #ffffff;
+      --surface-2: #eef4f3;
+      --text: #20202a;
+      --secondary: #626273;
+      --accent: #0b6b63;
+      --accent-soft: rgba(11, 107, 99, 0.12);
+      --warm: #e07a2e;
+      --violet: #7b5cc4;
+      --border: #dedee9;
+      --shadow: 0 24px 60px -24px rgba(20, 30, 40, 0.35);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #17171c; --surface: #22222a; --surface-2: #1d2a29; --text: #f0f0f5;
+        --secondary: #bbbbca; --accent: #74d6c9; --accent-soft: rgba(116, 214, 201, 0.14);
+        --border: #41414d; --shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.7);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body { margin: 0; background: var(--background); color: var(--text); }
+    a { color: var(--accent); text-underline-offset: 0.18em; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+    img { max-width: 100%; height: auto; display: block; }
+    .skip-link { position: absolute; top: 8px; left: 8px; transform: translateY(-200%); padding: 8px 16px; background: var(--surface); z-index: 10; }
+    .skip-link:focus { transform: none; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+    /* Header */
+    .site-header { position: sticky; top: 0; z-index: 5; backdrop-filter: saturate(180%) blur(16px); -webkit-backdrop-filter: saturate(180%) blur(16px);
+      background: color-mix(in srgb, var(--background) 78%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent); }
+    .site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-top: 12px; padding-bottom: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 1.15rem; font-weight: 700; letter-spacing: -0.03em; color: var(--text); text-decoration: none; }
+    .brand-mark { width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(140deg, #0b6b63, #3a9e8f); display: grid; place-items: center; color: #fff; font-size: 0.8rem; font-weight: 800; }
+    nav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+    nav a { padding: 6px 0; text-decoration: none; font-weight: 500; }
+    nav a[aria-current="page"] { font-weight: 700; color: var(--text); }
+
+    /* Hero */
+    .hero { padding: 72px 0 40px; overflow: hidden; }
+    .hero .wrap { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr); gap: 48px; align-items: center; }
+    .eyebrow { display: inline-block; padding: 4px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: 0.85rem; margin-bottom: 16px; }
+    h1 { margin: 0 0 18px; font-size: clamp(2.3rem, 5.5vw, 3.6rem); line-height: 1.05; letter-spacing: -0.045em; }
+    h1 .accent { background: linear-gradient(100deg, var(--accent), #3a9e8f 55%, var(--warm)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lede { font-size: 1.2rem; color: var(--secondary); margin: 0 0 28px; max-width: 32ch; }
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; font-weight: 600; text-decoration: none; border: 1px solid transparent; }
+    .button.primary { background: var(--accent); color: #fff; }
+    @media (prefers-color-scheme: dark) { .button.primary { color: #0e1f1d; } }
+    .button.secondary { border-color: var(--border); color: var(--text); background: var(--surface); }
+    .platforms { margin-top: 22px; color: var(--secondary); font-size: 0.92rem; }
+    .device { position: relative; border-radius: 28px; padding: 12px; background: linear-gradient(160deg, #2c2c33, #0f0f12); box-shadow: var(--shadow); }
+    .device img { border-radius: 18px; }
+    .hero .device { transform: perspective(1600px) rotateY(-9deg) rotateX(3deg); transition: transform 0.6s cubic-bezier(.2,.8,.2,1); }
+    .hero .device:hover { transform: perspective(1600px) rotateY(-3deg) rotateX(1deg); }
+    @media (prefers-reduced-motion: reduce) { .hero .device, .hero .device:hover { transform: none; } }
+    .floating-chip { position: absolute; padding: 8px 14px; border-radius: 14px; background: var(--surface); color: var(--text); box-shadow: var(--shadow); font-size: 0.85rem; font-weight: 600; display: flex; gap: 8px; align-items: center; }
+    .floating-chip .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .chip-a { left: -22px; top: 18%; }
+    .chip-b { right: -16px; bottom: 14%; }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    .section-head { max-width: 720px; margin-bottom: 32px; }
+    h2 { margin: 0 0 10px; font-size: clamp(1.7rem, 3.6vw, 2.4rem); line-height: 1.15; letter-spacing: -0.035em; }
+    .section-head p { margin: 0; color: var(--secondary); font-size: 1.08rem; }
+
+    /* Feature showcase (tabs) */
+    .showcase { display: grid; grid-template-columns: minmax(260px, 0.8fr) minmax(0, 1.7fr); gap: 32px; align-items: start; }
+    .showcase > *, .hero .wrap > *, .band > *, .prints > * { min-width: 0; }
+    .tablist { display: flex; flex-direction: column; gap: 6px; }
+    .tab { text-align: left; width: 100%; font: inherit; color: var(--text); background: transparent; border: 1px solid transparent; border-radius: 16px; padding: 14px 16px; cursor: pointer; display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: start; transition: background 0.2s, border-color 0.2s; }
+    .tab:hover { background: var(--surface); }
+    .tab[aria-selected="true"] { background: var(--surface); border-color: var(--border); box-shadow: 0 10px 30px -18px rgba(0,0,0,.4); }
+    .tab .icon { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+    .tab .icon svg { width: 20px; height: 20px; }
+    .tab strong { display: block; font-size: 1rem; }
+    .tab span.sub { display: block; color: var(--secondary); font-size: 0.88rem; line-height: 1.4; margin-top: 2px; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 20px; box-shadow: var(--shadow); }
+    .panel[hidden] { display: none; }
+    .panel figure { margin: 0; }
+    .panel .shot { border-radius: 14px; border: 1px solid var(--border); cursor: zoom-in; animation: fade 0.45s ease; }
+    .panel .shot.phone { max-height: 560px; width: auto; margin: 0 auto; }
+    .panel h3 { margin: 18px 4px 6px; font-size: 1.3rem; letter-spacing: -0.02em; }
+    .panel ul { margin: 0 4px; padding-left: 20px; color: var(--secondary); }
+    .panel li + li { margin-top: 6px; }
+    .panel li strong { color: var(--text); }
+    @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .panel .shot { animation: none; } }
+
+    /* Feature grid */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 16px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 22px; }
+    .card h3 { margin: 12px 0 6px; font-size: 1.08rem; letter-spacing: -0.01em; }
+    .card p { margin: 0; color: var(--secondary); font-size: 0.95rem; }
+    .card .icon { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+    .card .icon svg { width: 22px; height: 22px; }
+
+    /* Gallery */
+    .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 18px; }
+    .gallery button { all: unset; cursor: zoom-in; display: block; border-radius: 18px; overflow: hidden; background: var(--surface); border: 1px solid var(--border); transition: transform 0.25s, box-shadow 0.25s; }
+    .gallery button:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .gallery button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .gallery img { aspect-ratio: 4 / 3; object-fit: cover; object-position: top; width: 100%; }
+    .gallery .caption { padding: 12px 16px 14px; font-weight: 600; font-size: 0.95rem; }
+    .gallery .caption span { display: block; font-weight: 400; color: var(--secondary); font-size: 0.85rem; }
+
+    /* Prints */
+    .prints { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .print-button { all: unset; display: block; width: 100%; cursor: zoom-in; border-radius: 6px; }
+    .print-button:focus-visible { outline: 3px solid var(--accent); outline-offset: 6px; }
+    .paper { display: block; background: #fff; border-radius: 6px; padding: 10px; box-shadow: var(--shadow); transform: rotate(-1.2deg); transition: transform 0.4s; }
+    .paper.tilt-right { transform: rotate(1.2deg); }
+    .print-button:hover .paper { transform: rotate(0) scale(1.015); }
+    @media (prefers-reduced-motion: reduce) { .paper, .paper.tilt-right, .print-button:hover .paper { transform: none; } }
+    .print-caption { margin-top: 14px; color: var(--secondary); font-size: 0.95rem; text-align: center; }
+
+    /* Privacy band */
+    .band { background: linear-gradient(135deg, #0b6b63, #12584f 60%, #1d3f4a); color: #f2fbf9; border-radius: 28px; padding: 40px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: center; }
+    .band h2 { color: #fff; }
+    .band p { color: #d5ece8; margin: 0; }
+    .band ul { margin: 0; padding-left: 20px; color: #e7f6f3; }
+    .band li + li { margin-top: 6px; }
+
+    footer { padding: 40px 0 56px; color: var(--secondary); font-size: 0.9rem; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; border-top: 1px solid var(--border); padding-top: 24px; }
+
+    /* Lightbox */
+    dialog.lightbox { border: 0; padding: 0; background: transparent; max-width: min(96vw, 1600px); max-height: 94vh; }
+    dialog.lightbox::backdrop { background: rgba(8, 10, 14, 0.82); backdrop-filter: blur(4px); }
+    dialog.lightbox img { max-height: 86vh; width: auto; margin: 0 auto; border-radius: 12px; }
+    dialog.lightbox p { color: #e6e6ee; text-align: center; margin: 12px 0 0; }
+    dialog.lightbox .close { position: fixed; top: 16px; right: 20px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,.16); color: #fff; font-size: 1.4rem; cursor: pointer; }
+
+    /* Reveal on scroll */
+    .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .js .reveal.visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } }
+
+    @media (max-width: 900px) {
+      .hero .wrap, .showcase, .band, .prints { grid-template-columns: 1fr; }
+      .hero { padding-top: 40px; }
+      .hero .device { transform: none; }
+      .chip-a, .chip-b { display: none; }
+      .tablist { flex-direction: row; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+      .tab { min-width: 230px; scroll-snap-align: start; }
+      .band { padding: 28px; }
+      .wrap { padding: 0 16px; }
+      section { padding: 44px 0; }
+      nav { gap: 4px 14px; font-size: 0.95rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">Ax</span>Agendex</a>
+      <nav aria-label="Agendex pages">
+        <a href="https://stewie66.github.io/App-Policy/Agendex-Features-Page.html" aria-current="page">Features</a>
+        <a href="https://stewie66.github.io/App-Policy/Agendex-Support-Page.html">Support</a>
+        <a href="https://stewie66.github.io/App-Policy/Agendex-Privacy-Page.html">Privacy policy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="hero" id="top">
+      <div class="wrap">
+        <div>
+          <span class="eyebrow">Diary · Year planner · To-dos</span>
+          <h1>Your whole year, <span class="accent">on one page.</span></h1>
+          <p class="lede">Agendex is a paper-style diary for your appointments, birthdays and to-dos. Plan the week, see the year at a glance, and print it when you want it on the fridge.</p>
+          <div class="cta">
+            <a class="button primary" href="#features">See what’s new</a>
+            <a class="button secondary" href="https://stewie66.github.io/App-Policy/Agendex-Support-Page.html">Get support</a>
+          </div>
+          <p class="platforms">For iPhone, iPad and Mac. Works with your Apple calendars, or keeps everything on your device.</p>
+        </div>
+        <div style="position: relative">
+          <div class="device">
+            <img src="agendex/images/week.jpg" width="1600" height="1200" alt="Agendex Week view on iPad, showing a week of appointments with tag icons, a pencilled-in client call in italics and a crossed-out errand.">
+          </div>
+          <div class="floating-chip chip-a" aria-hidden="true"><span class="dot" style="background: var(--warm)"></span>Mum’s birthday · 75th</div>
+          <div class="floating-chip chip-b" aria-hidden="true"><span class="dot" style="background: var(--violet)"></span>Coffee with Priya · <em>pencilled in</em></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2>New in Agendex 1.1</h2>
+          <p>Eight ways Agendex works more like the diary you’d keep by hand. Choose a feature to see it.</p>
+        </div>
+        <div class="showcase reveal">
+          <div class="tablist" role="tablist" aria-label="New features" aria-orientation="vertical">
+            <button class="tab" role="tab" id="tab-codes" aria-controls="panel-codes" aria-selected="true">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 13h2M14 13h2M8 17h2"/></svg></span>
+              <span><strong>Year planner codes</strong><span class="sub">Mark days with a letter or symbol</span></span>
+            </button>
+            <button class="tab" role="tab" id="tab-busy" aria-controls="panel-busy" aria-selected="false" tabindex="-1">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/><path d="M7 6h5M10 12h8M5 18h4" stroke-width="4"/></svg></span>
+              <span><strong>Busy view</strong><span class="sub">Four weeks of free time at a glance</span></span>
+            </button>
+            <button class="tab" role="tab" id="tab-todos" aria-controls="panel-todos" aria-selected="false" tabindex="-1">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="7" r="2"/><circle cx="6" cy="17" r="2"/><path d="M11 7h9M11 17h9"/></svg></span>
+              <span><strong>To-dos that follow you</strong><span class="sub">Early warnings and carry-forward</span></span>
+            </button>
+            <button class="tab" role="tab" id="tab-cross" aria-controls="panel-cross" aria-selected="false" tabindex="-1">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h16"/><path d="M7 7c1.5-2 8-2 9.5 0M8 17c1.5 2 7.5 2 9 0"/></svg></span>
+              <span><strong>Cross out, don’t delete</strong><span class="sub">Keep a record of what you did</span></span>
+            </button>
+            <button class="tab" role="tab" id="tab-anniv" aria-controls="panel-anniv" aria-selected="false" tabindex="-1">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M12 9v12M3 13h18M12 9c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/></svg></span>
+              <span><strong>Ages and anniversaries</strong><span class="sub">“75th” beside every birthday</span></span>
+            </button>
+            <button class="tab" role="tab" id="tab-repeat" aria-controls="panel-repeat" aria-selected="false" tabindex="-1">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg></span>
+              <span><strong>Repeats, alerts, pencil</strong><span class="sub">Every other Tuesday, 2 days before</span></span>
+            </button>
+            <button class="tab" role="tab" id="tab-find" aria-controls="panel-find" aria-selected="false" tabindex="-1">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.5-4.5"/></svg></span>
+              <span><strong>Find with filters</strong><span class="sub">Search events and to-dos together</span></span>
+            </button>
+            <button class="tab" role="tab" id="tab-print" aria-controls="panel-print" aria-selected="false" tabindex="-1">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg></span>
+              <span><strong>Print and PDF</strong><span class="sub">Day, week, or the whole year</span></span>
+            </button>
+          </div>
+
+          <div>
+            <div class="panel" role="tabpanel" id="panel-codes" aria-labelledby="tab-codes">
+              <figure><img class="shot" src="agendex/images/yeargrid.jpg" width="1600" height="1200" loading="lazy" alt="The year grid with months down and days across. Days show small codes: a briefcase for work, a plane for travel, H for holidays and a gift for birthdays."></figure>
+              <h3>See the shape of your year</h3>
+              <ul>
+                <li>Give any tag a <strong>code</strong> — a single letter like <strong>H</strong> or a symbol like a plane — and every day with that tag shows it in the Planner.</li>
+                <li>Shading shows how busy each day is, so holidays, trips and crunch weeks stand out from across the room.</li>
+                <li>Show every code, just one tag’s, or none. Touch and hold a day to peek at its events without leaving the year.</li>
+              </ul>
+            </div>
+            <div class="panel" role="tabpanel" id="panel-busy" aria-labelledby="tab-busy" hidden>
+              <figure><img class="shot" src="agendex/images/busy.jpg" width="1600" height="1200" loading="lazy" alt="The Busy view: four weeks of days as rows, with booked time shaded across working hours, overlaps darker and tentative time dashed."></figure>
+              <h3>Find a free slot in seconds</h3>
+              <ul>
+                <li>Four weeks, one row per day, with booked time shaded across your <strong>working hours</strong>, the daytime, or all 24 hours.</li>
+                <li>Darker shading shows double-booking; dashed outlines show plans that aren’t confirmed yet.</li>
+                <li>Tap any free time to book it on the spot, or tap busy time to open that day.</li>
+              </ul>
+            </div>
+            <div class="panel" role="tabpanel" id="panel-todos" aria-labelledby="tab-todos" hidden>
+              <figure><img class="shot" src="agendex/images/today.jpg" width="1600" height="1200" loading="lazy" alt="Today's Day page with a to-do checklist: an overdue expense report in red, a to-do appearing early, an undated to-do, and two completed to-dos struck through."></figure>
+              <h3>To-dos that turn up when you need them</h3>
+              <ul>
+                <li>Give a to-do a <strong>warning</strong> and it starts appearing on your Day pages days before it’s due.</li>
+                <li>Miss it, and it <strong>moves forward to today</strong> — in red — until it’s done.</li>
+                <li>Ticked-off to-dos stay on the day you finished them, struck through, so each page becomes a record of your day. Sort by priority, date or title, and reinstate anything you ticked by mistake.</li>
+              </ul>
+            </div>
+            <div class="panel" role="tabpanel" id="panel-cross" aria-labelledby="tab-cross" hidden>
+              <figure><img class="shot" src="agendex/images/todos.jpg" width="1600" height="1200" loading="lazy" alt="The To-dos list with warning days shown under each to-do, and a Completed section of struck-through to-dos ready to reinstate."></figure>
+              <h3>Done, but not forgotten</h3>
+              <ul>
+                <li><strong>Cross out</strong> an appointment that’s done or cancelled. It stays in your diary, struck through, and its alerts go quiet.</li>
+                <li>Changed your mind? <strong>Reinstate</strong> it and its alerts come back.</li>
+                <li>Find can hide crossed-out entries, show only them, or include them — and printouts can leave them out.</li>
+              </ul>
+            </div>
+            <div class="panel" role="tabpanel" id="panel-anniv" aria-labelledby="tab-anniv" hidden>
+              <figure><img class="shot" src="agendex/images/anniversaries.jpg" width="1600" height="1200" loading="lazy" alt="Anniversaries by month, with labels such as Mum's birthday (1951 · 75th), Ella's birthday (9th) and Company founded (2009)."></figure>
+              <h3>Never miss a milestone</h3>
+              <ul>
+                <li>Add the year a birthday or anniversary began and Agendex shows the <strong>age</strong>, the <strong>year</strong>, or both — everywhere it appears.</li>
+                <li>Dates that fall on a weekday, like the <strong>last Friday in August</strong>, repeat correctly every year.</li>
+              </ul>
+            </div>
+            <div class="panel" role="tabpanel" id="panel-repeat" aria-labelledby="tab-repeat" hidden>
+              <figure><img class="shot phone" src="agendex/images/editor.jpg" width="659" height="1200" loading="lazy" alt="The event editor on iPhone: a weekly repeat on Monday and Thursday, two alerts, and the Pencilled In switch turned on."></figure>
+              <h3>Your schedule, exactly</h3>
+              <ul>
+                <li><strong>Repeats</strong> every few days, weeks, months or years, on the weekdays you choose, on “the last Thursday”, until a date or a set number of times.</li>
+                <li>Up to five <strong>alerts</strong> per event, including “2 days before at 9:00”.</li>
+                <li><strong>Pencil in</strong> plans that aren’t confirmed — they show in italics until you’re sure.</li>
+              </ul>
+            </div>
+            <div class="panel" role="tabpanel" id="panel-find" aria-labelledby="tab-find" hidden>
+              <figure><img class="shot" src="agendex/images/find.jpg" width="1600" height="1200" loading="lazy" alt="Find showing results for lunch, with filters for tag, calendar, crossed-out entries, repeating events, alerts, pencilled-in events and to-dos."></figure>
+              <h3>Find anything, fast</h3>
+              <ul>
+                <li>Search the titles and notes of <strong>events and to-dos</strong> together.</li>
+                <li>Narrow by tag, calendar, repeating, with alerts, pencilled in or crossed out — filters even work without any words.</li>
+              </ul>
+            </div>
+            <div class="panel" role="tabpanel" id="panel-print" aria-labelledby="tab-print" hidden>
+              <figure><img class="shot" src="agendex/images/print.jpg" width="1600" height="1200" loading="lazy" alt="The Print sheet with layout, date range, and options to include crossed-out entries, to-dos and a single tag."></figure>
+              <h3>On paper, when you want it</h3>
+              <ul>
+                <li>Print or save a PDF <strong>day by day</strong>, a <strong>week per page</strong> with room for notes, or a <strong>year planner</strong> with your codes.</li>
+                <li>Choose the dates, leave out crossed-out entries, or print just one tag. A4 or US Letter to suit your region.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="printouts">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2>Made for the fridge door</h2>
+          <p>Real printouts from Agendex — select either to see it full size.</p>
+        </div>
+        <div class="prints reveal">
+          <div>
+            <button class="print-button" data-full="agendex/images/print-week.jpg" data-caption="Week per Page printout">
+              <span class="paper"><img src="agendex/images/print-week.jpg" width="1800" height="1271" loading="lazy" alt="A printed week: Monday to Sunday in boxes with times, tag symbols, and a notes box."></span>
+            </button>
+            <p class="print-caption">Week per Page</p>
+          </div>
+          <div>
+            <button class="print-button" data-full="agendex/images/print-year.jpg" data-caption="Year Planner printout">
+              <span class="paper tilt-right"><img src="agendex/images/print-year.jpg" width="1800" height="1271" loading="lazy" alt="A printed year planner with months down, days across, busy-day shading and tag codes."></span>
+            </button>
+            <p class="print-caption">Year Planner</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="everything">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2>Everything in one diary</h2>
+          <p>The essentials that make Agendex feel like paper, with the conveniences of your Apple devices.</p>
+        </div>
+        <div class="grid reveal">
+          <div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v15M4 5h16v15H4z"/></svg></div><h3>Two-page Day spread</h3><p>On iPad, Mac and iPhone Duo, your day opens like a book and pages curl as you turn them.</p></div>
+          <div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M3 10h18M3 15h18"/></svg></div><h3>Week at a glance</h3><p>A desk-diary spread for the whole week, with swipe-to-turn pages.</p></div>
+          <div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10M7 12h10M7 17h6"/><path d="M3 3h18v18H3z"/></svg></div><h3>Tags and colours</h3><p>Label events, colour them by tag, and filter your diary to just what matters.</p></div>
+          <div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg></div><h3>Meeting invitations</h3><p>Invite people by email and accept or decline invitations — no account needed.</p></div>
+          <div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div><h3>Private by design</h3><p>No account and no servers. Keep your diary on your device, or use your Apple calendars.</p></div>
+          <div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg></div><h3>Backups you control</h3><p>Complete backups and exports as standard calendar files, with repeats, tags and alerts intact.</p></div>
+          <div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="18" height="8" rx="2"/></svg></div><h3>Home Screen widgets</h3><p>Agenda, Anniversaries, To-dos and Due Today, right on your iPhone and iPad.</p></div>
+          <div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h3>A real Mac app</h3><p>Sidebar, menus and keyboard shortcuts, including ⌘P to print and ⌘F to find.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2>Take a closer look</h2>
+          <p>Select any screen to see it full size.</p>
+        </div>
+        <div class="gallery reveal">
+          <button data-full="agendex/images/day.jpg" data-caption="A two-page Day with that day’s to-dos"><img src="agendex/images/day.jpg" width="1600" height="1200" loading="lazy" alt="A two-page Day spread with overlapping appointments side by side and a to-do checklist."><div class="caption">Day spread<span>Appointments and that day’s to-dos</span></div></button>
+          <button data-full="agendex/images/week.jpg" data-caption="Week view with tags, pencilled-in and crossed-out entries"><img src="agendex/images/week.jpg" width="1600" height="1200" loading="lazy" alt="Week view on iPad."><div class="caption">Week<span>Pencilled-in and crossed-out entries</span></div></button>
+          <button data-full="agendex/images/planner.jpg" data-caption="Planner month cards with tag codes"><img src="agendex/images/planner.jpg" width="1600" height="1200" loading="lazy" alt="Planner month cards with busy shading and tag codes under each day."><div class="caption">Planner<span>Month cards with codes</span></div></button>
+          <button data-full="agendex/images/busy.jpg" data-caption="Four weeks of busy time"><img src="agendex/images/busy.jpg" width="1600" height="1200" loading="lazy" alt="Busy view on iPad."><div class="caption">Busy<span>Four weeks of free time</span></div></button>
+          <button data-full="agendex/images/anniversaries.jpg" data-caption="Anniversaries with ages"><img src="agendex/images/anniversaries.jpg" width="1600" height="1200" loading="lazy" alt="Anniversaries view on iPad."><div class="caption">Anniversaries<span>Ages and years</span></div></button>
+          <button data-full="agendex/images/todos.jpg" data-caption="To-dos with warnings and completed items"><img src="agendex/images/todos.jpg" width="1600" height="1200" loading="lazy" alt="To-dos view on iPad."><div class="caption">To-dos<span>Warnings, sorting and reinstating</span></div></button>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="band reveal">
+          <div>
+            <h2>Your diary stays yours</h2>
+            <p>Agendex has no account and no server. Choose Local Storage to keep everything on your device, or Apple Calendar to use the calendars and reminders you already have.</p>
+          </div>
+          <ul>
+            <li>No sign-up, no tracking, no ads</li>
+            <li>Backups as standard calendar files</li>
+            <li>Tag colours and codes sync with your iCloud account</li>
+            <li><a href="https://stewie66.github.io/App-Policy/Agendex-Privacy-Page.html" style="color:#fff">Read the privacy policy</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Stewart Dunn · Agendex</span>
+      <span><a href="https://stewie66.github.io/App-Policy/Agendex-Support-Page.html">Support</a> · <a href="https://stewie66.github.io/App-Policy/Agendex-Privacy-Page.html">Privacy policy</a></span>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" aria-label="Screenshot">
+    <button class="close" aria-label="Close">×</button>
+    <img alt="">
+    <p></p>
+  </dialog>
+
+  <script>
+    // Feature tabs: click, or use the arrow keys, Home and End.
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+    function select(tab, focus) {
+      tabs.forEach(t => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', on);
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) tab.focus();
+    }
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(tab, false));
+      tab.addEventListener('keydown', e => {
+        const keys = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+        let next = null;
+        if (e.key in keys) next = tabs[(i + keys[e.key] + tabs.length) % tabs.length];
+        if (e.key === 'Home') next = tabs[0];
+        if (e.key === 'End') next = tabs[tabs.length - 1];
+        if (next) { e.preventDefault(); select(next, true); }
+      });
+    });
+
+    // Lightbox for screenshots and printouts.
+    const box = document.querySelector('dialog.lightbox');
+    const boxImg = box.querySelector('img');
+    const boxCaption = box.querySelector('p');
+    function open(src, caption, alt) {
+      boxImg.src = src; boxImg.alt = alt || caption || ''; boxCaption.textContent = caption || '';
+      box.showModal();
+    }
+    document.querySelectorAll('[data-full]').forEach(el => el.addEventListener('click', () =>
+      open(el.dataset.full, el.dataset.caption, el.querySelector('img')?.alt)));
+    document.querySelectorAll('.panel .shot').forEach(img => img.addEventListener('click', () =>
+      open(img.src, img.closest('.panel').querySelector('h3').textContent, img.alt)));
+    box.querySelector('.close').addEventListener('click', () => box.close());
+    box.addEventListener('click', e => { if (e.target === box) box.close(); });
+
+    // Gentle reveal as sections scroll into view; show everything if unsupported.
+    if (!('IntersectionObserver' in window)) document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+    }), { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
