@@ -111,6 +111,35 @@
     @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
     @media (prefers-reduced-motion: reduce) { .panel .shot { animation: none; } }
 
+
+    /* Device switcher */
+    .device-switch { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; margin-top: 18px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); }
+    .device-switch button { font: inherit; font-size: 0.9rem; font-weight: 600; color: var(--secondary); background: transparent; border: 0; border-radius: 999px; padding: 7px 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: background 0.2s, color 0.2s; }
+    .device-switch button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+    .device-switch button:hover { color: var(--text); }
+    .device-switch button[aria-checked="true"] { background: var(--accent); color: #fff; }
+    @media (prefers-color-scheme: dark) { .device-switch button[aria-checked="true"] { color: #0e1f1d; } }
+    .section-head .device-switch { margin-top: 20px; }
+    .hero .device-switch { flex-wrap: nowrap; }
+    .hero .device-switch button { padding: 7px 11px; font-size: 0.85rem; gap: 5px; }
+    .hero .device-switch button svg { width: 14px; height: 14px; }
+    .device-wrap.mac .floating-chip, .device-wrap.iphone .chip-a { display: none; }
+    .shot-note { margin: 10px 4px 0; color: var(--secondary); font-size: 0.85rem; text-align: center; }
+    .panel .shot.phone { max-height: 620px; width: auto; margin: 0 auto; }
+    .panel .shot.window { border: 0; filter: drop-shadow(0 16px 30px rgba(0,0,0,.25)); border-radius: 12px; }
+    .hero .device-wrap { position: relative; display: flex; justify-content: center; }
+    .device { transition: max-width 0.4s ease, border-radius 0.4s ease, padding 0.4s ease; width: 100%; }
+    .device img { transition: opacity 0.25s ease; }
+    .device.iphone { max-width: 300px; border-radius: 48px; padding: 10px; }
+    .device.iphone img { border-radius: 40px; }
+    .device.duo { border-radius: 26px; }
+    .device.duo::after { content: ""; position: absolute; top: 12px; bottom: 12px; left: 50%; width: 1px; background: rgba(0,0,0,.08); }
+    .device.mac { background: none; padding: 0; box-shadow: none; filter: drop-shadow(0 24px 40px rgba(20,30,40,.35)); }
+    .device.mac img { border-radius: 12px; }
+    .hero .device.iphone, .hero .device.mac { transform: none; }
+    .fading { opacity: 0 !important; }
+    @media (prefers-reduced-motion: reduce) { .device, .device img { transition: none; } }
+
     /* Feature grid */
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 16px; }
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 22px; }
@@ -119,14 +148,6 @@
     .card .icon { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
     .card .icon svg { width: 22px; height: 22px; }
 
-    /* Gallery */
-    .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 18px; }
-    .gallery button { all: unset; cursor: zoom-in; display: block; border-radius: 18px; overflow: hidden; background: var(--surface); border: 1px solid var(--border); transition: transform 0.25s, box-shadow 0.25s; }
-    .gallery button:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
-    .gallery button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-    .gallery img { aspect-ratio: 4 / 3; object-fit: cover; object-position: top; width: 100%; }
-    .gallery .caption { padding: 12px 16px 14px; font-weight: 600; font-size: 0.95rem; }
-    .gallery .caption span { display: block; font-weight: 400; color: var(--secondary); font-size: 0.85rem; }
 
     /* Prints */
     .prints { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
@@ -199,10 +220,16 @@
             <a class="button secondary" href="#features">See the features</a>
           </div>
           <p class="platforms">For iPhone, iPad and Mac. Works with your Apple calendars, or keeps everything on your device.</p>
+          <div class="device-switch" role="radiogroup" aria-label="Show screenshots for" id="switch-hero">
+            <button type="button" role="radio" data-device="ipad" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/></svg>iPad</button>
+            <button type="button" role="radio" data-device="iphone" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/></svg>iPhone</button>
+            <button type="button" role="radio" data-device="duo" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M12 5v14"/></svg>iPhone Duo</button>
+            <button type="button" role="radio" data-device="mac" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M1.5 19h21"/></svg>Mac</button>
+          </div>
         </div>
-        <div style="position: relative">
-          <div class="device">
-            <img src="agendex/images/week.jpg" width="1600" height="1200" alt="Agendex Week view on iPad, showing a week of appointments with tag icons, a pencilled-in client call in italics and a crossed-out errand.">
+        <div class="device-wrap">
+          <div class="device" data-frame>
+            <img data-shot="hero" src="agendex/images/ipad/week.jpg" width="1600" height="1200" alt="Agendex Week view showing a week of appointments with tag icons, a pencilled-in client call in italics and a crossed-out errand.">
           </div>
           <div class="floating-chip chip-a" aria-hidden="true"><span class="dot" style="background: var(--warm)"></span>Mum’s birthday · 75th</div>
           <div class="floating-chip chip-b" aria-hidden="true"><span class="dot" style="background: var(--violet)"></span>Coffee with Priya · <em>pencilled in</em></div>
@@ -214,7 +241,13 @@
       <div class="wrap">
         <div class="section-head reveal">
           <h2>Plan it your way</h2>
-          <p>Eight ways Agendex works more like the diary you’d keep by hand. Choose a feature to see it.</p>
+          <p>Eight ways Agendex works more like the diary you’d keep by hand. Choose a feature to see it, and a device to see it on.</p>
+          <div class="device-switch" role="radiogroup" aria-label="Show screenshots for" id="switch-features">
+            <button type="button" role="radio" data-device="ipad" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/></svg>iPad</button>
+            <button type="button" role="radio" data-device="iphone" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/></svg>iPhone</button>
+            <button type="button" role="radio" data-device="duo" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M12 5v14"/></svg>iPhone Duo</button>
+            <button type="button" role="radio" data-device="mac" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M1.5 19h21"/></svg>Mac</button>
+          </div>
         </div>
         <div class="showcase reveal">
           <div class="tablist" role="tablist" aria-label="New features" aria-orientation="vertical">
@@ -254,7 +287,7 @@
 
           <div>
             <div class="panel" role="tabpanel" id="panel-codes" aria-labelledby="tab-codes">
-              <figure><img class="shot" src="agendex/images/yeargrid.jpg" width="1600" height="1200" loading="lazy" alt="The year grid with months down and days across. Days show small codes: a briefcase for work, a plane for travel, H for holidays and a gift for birthdays."></figure>
+              <figure><img class="shot" data-shot="codes" src="agendex/images/ipad/yeargrid.jpg" width="1600" height="1200" loading="lazy" alt="The year grid with months down and days across. Days show small codes: a briefcase for work, a plane for travel, H for holidays and a gift for birthdays."><figcaption class="shot-note" hidden></figcaption></figure>
               <h3>See the shape of your year</h3>
               <ul>
                 <li>Give any tag a <strong>code</strong> — a single letter like <strong>H</strong> or a symbol like a plane — and every day with that tag shows it in the Planner.</li>
@@ -263,7 +296,7 @@
               </ul>
             </div>
             <div class="panel" role="tabpanel" id="panel-busy" aria-labelledby="tab-busy" hidden>
-              <figure><img class="shot" src="agendex/images/busy.jpg" width="1600" height="1200" loading="lazy" alt="The Busy view: four weeks of days as rows, with booked time shaded across working hours, overlaps darker and tentative time dashed."></figure>
+              <figure><img class="shot" data-shot="busy" src="agendex/images/ipad/busy.jpg" width="1600" height="1200" loading="lazy" alt="The Busy view: four weeks of days as rows, with booked time shaded across working hours, overlaps darker and tentative time dashed."><figcaption class="shot-note" hidden></figcaption></figure>
               <h3>Find a free slot in seconds</h3>
               <ul>
                 <li>Four weeks, one row per day, with booked time shaded across your <strong>working hours</strong>, the daytime, or all 24 hours.</li>
@@ -272,7 +305,7 @@
               </ul>
             </div>
             <div class="panel" role="tabpanel" id="panel-todos" aria-labelledby="tab-todos" hidden>
-              <figure><img class="shot" src="agendex/images/today.jpg" width="1600" height="1200" loading="lazy" alt="Today's Day page with a to-do checklist: an overdue expense report in red, a to-do appearing early, an undated to-do, and two completed to-dos struck through."></figure>
+              <figure><img class="shot" data-shot="todos" src="agendex/images/ipad/today.jpg" width="1600" height="1200" loading="lazy" alt="Today's Day page with a to-do checklist: an overdue expense report in red, a to-do appearing early, an undated to-do, and two completed to-dos struck through."><figcaption class="shot-note" hidden></figcaption></figure>
               <h3>To-dos that turn up when you need them</h3>
               <ul>
                 <li>Give a to-do a <strong>warning</strong> and it starts appearing on your Day pages days before it’s due.</li>
@@ -281,7 +314,7 @@
               </ul>
             </div>
             <div class="panel" role="tabpanel" id="panel-cross" aria-labelledby="tab-cross" hidden>
-              <figure><img class="shot" src="agendex/images/todos.jpg" width="1600" height="1200" loading="lazy" alt="The To-dos list with warning days shown under each to-do, and a Completed section of struck-through to-dos ready to reinstate."></figure>
+              <figure><img class="shot" data-shot="cross" src="agendex/images/ipad/todos.jpg" width="1600" height="1200" loading="lazy" alt="The To-dos list with warning days shown under each to-do, and a Completed section of struck-through to-dos ready to reinstate."><figcaption class="shot-note" hidden></figcaption></figure>
               <h3>Done, but not forgotten</h3>
               <ul>
                 <li><strong>Cross out</strong> an appointment that’s done or cancelled. It stays in your diary, struck through, and its alerts go quiet.</li>
@@ -290,7 +323,7 @@
               </ul>
             </div>
             <div class="panel" role="tabpanel" id="panel-anniv" aria-labelledby="tab-anniv" hidden>
-              <figure><img class="shot" src="agendex/images/anniversaries.jpg" width="1600" height="1200" loading="lazy" alt="Anniversaries by month, with labels such as Mum's birthday (1951 · 75th), Ella's birthday (9th) and Company founded (2009)."></figure>
+              <figure><img class="shot" data-shot="anniv" src="agendex/images/ipad/anniversaries.jpg" width="1600" height="1200" loading="lazy" alt="Anniversaries by month, with labels such as Mum's birthday (1951 · 75th), Ella's birthday (9th) and Company founded (2009)."><figcaption class="shot-note" hidden></figcaption></figure>
               <h3>Never miss a milestone</h3>
               <ul>
                 <li>Add the year a birthday or anniversary began and Agendex shows the <strong>age</strong>, the <strong>year</strong>, or both — everywhere it appears.</li>
@@ -298,7 +331,7 @@
               </ul>
             </div>
             <div class="panel" role="tabpanel" id="panel-repeat" aria-labelledby="tab-repeat" hidden>
-              <figure><img class="shot phone" src="agendex/images/editor.jpg" width="659" height="1200" loading="lazy" alt="The event editor on iPhone: a weekly repeat on Monday and Thursday, two alerts, and the Pencilled In switch turned on."></figure>
+              <figure><img class="shot" data-shot="repeat" src="agendex/images/duo/editor.jpg" width="1600" height="1125" loading="lazy" alt="The event editor with a monthly repeat on the last Friday, and an alert 15 minutes before."><figcaption class="shot-note" hidden></figcaption></figure>
               <h3>Your schedule, exactly</h3>
               <ul>
                 <li><strong>Repeats</strong> every few days, weeks, months or years, on the weekdays you choose, on “the last Thursday”, until a date or a set number of times.</li>
@@ -307,7 +340,7 @@
               </ul>
             </div>
             <div class="panel" role="tabpanel" id="panel-find" aria-labelledby="tab-find" hidden>
-              <figure><img class="shot" src="agendex/images/find.jpg" width="1600" height="1200" loading="lazy" alt="Find showing results for lunch, with filters for tag, calendar, crossed-out entries, repeating events, alerts, pencilled-in events and to-dos."></figure>
+              <figure><img class="shot" data-shot="find" src="agendex/images/ipad/find.jpg" width="1600" height="1200" loading="lazy" alt="Find showing results for lunch, with filters for tag, calendar, crossed-out entries, repeating events, alerts, pencilled-in events and to-dos."><figcaption class="shot-note" hidden></figcaption></figure>
               <h3>Find anything, fast</h3>
               <ul>
                 <li>Search the titles and notes of <strong>events and to-dos</strong> together.</li>
@@ -315,7 +348,7 @@
               </ul>
             </div>
             <div class="panel" role="tabpanel" id="panel-print" aria-labelledby="tab-print" hidden>
-              <figure><img class="shot" src="agendex/images/print.jpg" width="1600" height="1200" loading="lazy" alt="The Print sheet with layout, date range, and options to include crossed-out entries, to-dos and a single tag."></figure>
+              <figure><img class="shot" data-shot="print" src="agendex/images/ipad/print.jpg" width="1600" height="1200" loading="lazy" alt="The Print sheet with layout, date range, and options to include crossed-out entries, to-dos and a single tag."><figcaption class="shot-note" hidden></figcaption></figure>
               <h3>On paper, when you want it</h3>
               <ul>
                 <li>Print or save a PDF <strong>day by day</strong>, a <strong>week per page</strong> with room for notes, or a <strong>year planner</strong> with your codes.</li>
@@ -369,22 +402,6 @@
       </div>
     </section>
 
-    <section id="gallery">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <h2>Take a closer look</h2>
-          <p>Select any screen to see it full size.</p>
-        </div>
-        <div class="gallery reveal">
-          <button data-full="agendex/images/day.jpg" data-caption="A two-page Day with that day’s to-dos"><img src="agendex/images/day.jpg" width="1600" height="1200" loading="lazy" alt="A two-page Day spread with overlapping appointments side by side and a to-do checklist."><div class="caption">Day spread<span>Appointments and that day’s to-dos</span></div></button>
-          <button data-full="agendex/images/week.jpg" data-caption="Week view with tags, pencilled-in and crossed-out entries"><img src="agendex/images/week.jpg" width="1600" height="1200" loading="lazy" alt="Week view on iPad."><div class="caption">Week<span>Pencilled-in and crossed-out entries</span></div></button>
-          <button data-full="agendex/images/planner.jpg" data-caption="Planner month cards with tag codes"><img src="agendex/images/planner.jpg" width="1600" height="1200" loading="lazy" alt="Planner month cards with busy shading and tag codes under each day."><div class="caption">Planner<span>Month cards with codes</span></div></button>
-          <button data-full="agendex/images/busy.jpg" data-caption="Four weeks of busy time"><img src="agendex/images/busy.jpg" width="1600" height="1200" loading="lazy" alt="Busy view on iPad."><div class="caption">Busy<span>Four weeks of free time</span></div></button>
-          <button data-full="agendex/images/anniversaries.jpg" data-caption="Anniversaries with ages"><img src="agendex/images/anniversaries.jpg" width="1600" height="1200" loading="lazy" alt="Anniversaries view on iPad."><div class="caption">Anniversaries<span>Ages and years</span></div></button>
-          <button data-full="agendex/images/todos.jpg" data-caption="To-dos with warnings and completed items"><img src="agendex/images/todos.jpg" width="1600" height="1200" loading="lazy" alt="To-dos view on iPad."><div class="caption">To-dos<span>Warnings, sorting and reinstating</span></div></button>
-        </div>
-      </div>
-    </section>
 
     <section>
       <div class="wrap">
@@ -441,6 +458,83 @@
         if (next) { e.preventDefault(); select(next, true); }
       });
     });
+
+
+    // Device switcher: one choice drives the hero and every feature screenshot.
+    const W = { ipad: [1600, 1200], iphone: [644, 1400], duo: [1600, 1125], mac: [1600, 1134] };
+    const NAMES = { ipad: 'iPad', iphone: 'iPhone', duo: 'iPhone Duo', mac: 'Mac' };
+    const SHOTS = {
+      hero:   { ipad: 'ipad/week.jpg', iphone: 'iphone/week.jpg', duo: 'duo/week.jpg', mac: 'mac/week.png' },
+      codes:  { ipad: 'ipad/yeargrid.jpg', iphone: 'iphone/planner.jpg', duo: 'duo/planner.jpg', mac: 'mac/planner.png' },
+      busy:   { ipad: 'ipad/busy.jpg', iphone: 'iphone/busy.jpg', duo: 'duo/busy.jpg', mac: 'mac/busy.png' },
+      todos:  { ipad: 'ipad/today.jpg', iphone: 'iphone/today.jpg', duo: 'duo/today.jpg', mac: 'mac/today.png' },
+      cross:  { ipad: 'ipad/todos.jpg', iphone: 'iphone/todos.jpg', duo: 'duo/todos.jpg', mac: 'mac/todos.png' },
+      anniv:  { ipad: 'ipad/anniversaries.jpg', iphone: 'iphone/anniversaries.jpg', duo: 'duo/anniversaries.jpg', mac: 'mac/anniversaries.png' },
+      repeat: { ipad: 'duo/editor.jpg', iphone: 'iphone/editor.jpg', duo: 'duo/editor.jpg', mac: 'duo/editor.jpg' },
+      find:   { ipad: 'ipad/find.jpg', iphone: 'iphone/find.jpg', duo: 'duo/find.jpg', mac: 'ipad/find.jpg' },
+      print:  { ipad: 'ipad/print.jpg', iphone: 'iphone/print.jpg', duo: 'duo/print.jpg', mac: 'print-week.jpg' }
+    };
+    // Where a screen isn't shown on the chosen device, say which one it is.
+    const NOTES = {
+      repeat: { ipad: 'Shown on iPhone Duo. The editor works the same on iPad.', mac: 'Shown on iPhone Duo. The editor works the same on Mac.' },
+      find:   { mac: 'Shown on iPad. Find works the same on Mac — press ⌘F.' },
+      print:  { mac: 'A Week per Page printout. On Mac, choose File › Print… (⌘P).' }
+    };
+    function sizeOf(device, path) {
+      if (path.startsWith('print-')) return [1800, 1271];
+      const d = path.split('/')[0];
+      return W[d] || W.ipad;
+    }
+    function setDevice(device, animate) {
+      document.querySelectorAll('.device-switch [role="radio"]').forEach(b => {
+        const on = b.dataset.device === device;
+        b.setAttribute('aria-checked', on);
+        b.tabIndex = on ? 0 : -1;
+      });
+      document.querySelectorAll('img[data-shot]').forEach(img => {
+        const key = img.dataset.shot;
+        const path = SHOTS[key][device];
+        const [w, h] = sizeOf(device, path);
+        const apply = () => {
+          img.src = 'agendex/images/' + path;
+          img.width = w; img.height = h;
+          img.classList.toggle('phone', path.startsWith('iphone/'));
+          img.classList.toggle('window', path.startsWith('mac/'));
+          img.classList.remove('fading');
+        };
+        if (animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          img.classList.add('fading'); setTimeout(apply, 180);
+        } else apply();
+        const note = img.closest('figure')?.querySelector('.shot-note');
+        if (note) {
+          const text = NOTES[key]?.[device];
+          note.hidden = !text; note.textContent = text || '';
+        }
+      });
+      const frame = document.querySelector('[data-frame]');
+      frame.className = 'device ' + device;
+      frame.parentElement.className = 'device-wrap ' + device;
+      try { localStorage.setItem('agendex-device', device); } catch (e) {}
+    }
+    document.querySelectorAll('.device-switch').forEach(group => {
+      const radios = [...group.querySelectorAll('[role="radio"]')];
+      radios.forEach((radio, i) => {
+        radio.addEventListener('click', () => setDevice(radio.dataset.device, true));
+        radio.addEventListener('keydown', e => {
+          const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+          if (!step) return;
+          e.preventDefault();
+          const next = radios[(i + step + radios.length) % radios.length];
+          setDevice(next.dataset.device, true); next.focus();
+        });
+      });
+    });
+    let saved = null;
+    try { saved = localStorage.getItem('agendex-device'); } catch (e) {}
+    const guess = /Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1 ? 'ipad'
+      : /iPhone/.test(navigator.userAgent) ? 'iphone' : /Macintosh/.test(navigator.userAgent) ? 'mac' : 'ipad';
+    const asked = new URLSearchParams(location.search).get('device');
+    setDevice(SHOTS.hero[asked] ? asked : SHOTS.hero[saved] ? saved : guess, false);
 
     // Lightbox for screenshots and printouts.
     const box = document.querySelector('dialog.lightbox');
