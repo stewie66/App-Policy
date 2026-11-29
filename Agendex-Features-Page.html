@@ -160,9 +160,14 @@
     .print-caption { margin-top: 14px; color: var(--secondary); font-size: 0.95rem; text-align: center; }
 
     /* Privacy band */
-    .band { background: linear-gradient(135deg, #0b6b63, #12584f 60%, #1d3f4a); color: #f2fbf9; border-radius: 28px; padding: 40px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: center; }
+    .band { background: linear-gradient(135deg, #0b6b63, #12584f 60%, #1d3f4a); color: #f2fbf9; border-radius: 28px; padding: 40px; display: grid; grid-template-columns: 1.7fr 1fr; gap: 32px; align-items: center; }
     .band h2 { color: #fff; }
     .band p { color: #d5ece8; margin: 0; }
+    .storage-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+    .storage-options > div { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); border-radius: 16px; padding: 14px 16px; }
+    .storage-options h3 { margin: 0 0 4px; font-size: 1rem; color: #fff; }
+    .storage-options p { font-size: 0.92rem; line-height: 1.5; }
+    @media (max-width: 600px) { .storage-options { grid-template-columns: 1fr; } }
     .band ul { margin: 0; padding-left: 20px; color: #e7f6f3; }
     .band li + li { margin-top: 6px; }
 
@@ -219,7 +224,7 @@
             <a class="store-badge" href="https://apps.apple.com/app/id6820058656"><img src="agendex/badges/app-store-black.svg" width="150" height="50" alt="Download on the App Store"></a>
             <a class="button secondary" href="#features">See the features</a>
           </div>
-          <p class="platforms">For iPhone, iPad and Mac. Works with your Apple calendars, or keeps everything on your device.</p>
+          <p class="platforms">For iPhone, iPad and Mac. Keep your diary on one device, or use your Apple calendars and sync it through iCloud.</p>
           <div class="device-switch" role="radiogroup" aria-label="Show screenshots for" id="switch-hero">
             <button type="button" role="radio" data-device="ipad" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/></svg>iPad</button>
             <button type="button" role="radio" data-device="iphone" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/></svg>iPhone</button>
@@ -394,7 +399,7 @@
           <div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M3 10h18M3 15h18"/></svg></div><h3>Week at a glance</h3><p>A desk-diary spread for the whole week, with swipe-to-turn pages.</p></div>
           <div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10M7 12h10M7 17h6"/><path d="M3 3h18v18H3z"/></svg></div><h3>Tags and colours</h3><p>Label events, colour them by tag, and filter your diary to just what matters.</p></div>
           <div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg></div><h3>Meeting invitations</h3><p>Invite people by email and accept or decline invitations — no account needed.</p></div>
-          <div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div><h3>Private by design</h3><p>No account and no servers. Keep your diary on your device, or use your Apple calendars.</p></div>
+          <div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div><h3>Private by design</h3><p>No account and no server of its own. Your diary lives on your device or in the calendar accounts you already use.</p></div>
           <div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg></div><h3>Backups you control</h3><p>Complete backups and exports as standard calendar files, with repeats, tags and alerts intact.</p></div>
           <div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="18" height="8" rx="2"/></svg></div><h3>Home Screen widgets</h3><p>Agenda, Anniversaries, To-dos and Due Today, right on your iPhone and iPad.</p></div>
           <div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h3>A real Mac app</h3><p>Sidebar, menus and keyboard shortcuts, including ⌘P to print and ⌘F to find.</p></div>
@@ -407,13 +412,23 @@
       <div class="wrap">
         <div class="band reveal">
           <div>
-            <h2>Your diary stays yours</h2>
-            <p>Agendex has no account and no server. Choose Local Storage to keep everything on your device, or Apple Calendar to use the calendars and reminders you already have.</p>
+            <h2>You choose where your diary lives</h2>
+            <p>Agendex has no account and no server of its own. Choose your storage in Settings:</p>
+            <div class="storage-options">
+              <div>
+                <h3>Local Storage</h3>
+                <p>The default. Events, anniversaries and to-dos are kept by Agendex on this device only. They don’t sync to your other devices, so make a backup to move or keep them.</p>
+              </div>
+              <div>
+                <h3>Apple Calendar</h3>
+                <p>Uses the calendars and reminders already on your device. They sync to your other devices through your accounts, such as iCloud, Google or Exchange. Tags, crossed-out entries and anniversary years are saved in each event’s notes, so they travel with it.</p>
+              </div>
+            </div>
           </div>
           <ul>
             <li>No sign-up, no tracking, no ads</li>
-            <li>Backups as standard calendar files</li>
-            <li>Tag colours and codes sync with your iCloud account</li>
+            <li>With either storage, tag colours and Planner codes sync through your iCloud account. No event details are included.</li>
+            <li>Back up to standard calendar files whenever you like</li>
             <li><a href="https://stewie66.github.io/App-Policy/Agendex-Privacy-Page.html" style="color:#fff">Read the privacy policy</a></li>
             <li><a href="https://apps.apple.com/app/id6820058656" style="color:#fff">Get Agendex on the App Store</a></li>
           </ul>
