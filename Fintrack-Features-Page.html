@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>document.documentElement.classList.add('js')</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fintrack — see where your money goes (beta on TestFlight)</title>
+  <meta name="description" content="Fintrack logs purchases as you pay, imports bank statements, tracks bills and subscriptions, and shows your spending by day, week, month, quarter or year. Everything stays on your iPhone. Now in beta on TestFlight.">
+  <meta property="og:title" content="Fintrack — see where your money goes">
+  <meta property="og:description" content="Automatic logging, statement import, bills, subscriptions and budgets, all on your device. Now in beta on TestFlight.">
+  <meta property="og:image" content="https://stewie66.github.io/App-Policy/fintrack/images/ipad-overview.jpg">
+  <link rel="icon" href="fintrack/images/icon.png">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --background: #f4f6f4;
+      --surface: #ffffff;
+      --text: #1d231f;
+      --secondary: #5e6862;
+      --accent: #2f6b4a;
+      --accent-2: #4f9a6c;
+      --accent-soft: rgba(47, 107, 74, 0.12);
+      --warm: #c76b3a;
+      --violet: #7356c0;
+      --border: #dce3de;
+      --shadow: 0 24px 60px -24px rgba(16, 36, 24, 0.38);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #141816; --surface: #1f2522; --text: #eef3ef; --secondary: #b3beb7;
+        --accent: #8fd3a8; --accent-2: #5fb383; --accent-soft: rgba(143, 211, 168, 0.14);
+        --border: #36403a; --shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.75);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body { margin: 0; background: var(--background); color: var(--text); }
+    a { color: var(--accent); text-underline-offset: 0.18em; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+    img { max-width: 100%; height: auto; display: block; }
+    .skip-link { position: absolute; top: 8px; left: 8px; transform: translateY(-200%); padding: 8px 16px; background: var(--surface); z-index: 10; }
+    .skip-link:focus { transform: none; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+    /* Beta ribbon */
+    .ribbon { background: linear-gradient(90deg, #2f6b4a, #3f8a5e); color: #f1fbf4; font-size: 0.92rem; text-align: center; padding: 8px 16px; }
+    .ribbon a { color: #fff; font-weight: 600; }
+
+    /* Header */
+    .site-header { position: sticky; top: 0; z-index: 5; backdrop-filter: saturate(180%) blur(16px); -webkit-backdrop-filter: saturate(180%) blur(16px);
+      background: color-mix(in srgb, var(--background) 78%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent); }
+    .site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-top: 12px; padding-bottom: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 1.15rem; font-weight: 700; letter-spacing: -0.03em; color: var(--text); text-decoration: none; }
+    .brand img { width: 30px; height: 30px; border-radius: 8px; }
+    .beta-pill { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+    nav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+    nav a { padding: 6px 0; text-decoration: none; font-weight: 500; }
+    nav a[aria-current="page"] { font-weight: 700; color: var(--text); }
+
+    /* Hero */
+    .hero { padding: 64px 0 40px; overflow: hidden; }
+    .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: 0.85rem; margin-bottom: 16px; }
+    .eyebrow .live { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 0 0 rgba(79,154,108,.6); animation: pulse 2s infinite; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(79,154,108,.55); } 70% { box-shadow: 0 0 0 9px rgba(79,154,108,0); } 100% { box-shadow: 0 0 0 0 rgba(79,154,108,0); } }
+    @media (prefers-reduced-motion: reduce) { .eyebrow .live { animation: none; } }
+    h1 { margin: 0 0 18px; font-size: clamp(2.3rem, 5.5vw, 3.7rem); line-height: 1.04; letter-spacing: -0.045em; }
+    h1 .accent { background: linear-gradient(100deg, var(--accent), var(--accent-2) 55%, var(--warm)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lede { font-size: 1.2rem; color: var(--secondary); margin: 0 0 28px; max-width: 34ch; }
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .button { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; font-weight: 600; text-decoration: none; border: 1px solid transparent; }
+    .button svg { width: 18px; height: 18px; }
+    .button.primary { background: var(--accent); color: #fff; }
+    @media (prefers-color-scheme: dark) { .button.primary { color: #0f2017; } }
+    .button.secondary { border-color: var(--border); color: var(--text); background: var(--surface); }
+    .platforms { margin-top: 22px; color: var(--secondary); font-size: 0.92rem; }
+
+    .phone { position: relative; width: min(330px, 100%); margin: 0 auto; border-radius: 48px; padding: 11px; background: linear-gradient(160deg, #34383a, #0e0f10); box-shadow: var(--shadow); }
+    .phone img { border-radius: 38px; }
+    .hero .phone { transform: perspective(1600px) rotateY(-10deg) rotateX(3deg); transition: transform 0.6s cubic-bezier(.2,.8,.2,1); }
+    .hero .phone:hover { transform: perspective(1600px) rotateY(-3deg) rotateX(1deg); }
+    @media (prefers-reduced-motion: reduce) { .hero .phone, .hero .phone:hover { transform: none; } }
+    .floating-chip { position: absolute; padding: 9px 14px; border-radius: 14px; background: var(--surface); color: var(--text); box-shadow: var(--shadow); font-size: 0.85rem; font-weight: 600; display: flex; gap: 8px; align-items: center; white-space: nowrap; }
+    .floating-chip .amt { color: var(--secondary); font-weight: 500; }
+    .floating-chip svg { width: 16px; height: 16px; }
+    .chip-a { left: -4px; top: 16%; }
+    .chip-b { right: -8px; top: 48%; }
+    .chip-c { left: 8px; bottom: 10%; }
+    .chip-a svg { color: #e2a400; } .chip-b svg { color: var(--violet); } .chip-c svg { color: var(--accent-2); }
+
+    /* Stats strip */
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 8px; }
+    .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 18px 20px; }
+    .stat strong { display: block; font-size: 1.6rem; letter-spacing: -0.03em; }
+    .stat span { color: var(--secondary); font-size: 0.92rem; }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    .section-head { max-width: 720px; margin-bottom: 32px; }
+    h2 { margin: 0 0 10px; font-size: clamp(1.7rem, 3.6vw, 2.4rem); line-height: 1.15; letter-spacing: -0.035em; }
+    .section-head p { margin: 0; color: var(--secondary); font-size: 1.08rem; }
+
+    /* Feature showcase (tabs) */
+    .showcase { display: grid; grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.65fr); gap: 32px; align-items: start; }
+    .showcase > *, .hero .wrap > *, .band > *, .big > * { min-width: 0; }
+    .tablist { display: flex; flex-direction: column; gap: 6px; }
+    .tab { text-align: left; width: 100%; font: inherit; color: var(--text); background: transparent; border: 1px solid transparent; border-radius: 16px; padding: 14px 16px; cursor: pointer; display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: start; transition: background 0.2s, border-color 0.2s; }
+    .tab:hover { background: var(--surface); }
+    .tab[aria-selected="true"] { background: var(--surface); border-color: var(--border); box-shadow: 0 10px 30px -18px rgba(0,0,0,.4); }
+    .tab .icon { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+    .tab .icon svg { width: 20px; height: 20px; }
+    .tab strong { display: block; font-size: 1rem; }
+    .tab span.sub { display: block; color: var(--secondary); font-size: 0.88rem; line-height: 1.4; margin-top: 2px; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 28px; padding: 28px; box-shadow: var(--shadow); display: grid; grid-template-columns: minmax(200px, 280px) 1fr; gap: 32px; align-items: center; }
+    .panel[hidden] { display: none; }
+    .panel figure { margin: 0; }
+    .panel .phone { width: 100%; border-radius: 40px; padding: 9px; cursor: zoom-in; animation: fade 0.45s ease; }
+    .panel .phone img { border-radius: 32px; }
+    .panel h3 { margin: 0 0 10px; font-size: 1.45rem; letter-spacing: -0.025em; }
+    .panel p { margin: 0 0 14px; color: var(--secondary); }
+    .panel ul { margin: 0; padding-left: 20px; color: var(--secondary); }
+    .panel li + li { margin-top: 8px; }
+    .panel li strong { color: var(--text); }
+    @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .panel .phone { animation: none; } }
+
+    /* Big screens */
+    .big { display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px; align-items: end; }
+    .big button { all: unset; cursor: zoom-in; display: block; }
+    .big button:focus-visible { outline: 3px solid var(--accent); outline-offset: 6px; border-radius: 24px; }
+    .tablet { border-radius: 30px; padding: 14px; background: linear-gradient(160deg, #34383a, #0e0f10); box-shadow: var(--shadow); transition: transform 0.35s; }
+    .tablet img { border-radius: 18px; }
+    .big button:hover .tablet { transform: translateY(-4px); }
+    .big .caption { margin-top: 14px; text-align: center; color: var(--secondary); font-size: 0.95rem; }
+    .big .caption strong { color: var(--text); }
+
+    /* Feature grid */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 16px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 22px; transition: transform 0.25s, box-shadow 0.25s; }
+    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    @media (prefers-reduced-motion: reduce) { .card:hover { transform: none; } }
+    .card h3 { margin: 12px 0 6px; font-size: 1.08rem; letter-spacing: -0.01em; }
+    .card p { margin: 0; color: var(--secondary); font-size: 0.95rem; }
+    .card .icon { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+    .card .icon svg { width: 22px; height: 22px; }
+    .formats { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .formats span { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.03em; padding: 2px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); }
+
+    /* Gallery */
+    .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: 18px; }
+    .gallery button { all: unset; cursor: zoom-in; display: block; border-radius: 22px; overflow: hidden; background: var(--surface); border: 1px solid var(--border); transition: transform 0.25s, box-shadow 0.25s; }
+    .gallery button:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .gallery button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .gallery img { aspect-ratio: 9 / 15; object-fit: cover; object-position: top; width: 100%; }
+    .gallery .caption { padding: 10px 14px 12px; font-weight: 600; font-size: 0.92rem; }
+    .gallery .caption span { display: block; font-weight: 400; color: var(--secondary); font-size: 0.82rem; }
+
+    /* Beta + privacy bands */
+    .band { background: linear-gradient(135deg, #2f6b4a, #24563b 60%, #1b3d33); color: #f1fbf4; border-radius: 28px; padding: 40px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: center; }
+    .band h2 { color: #fff; }
+    .band p { color: #d7ece0; margin: 0 0 14px; }
+    .band p:last-child { margin-bottom: 0; }
+    .band ul { margin: 0; padding-left: 20px; color: #e8f6ee; }
+    .band li + li { margin-top: 8px; }
+    .band a { color: #fff; }
+    .band .button.light { background: #fff; color: #24563b; }
+    .steps { list-style: none; padding: 0 !important; counter-reset: step; }
+    .steps li { counter-increment: step; display: grid; grid-template-columns: 32px 1fr; gap: 12px; align-items: start; }
+    .steps li::before { content: counter(step); width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,.18); color: #fff; font-weight: 700; display: grid; place-items: center; font-size: 0.9rem; }
+    .band.privacy { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .band.privacy h2 { color: var(--text); }
+    .band.privacy p, .band.privacy ul { color: var(--secondary); }
+    .band.privacy a { color: var(--accent); }
+
+    footer { padding: 40px 0 56px; color: var(--secondary); font-size: 0.9rem; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; border-top: 1px solid var(--border); padding-top: 24px; }
+
+    /* Lightbox */
+    dialog.lightbox { border: 0; padding: 0; background: transparent; max-width: min(96vw, 1600px); max-height: 94vh; }
+    dialog.lightbox::backdrop { background: rgba(8, 12, 10, 0.84); backdrop-filter: blur(4px); }
+    dialog.lightbox img { max-height: 86vh; width: auto; margin: 0 auto; border-radius: 16px; }
+    dialog.lightbox p { color: #e6eee9; text-align: center; margin: 12px 0 0; }
+    dialog.lightbox .close { position: fixed; top: 16px; right: 20px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,.16); color: #fff; font-size: 1.4rem; cursor: pointer; }
+
+    /* Reveal on scroll */
+    .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .js .reveal.visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } }
+
+    @media (max-width: 900px) {
+      .hero .wrap, .showcase, .band, .big { grid-template-columns: 1fr; }
+      .hero { padding-top: 36px; }
+      .hero .phone { transform: none; }
+      .chip-a, .chip-b, .chip-c { display: none; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .tablist { flex-direction: row; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+      .tab { min-width: 220px; scroll-snap-align: start; }
+      .panel { grid-template-columns: 1fr; padding: 20px; }
+      .panel .phone { max-width: 260px; margin: 0 auto; }
+      .band { padding: 28px; }
+      .wrap { padding: 0 16px; }
+      section { padding: 44px 0; }
+      nav { gap: 4px 14px; font-size: 0.95rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div class="ribbon">Fintrack is in beta. <a href="#beta">Join the TestFlight beta</a> and help shape version 2.0.</div>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="#top"><img src="fintrack/images/icon.png" width="30" height="30" alt="">Fintrack <span class="beta-pill">Beta</span></a>
+      <nav aria-label="Fintrack pages">
+        <a href="https://stewie66.github.io/App-Policy/Fintrack-Features-Page.html" aria-current="page">Features</a>
+        <a href="https://stewie66.github.io/App-Policy/Fintrack-Support-Page.html">Support</a>
+        <a href="https://stewie66.github.io/App-Policy/Fintrack-Privacy-Page.html">Privacy policy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="hero" id="top">
+      <div class="wrap">
+        <div>
+          <span class="eyebrow"><span class="live" aria-hidden="true"></span>Beta now on TestFlight</span>
+          <h1>See where your <span class="accent">money goes.</span></h1>
+          <p class="lede">Fintrack logs purchases as you pay, imports your bank statements, and keeps track of bills and subscriptions. No account, no bank login, and everything stays on your iPhone.</p>
+          <div class="cta">
+            <a class="button primary" href="#beta">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3c3 2.5 4.5 5.5 4.5 9L12 21l-4.5-9C7.5 8.5 9 5.5 12 3z"/><circle cx="12" cy="10" r="1.6"/></svg>
+              Join the beta
+            </a>
+            <a class="button secondary" href="#features">See the features</a>
+          </div>
+          <p class="platforms">For iPhone, iPad and iPhone Duo. Fintrack 2.0 is in public testing through TestFlight and isn’t on the App Store yet.</p>
+        </div>
+        <div style="position: relative">
+          <div class="phone">
+            <img src="fintrack/images/overview.jpg" width="660" height="1434" alt="Fintrack Overview on iPhone: $1,366.77 spent this month, 43% less than the month before, with income, net cash flow, 16 auto-logged purchases and top categories.">
+          </div>
+          <div class="floating-chip chip-a" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Green Leaf Market <span class="amt">logged · $64.20</span></div>
+          <div class="floating-chip chip-b" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg>Subscriptions <span class="amt">$111.98 a month</span></div>
+          <div class="floating-chip chip-c" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Rent <span class="amt">marked paid</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top: 0">
+      <div class="wrap">
+        <div class="stats reveal">
+          <div class="stat"><strong>0</strong><span>accounts, sign-ins or bank logins</span></div>
+          <div class="stat"><strong>6</strong><span>statement formats, from PDF to OFX</span></div>
+          <div class="stat"><strong>5</strong><span>ways to view time: day to year</span></div>
+          <div class="stat"><strong>100%</strong><span>of your data stays on your device</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2>Everything about your spending, in one place</h2>
+          <p>Choose a feature to see it in action.</p>
+        </div>
+        <div class="showcase reveal">
+          <div class="tablist" role="tablist" aria-label="Fintrack features" aria-orientation="vertical">
+            <button class="tab" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg></span>
+              <span><strong>Overview</strong><span class="sub">Spending against last period, at a glance</span></span>
+            </button>
+            <button class="tab" role="tab" id="tab-capture" aria-controls="panel-capture" aria-selected="false" tabindex="-1">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>
+              <span><strong>Automatic logging</strong><span class="sub">Every tap to pay, logged for you</span></span>
+            </button>
+            <button class="tab" role="tab" id="tab-activity" aria-controls="panel-activity" aria-selected="false" tabindex="-1">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>
+              <span><strong>Activity</strong><span class="sub">Search, filter and tidy transactions</span></span>
+            </button>
+            <button class="tab" role="tab" id="tab-categories" aria-controls="panel-categories" aria-selected="false" tabindex="-1">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+              <span><strong>Categories</strong><span class="sub">Where it went, and what changed</span></span>
+            </button>
+            <button class="tab" role="tab" id="tab-bills" aria-controls="panel-bills" aria-selected="false" tabindex="-1">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/><circle cx="16" cy="16" r="3"/><path d="M16 15v1.2l.8.6"/></svg></span>
+              <span><strong>Bills</strong><span class="sub">Reminders, and matched when paid</span></span>
+            </button>
+            <button class="tab" role="tab" id="tab-subs" aria-controls="panel-subs" aria-selected="false" tabindex="-1">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg></span>
+              <span><strong>Subscriptions</strong><span class="sub">What they really cost each year</span></span>
+            </button>
+            <button class="tab" role="tab" id="tab-accounts" aria-controls="panel-accounts" aria-selected="false" tabindex="-1">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/></svg></span>
+              <span><strong>Accounts</strong><span class="sub">Checking, savings, cards and more</span></span>
+            </button>
+          </div>
+
+          <div>
+            <div class="panel" role="tabpanel" id="panel-overview" aria-labelledby="tab-overview">
+              <figure class="phone"><img src="fintrack/images/overview.jpg" width="660" height="1434" loading="lazy" alt="The Overview: spending this month against the month before, income, net cash flow, auto-logged purchases and a top categories bar."></figure>
+              <div>
+                <h3>Your month, on one screen</h3>
+                <p>Open Fintrack and see how you’re going before you’ve scrolled.</p>
+                <ul>
+                  <li>What you’ve spent <strong>against the period before</strong>, with income and net cash flow. Transfers between your own accounts are left out.</li>
+                  <li>Switch between <strong>day, week, month, quarter and year</strong>, and step back through earlier periods.</li>
+                  <li>Top categories, cumulative and daily spending charts, upcoming bills and recent activity. Choose which cards appear, and in what order.</li>
+                  <li>A <strong>month forecast</strong> showing where your spending is heading.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="panel" role="tabpanel" id="panel-capture" aria-labelledby="tab-capture" hidden>
+              <figure class="phone"><img src="fintrack/images/capture.jpg" width="660" height="1434" loading="lazy" alt="Capture Automations: steps to share a screenshot of a receipt to Fintrack, and to add a Shortcuts automation that logs Apple Pay purchases."></figure>
+              <div>
+                <h3>Logged as you pay</h3>
+                <p>The best expense tracker is the one you don’t have to remember to use.</p>
+                <ul>
+                  <li>Add one <strong>Shortcuts automation</strong> and every Apple Pay purchase is logged with its amount, merchant and card, marked with a lightning bolt.</li>
+                  <li><strong>Share a screenshot</strong> of a receipt, banking app or payment confirmation. Fintrack reads the merchant, date and amount and suggests a category.</li>
+                  <li><strong>Quick Entry</strong> for cash and everything else, with Expense, Income and Transfer in one sheet.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="panel" role="tabpanel" id="panel-activity" aria-labelledby="tab-activity" hidden>
+              <figure class="phone"><img src="fintrack/images/activity.jpg" width="660" height="1434" loading="lazy" alt="Activity: transactions grouped by day with daily totals, filters for account, source and category, and a prompt about one possible transfer."></figure>
+              <div>
+                <h3>Every transaction, tidied</h3>
+                <ul>
+                  <li>Search by <strong>merchant, note or amount</strong>, and filter by account, category or source: Apple Pay, imported, bill payments or subscriptions.</li>
+                  <li>Tags show at a glance how each payment arrived, with a purple <strong>Subscription</strong> tag for things like streaming services.</li>
+                  <li>Fintrack spots <strong>possible transfers</strong> and card repayments between your own accounts, so they don’t count as spending.</li>
+                  <li>Select several transactions at once to recategorise or tidy them.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="panel" role="tabpanel" id="panel-categories" aria-labelledby="tab-categories" hidden>
+              <figure class="phone"><img src="fintrack/images/categories.jpg" width="660" height="1434" loading="lazy" alt="Categories: a ring chart of $1,367 spent this month across 11 categories, with Groceries up 249% and Cash, ATM and Miscellaneous marked New."></figure>
+              <div>
+                <h3>A clear picture of where it went</h3>
+                <ul>
+                  <li>A ring chart of <strong>spending or income</strong> by category for any period.</li>
+                  <li>See which categories went <strong>up or down</strong> against the period before, and which are new.</li>
+                  <li>Subcategories you can rename, recolour and reorganise to suit how you think about money.</li>
+                  <li>Set a <strong>monthly budget</strong> category by category, or let Fintrack suggest one from your spending, with alerts at 80% and if you go over.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="panel" role="tabpanel" id="panel-bills" aria-labelledby="tab-bills" hidden>
+              <figure class="phone"><img src="fintrack/images/bills.jpg" width="660" height="1434" loading="lazy" alt="Bills: due in the next 30 days, with rent, a gym membership, energy, streaming and car insurance, each with a Mark Paid button."></figure>
+              <div>
+                <h3>Never be surprised by a bill</h3>
+                <ul>
+                  <li>Weekly, fortnightly, monthly, quarterly or yearly bills, with <strong>reminders</strong> before they’re due.</li>
+                  <li>See what’s <strong>due in the next 30 days</strong> in total, and what’s coming later.</li>
+                  <li>When a payment comes through, it’s <strong>matched to its bill</strong> and marked paid automatically. Or tap Mark Paid yourself.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="panel" role="tabpanel" id="panel-subs" aria-labelledby="tab-subs" hidden>
+              <figure class="phone"><img src="fintrack/images/subscriptions.jpg" width="660" height="1434" loading="lazy" alt="Subscriptions: three subscriptions cost $111.98 a month, or $1,344 a year, split by Fitness and Streaming, with renewals in the next 30 days."></figure>
+              <div>
+                <h3>Know what your subscriptions really cost</h3>
+                <ul>
+                  <li>Every subscription <strong>added up per month and per year</strong>, so a $15.49 streaming plan shows as the $186 a year it really is.</li>
+                  <li>See what’s <strong>renewing in the next 30 days</strong> before the charge arrives.</li>
+                  <li>Fintrack spots <strong>new subscriptions</strong> in your spending and asks whether to track them.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="panel" role="tabpanel" id="panel-accounts" aria-labelledby="tab-accounts" hidden>
+              <figure class="phone"><img src="fintrack/images/accounts.jpg" width="660" height="1434" loading="lazy" alt="Accounts grouped as checking, savings, credit card and investment, each with this month's spending."></figure>
+              <div>
+                <h3>All your accounts, side by side</h3>
+                <ul>
+                  <li>Checking, savings, credit cards and investments, with <strong>this month’s spending</strong> for each.</li>
+                  <li>Filter the whole app to one account, or a few, from the toolbar.</li>
+                  <li>Cards show just their last four digits so you can tell them apart. Fintrack never connects to your bank.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="big-screens">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2>Made for big screens, too</h2>
+          <p>On iPad and the inner display of iPhone Duo, Fintrack spreads out so you can see spending, bills and categories side by side. Select either to see it full size.</p>
+        </div>
+        <div class="big reveal">
+          <div>
+            <button data-full="fintrack/images/ipad-overview.jpg" data-caption="Fintrack on iPad">
+              <span class="tablet" style="display:block"><img src="fintrack/images/ipad-overview.jpg" width="1200" height="1600" loading="lazy" alt="Fintrack's Overview on iPad, with a tab bar across the top."></span>
+            </button>
+            <p class="caption"><strong>iPad</strong> · Overview</p>
+          </div>
+          <div>
+            <button data-full="fintrack/images/duo-bills.jpg" data-caption="Fintrack on iPhone Duo">
+              <span class="tablet" style="display:block"><img src="fintrack/images/duo-bills.jpg" width="1100" height="1563" loading="lazy" alt="Fintrack's Bills on the inner display of iPhone Duo."></span>
+            </button>
+            <p class="caption"><strong>iPhone Duo</strong> · Bills</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="everything">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2>And there’s more</h2>
+          <p>The features that make Fintrack quicker to keep up to date than a spreadsheet.</p>
+        </div>
+        <div class="grid reveal">
+          <div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div><h3>Import bank statements</h3><p>Merchant names are tidied and categorised, and duplicates are skipped.</p><div class="formats"><span>PDF</span><span>CSV</span><span>OFX</span><span>QFX</span><span>QIF</span><span>hledger</span></div></div>
+          <div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l1.8 4.7L18.5 9l-4.7 1.8L12 15.5l-1.8-4.7L5.5 9l4.7-1.3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div><h3>Smart categories</h3><p>On supported devices, on-device Apple Intelligence helps name and categorise merchants. Nothing leaves your iPhone.</p></div>
+          <div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h6"/><path d="M17 15l3 3-3 3"/></svg></div><h3>Import rules</h3><p>Teach Fintrack once how to rename and categorise a merchant, and it remembers.</p></div>
+          <div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Budgets and Monthly Review</h3><p>A budget for each category, alerts as you get close, and a look back when the month ends.</p></div>
+          <div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="18" height="8" rx="2"/></svg></div><h3>Widgets</h3><p>Spending and bills on your Home Screen and Lock Screen.</p></div>
+          <div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h2M7 8v8M11 5v14M15 8v8M19 11v2"/></svg></div><h3>Ask Siri</h3><p>“How much have I spent on groceries this month?” Get the answer without opening the app.</p></div>
+          <div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Face ID lock</h3><p>Keep your finances private, even when someone else is holding your phone.</p></div>
+          <div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg></div><h3>Backups and CSV</h3><p>Back up everything, and export your transactions as CSV whenever you like.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2>Take a closer look</h2>
+          <p>Select any screen to see it full size.</p>
+        </div>
+        <div class="gallery reveal">
+          <button data-full="fintrack/images/overview.jpg" data-caption="Overview"><img src="fintrack/images/overview.jpg" width="660" height="1434" loading="lazy" alt="Overview on iPhone."><div class="caption">Overview<span>This month at a glance</span></div></button>
+          <button data-full="fintrack/images/overview-bottom.jpg" data-caption="Subscriptions, Quick Log and Recent Activity on the Overview"><img src="fintrack/images/overview-bottom.jpg" width="660" height="1434" loading="lazy" alt="The lower half of the Overview: subscriptions, Quick Log and recent activity."><div class="caption">Quick Log<span>And recent activity</span></div></button>
+          <button data-full="fintrack/images/activity.jpg" data-caption="Activity"><img src="fintrack/images/activity.jpg" width="660" height="1434" loading="lazy" alt="Activity on iPhone."><div class="caption">Activity<span>Filter by source</span></div></button>
+          <button data-full="fintrack/images/categories.jpg" data-caption="Categories"><img src="fintrack/images/categories.jpg" width="660" height="1434" loading="lazy" alt="Categories on iPhone."><div class="caption">Categories<span>Spending and income</span></div></button>
+          <button data-full="fintrack/images/bills.jpg" data-caption="Bills"><img src="fintrack/images/bills.jpg" width="660" height="1434" loading="lazy" alt="Bills on iPhone."><div class="caption">Bills<span>Next 30 days</span></div></button>
+          <button data-full="fintrack/images/subscriptions.jpg" data-caption="Subscriptions"><img src="fintrack/images/subscriptions.jpg" width="660" height="1434" loading="lazy" alt="Subscriptions on iPhone."><div class="caption">Subscriptions<span>Monthly and yearly cost</span></div></button>
+          <button data-full="fintrack/images/ipad-categories.jpg" data-caption="Categories on iPad"><img src="fintrack/images/ipad-categories.jpg" width="1200" height="1600" loading="lazy" alt="Categories on iPad."><div class="caption">iPad<span>Categories</span></div></button>
+          <button data-full="fintrack/images/duo-overview.jpg" data-caption="Overview on iPhone Duo"><img src="fintrack/images/duo-overview.jpg" width="1100" height="1563" loading="lazy" alt="Overview on the inner display of iPhone Duo."><div class="caption">iPhone Duo<span>Overview</span></div></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="beta">
+      <div class="wrap">
+        <div class="band reveal">
+          <div>
+            <h2>Fintrack is in beta</h2>
+            <p>Fintrack 2.0 is available to test through Apple’s <strong>TestFlight</strong> app before it comes to the App Store. New builds arrive often, each with notes on what’s new and what to try.</p>
+            <p>As a beta, you may run into the odd rough edge. Your feedback, sent straight from TestFlight with a screenshot, decides what gets fixed and built next.</p>
+            <div class="cta" style="margin-top: 20px">
+              <a class="button light" href="mailto:appsupport@app.sdmail.net?subject=Fintrack%20TestFlight%20beta&amp;body=I%27d%20like%20to%20join%20the%20Fintrack%20beta.%20My%20Apple%20Account%20email%20is%3A%20">Request a TestFlight invite</a>
+              <a class="button secondary" href="https://apps.apple.com/app/testflight/id899247664" style="background: transparent; color: #fff; border-color: rgba(255,255,255,.4)">Get TestFlight</a>
+            </div>
+          </div>
+          <ol class="steps">
+            <li><span>Install <a href="https://apps.apple.com/app/testflight/id899247664">TestFlight</a> from the App Store on your iPhone or iPad.</span></li>
+            <li><span>Email us to request an invite, with the address you use for your Apple Account.</span></li>
+            <li><span>Open the invitation on your device and tap <strong>Accept</strong>, then <strong>Install</strong>.</span></li>
+            <li><span>Use Fintrack as normal. To send feedback, take a screenshot and share it with TestFlight.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top: 0">
+      <div class="wrap">
+        <div class="band privacy reveal">
+          <div>
+            <h2>Your money is your business</h2>
+            <p>Fintrack has no account, no server and no bank login. Your transactions, statements and receipts stay on your device, and are read on your device.</p>
+          </div>
+          <ul>
+            <li>No sign-up, no ads, no analytics</li>
+            <li>Statements and screenshots are read on-device</li>
+            <li>Face ID lock, backups and CSV export</li>
+            <li><a href="https://stewie66.github.io/App-Policy/Fintrack-Privacy-Page.html">Read the privacy policy</a></li>
+            <li><a href="https://stewie66.github.io/App-Policy/Fintrack-Support-Page.html">Get help and support</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Stewart Dunn · Fintrack 2.0 beta</span>
+      <span><a href="https://stewie66.github.io/App-Policy/Fintrack-Support-Page.html">Support</a> · <a href="https://stewie66.github.io/App-Policy/Fintrack-Privacy-Page.html">Privacy policy</a></span>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" aria-label="Screenshot">
+    <button class="close" aria-label="Close">×</button>
+    <img alt="">
+    <p></p>
+  </dialog>
+
+  <script>
+    // Feature tabs: click, or use the arrow keys, Home and End.
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+    function select(tab, focus) {
+      tabs.forEach(t => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', on);
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) tab.focus();
+    }
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => { select(tab, false); stopAutoplay(); });
+      tab.addEventListener('keydown', e => {
+        const keys = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+        let next = null;
+        if (e.key in keys) next = tabs[(i + keys[e.key] + tabs.length) % tabs.length];
+        if (e.key === 'Home') next = tabs[0];
+        if (e.key === 'End') next = tabs[tabs.length - 1];
+        if (next) { e.preventDefault(); select(next, true); stopAutoplay(); }
+      });
+    });
+
+    // Cycle through the features while the showcase is on screen, until someone picks one.
+    let autoplay = null;
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function stopAutoplay() { clearInterval(autoplay); autoplay = null; }
+    const showcase = document.querySelector('.showcase');
+    if (!reduceMotion && 'IntersectionObserver' in window) {
+      let stopped = false;
+      showcase.addEventListener('pointerenter', () => { stopped = true; stopAutoplay(); });
+      showcase.addEventListener('focusin', () => { stopped = true; stopAutoplay(); });
+      new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting && !autoplay && !stopped) {
+          autoplay = setInterval(() => {
+            const i = tabs.findIndex(t => t.getAttribute('aria-selected') === 'true');
+            select(tabs[(i + 1) % tabs.length], false);
+          }, 4500);
+        } else if (!entry.isIntersecting) stopAutoplay();
+      }, { threshold: 0.4 }).observe(showcase);
+    }
+
+    // Lightbox for screenshots.
+    const box = document.querySelector('dialog.lightbox');
+    const boxImg = box.querySelector('img');
+    const boxCaption = box.querySelector('p');
+    function open(src, caption, alt) {
+      boxImg.src = src; boxImg.alt = alt || caption || ''; boxCaption.textContent = caption || '';
+      box.showModal();
+    }
+    document.querySelectorAll('[data-full]').forEach(el => el.addEventListener('click', () =>
+      open(el.dataset.full, el.dataset.caption, el.querySelector('img')?.alt)));
+    document.querySelectorAll('.panel .phone').forEach(fig => fig.addEventListener('click', () => {
+      const img = fig.querySelector('img');
+      open(img.src, fig.closest('.panel').querySelector('h3').textContent, img.alt);
+    }));
+    box.querySelector('.close').addEventListener('click', () => box.close());
+    box.addEventListener('click', e => { if (e.target === box) box.close(); });
+
+    // Gentle reveal as sections scroll into view; show everything if unsupported.
+    if (!('IntersectionObserver' in window)) document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+    else {
+      const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+      }), { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }
+  </script>
+</body>
+</html>
