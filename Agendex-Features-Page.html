@@ -5,6 +5,7 @@
   <script>document.documentElement.classList.add('js')</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Agendex — a paper-style diary for iPhone, iPad and Mac</title>
+  <meta name="apple-itunes-app" content="app-id=6820058656">
   <meta name="description" content="Agendex brings your appointments, anniversaries and to-dos together in a paper-style diary, with a year planner, a four-week busy view, to-dos that follow you to today, and printable pages.">
   <meta property="og:title" content="Agendex — a paper-style diary">
   <meta property="og:description" content="Day, week, busy and year views, anniversaries with ages, to-dos that carry forward, and printable planners.">
@@ -66,6 +67,9 @@
     .button { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; font-weight: 600; text-decoration: none; border: 1px solid transparent; }
     .button.primary { background: var(--accent); color: #fff; }
     @media (prefers-color-scheme: dark) { .button.primary { color: #0e1f1d; } }
+    .store-badge { display: inline-flex; align-items: center; border-radius: 10px; }
+    .store-badge img { height: 50px; width: auto; }
+    .cta { align-items: center; }
     .button.secondary { border-color: var(--border); color: var(--text); background: var(--surface); }
     .platforms { margin-top: 22px; color: var(--secondary); font-size: 0.92rem; }
     .device { position: relative; border-radius: 28px; padding: 12px; background: linear-gradient(160deg, #2c2c33, #0f0f12); box-shadow: var(--shadow); }
@@ -191,8 +195,8 @@
           <h1>Your whole year, <span class="accent">on one page.</span></h1>
           <p class="lede">Agendex is a paper-style diary for your appointments, birthdays and to-dos. Plan the week, see the year at a glance, and print it when you want it on the fridge.</p>
           <div class="cta">
-            <a class="button primary" href="#features">See what’s new</a>
-            <a class="button secondary" href="https://stewie66.github.io/App-Policy/Agendex-Support-Page.html">Get support</a>
+            <a class="store-badge" href="https://apps.apple.com/app/id6820058656"><img src="agendex/badges/app-store-black.svg" width="150" height="50" alt="Download on the App Store"></a>
+            <a class="button secondary" href="#features">See the features</a>
           </div>
           <p class="platforms">For iPhone, iPad and Mac. Works with your Apple calendars, or keeps everything on your device.</p>
         </div>
@@ -394,6 +398,7 @@
             <li>Backups as standard calendar files</li>
             <li>Tag colours and codes sync with your iCloud account</li>
             <li><a href="https://stewie66.github.io/App-Policy/Agendex-Privacy-Page.html" style="color:#fff">Read the privacy policy</a></li>
+            <li><a href="https://apps.apple.com/app/id6820058656" style="color:#fff">Get Agendex on the App Store</a></li>
           </ul>
         </div>
       </div>
@@ -402,7 +407,7 @@
 
   <footer>
     <div class="wrap">
-      <span>© 2026 Stewart Dunn · Agendex</span>
+      <span style="display:flex; align-items:center; gap:16px; flex-wrap:wrap"><a class="store-badge" href="https://apps.apple.com/app/id6820058656"><img src="agendex/badges/app-store-black.svg" width="120" height="40" style="height:40px" alt="Download on the App Store"></a>© 2026 Stewart Dunn · Agendex</span>
       <span><a href="https://stewie66.github.io/App-Policy/Agendex-Support-Page.html">Support</a> · <a href="https://stewie66.github.io/App-Policy/Agendex-Privacy-Page.html">Privacy policy</a></span>
     </div>
   </footer>
