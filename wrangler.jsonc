@@ -1,0 +1,6 @@
+{
+  "name": "app-policy",
+  "compatibility_date": "2026-11-30",
+  "assets": { "directory": "." },
+  "routes": [{ "pattern": "apps.sdmail.net", "custom_domain": true }]
+}
