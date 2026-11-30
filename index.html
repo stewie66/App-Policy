@@ -63,6 +63,7 @@
     .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
     .button { display: inline-block; padding: 12px 20px; border-radius: 999px; font-weight: 600; text-decoration: none; background: var(--accent); color: var(--on-accent); }
     .badge img { height: 48px; width: auto; }
+    .points li.soon { background: transparent; border: 1px dashed var(--border); color: var(--secondary); font-weight: 500; }
     .links { margin-top: 18px; display: flex; gap: 20px; font-size: .95rem; color: var(--accent); }
 
     .stage { position: relative; min-width: 0; }
@@ -165,12 +166,14 @@
     <section class="app zero" id="zero-hour">
       <div class="wrap"><div class="card">
         <div class="copy">
-          <div class="title"><img src="zero-hour/images/icon.png" width="64" height="64" alt=""><div><h2>Zero Hour</h2><p class="status">Event and milestone tracker</p></div></div>
+          <div class="title"><img src="zero-hour/images/icon.png" width="64" height="64" alt=""><div><h2>Zero Hour</h2><p class="status">On the App Store</p></div></div>
           <h3>Count down to what’s next</h3>
           <p>Track birthdays, trips and personal milestones in days, hours, minutes and seconds, with iCloud sync, Home Screen widgets and an Apple Watch companion.</p>
-          <ul class="points"><li>iPhone</li><li>iPad</li><li>Mac</li><li>Apple Watch</li><li>Apple Vision Pro</li></ul>
-          <div class="actions"><a class="button" href="Zero-Hour-Support-Page.html">Zero Hour support</a></div>
-          <div class="links"><a href="Zero-Hour-Privacy-Page.html">Privacy policy</a></div>
+          <ul class="points"><li>iPhone</li><li>iPad</li><li>Apple Watch</li><li class="soon">Mac · coming soon</li><li class="soon">Apple Vision Pro · coming soon</li></ul>
+          <div class="actions">
+            <a class="badge" href="https://apps.apple.com/app/id6818877138"><img src="zero-hour/badges/app-store-black.svg" width="144" height="48" alt="Download Zero Hour on the App Store"></a>
+          </div>
+          <div class="links"><a href="Zero-Hour-Support-Page.html">Support</a><a href="Zero-Hour-Privacy-Page.html">Privacy policy</a></div>
         </div>
         <div class="stage">
           <div class="clock" role="img" aria-label="Illustration of a countdown to New Year’s Day">
