@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>document.documentElement.classList.add('js')</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zero Hour — countdowns for iPhone, iPad and Apple Watch</title>
+  <meta name="apple-itunes-app" content="app-id=6818877138">
+  <meta name="description" content="Zero Hour counts down to birthdays, trips and milestones in days, hours, minutes and seconds, with 34 icons, nine colour themes, alarms at zero, widgets, iCloud sync and an Apple Watch companion.">
+  <meta property="og:title" content="Zero Hour — count down to what’s next">
+  <meta property="og:description" content="Countdowns to the moments that matter, with alarms at zero, widgets, iCloud sync and Apple Watch.">
+  <meta property="og:image" content="https://apps.sdmail.net/zero-hour/images/ipad/countdown.jpg">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --background: #f5f5fa; --surface: #ffffff; --text: #20202a; --secondary: #626273;
+      --accent: #5146dc; --accent-soft: rgba(81, 70, 220, 0.12); --sky: #0aa5e0; --warm: #ff6a3d;
+      --border: #dedee9; --on-accent: #fff;
+      --shadow: 0 24px 60px -24px rgba(20, 30, 40, 0.35);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 17px; line-height: 1.6;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --background: #17171c; --surface: #22222a; --text: #f0f0f5; --secondary: #bbbbca;
+        --accent: #b8b0ff; --accent-soft: rgba(184, 176, 255, 0.14); --border: #41414d; --on-accent: #17171c;
+        --shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.7); }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body { margin: 0; background: var(--background); color: var(--text); }
+    a { color: var(--accent); text-underline-offset: 0.18em; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+    img { max-width: 100%; height: auto; display: block; }
+    .skip-link { position: absolute; top: 8px; left: 8px; transform: translateY(-200%); padding: 8px 16px; background: var(--surface); z-index: 10; }
+    .skip-link:focus { transform: none; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+    /* Header */
+    .site-header { position: sticky; top: 0; z-index: 5; backdrop-filter: saturate(180%) blur(16px); -webkit-backdrop-filter: saturate(180%) blur(16px);
+      background: color-mix(in srgb, var(--background) 78%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent); }
+    .site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-top: 12px; padding-bottom: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 1.15rem; font-weight: 700; letter-spacing: -0.03em; color: var(--text); text-decoration: none; }
+    .brand img { width: 30px; height: 30px; border-radius: 8px; }
+    nav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+    nav a { padding: 6px 0; text-decoration: none; font-weight: 500; }
+    nav a[aria-current="page"] { font-weight: 700; color: var(--text); }
+
+    /* Hero */
+    .hero { padding: 72px 0 40px; overflow: hidden; }
+    .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 48px; align-items: center; }
+    .eyebrow { display: inline-block; padding: 4px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: 0.85rem; margin-bottom: 16px; }
+    h1 { margin: 0 0 18px; font-size: clamp(2.3rem, 5.5vw, 3.6rem); line-height: 1.05; letter-spacing: -0.045em; }
+    h1 .accent { background: linear-gradient(100deg, #5146dc, var(--sky) 55%, var(--warm)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    @media (prefers-color-scheme: dark) { h1 .accent { background-image: linear-gradient(100deg, #b8b0ff, #6fd3ff 55%, #ff9a73); } }
+    .lede { font-size: 1.2rem; color: var(--secondary); margin: 0 0 28px; max-width: 34ch; }
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .button { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; font-weight: 600; text-decoration: none; border: 1px solid transparent; }
+    .button.secondary { border-color: var(--border); color: var(--text); background: var(--surface); }
+    .store-badge { display: inline-flex; align-items: center; border-radius: 10px; }
+    .store-badge img { height: 50px; width: auto; }
+    .platforms { margin: 22px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+    .platforms li { padding: 5px 13px; border-radius: 999px; background: var(--accent-soft); font-size: 0.88rem; font-weight: 600; }
+    .platforms li.soon { background: transparent; border: 1px dashed var(--border); color: var(--secondary); font-weight: 500; }
+
+    .stage { position: relative; display: flex; justify-content: center; align-items: center; padding-bottom: 30px; min-width: 0; }
+    .phone { border-radius: 44px; padding: 9px; background: linear-gradient(160deg, #2c2c33, #0f0f12); box-shadow: var(--shadow); width: 46%; max-width: 280px; }
+    .phone img { border-radius: 36px; }
+    .stage .phone:first-child { transform: rotate(-4deg); }
+    .stage .phone + .phone { margin-left: -6%; transform: translateY(28px) rotate(5deg); }
+    .watch { position: absolute; left: 2%; bottom: 0; width: 26%; max-width: 150px; border-radius: 30%/26%; padding: 7px; background: linear-gradient(160deg, #3a3a42, #0f0f12); box-shadow: var(--shadow); }
+    .watch img { border-radius: 26%/22%; }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    .section-head { max-width: 720px; margin-bottom: 32px; }
+    h2 { margin: 0 0 10px; font-size: clamp(1.7rem, 3.6vw, 2.4rem); line-height: 1.15; letter-spacing: -0.035em; }
+    .section-head p { margin: 0; color: var(--secondary); font-size: 1.08rem; }
+
+    /* Feature showcase (tabs) */
+    .showcase { display: grid; grid-template-columns: minmax(260px, 0.8fr) minmax(0, 1.7fr); gap: 32px; align-items: start; }
+    .showcase > *, .hero .wrap > *, .band > * { min-width: 0; }
+    .tablist { display: flex; flex-direction: column; gap: 6px; }
+    .tab { text-align: left; width: 100%; font: inherit; color: var(--text); background: transparent; border: 1px solid transparent; border-radius: 16px; padding: 14px 16px; cursor: pointer; display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: start; transition: background 0.2s, border-color 0.2s; }
+    .tab:hover { background: var(--surface); }
+    .tab[aria-selected="true"] { background: var(--surface); border-color: var(--border); box-shadow: 0 10px 30px -18px rgba(0,0,0,.4); }
+    .tab .icon { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+    .tab .icon svg { width: 20px; height: 20px; }
+    .tab strong { display: block; font-size: 1rem; }
+    .tab span.sub { display: block; color: var(--secondary); font-size: 0.88rem; line-height: 1.4; margin-top: 2px; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 20px; box-shadow: var(--shadow); }
+    .panel[hidden] { display: none; }
+    .panel figure { margin: 0; }
+    .panel .shot { border-radius: 14px; border: 1px solid var(--border); cursor: zoom-in; margin: 0 auto; max-height: 640px; width: auto; animation: fade 0.45s ease; transition: opacity 0.25s ease; }
+    .panel .shot.phone-shot { border-radius: 28px; }
+    .panel h3 { margin: 18px 4px 6px; font-size: 1.3rem; letter-spacing: -0.02em; }
+    .panel ul { margin: 0 4px; padding-left: 20px; color: var(--secondary); }
+    .panel li + li { margin-top: 6px; }
+    .panel li strong { color: var(--text); }
+    .shot-note { margin: 10px 4px 0; color: var(--secondary); font-size: 0.85rem; text-align: center; }
+    .fading { opacity: 0 !important; }
+    @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .panel .shot { animation: none; transition: none; } }
+
+    /* Device switcher */
+    .device-switch { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; margin-top: 20px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); }
+    .device-switch button { font: inherit; font-size: 0.9rem; font-weight: 600; color: var(--secondary); background: transparent; border: 0; border-radius: 999px; padding: 7px 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: background 0.2s, color 0.2s; }
+    .device-switch button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+    .device-switch button:hover { color: var(--text); }
+    .device-switch button[aria-checked="true"] { background: var(--accent); color: var(--on-accent); }
+
+    /* Feature grid */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 16px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 22px; }
+    .card h3 { margin: 12px 0 6px; font-size: 1.08rem; letter-spacing: -0.01em; }
+    .card p { margin: 0; color: var(--secondary); font-size: 0.95rem; }
+    .card .icon { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+    .card .icon svg { width: 22px; height: 22px; }
+
+    /* Watch */
+    .wrist { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 40px; align-items: center; padding: 40px; border-radius: 28px; border: 1px solid var(--border);
+      background: radial-gradient(120% 130% at 0% 0%, var(--accent-soft), transparent 70%), var(--surface); }
+    .wrist .watch { position: static; width: 70%; max-width: 230px; margin: 0 auto; padding: 12px; }
+    .wrist p { color: var(--secondary); margin: 0 0 12px; }
+
+    /* Privacy band */
+    .band { background: linear-gradient(135deg, #5146dc, #3a31ad 60%, #1f2a5c); color: #f2f1ff; border-radius: 28px; padding: 40px; display: grid; grid-template-columns: 1.5fr 1fr; gap: 32px; align-items: center; }
+    .band h2 { color: #fff; }
+    .band p { color: #dcd9ff; margin: 0; }
+    .band ul { margin: 0; padding-left: 20px; color: #ecebff; }
+    .band li + li { margin-top: 6px; }
+    .band a { color: #fff; }
+
+    footer { padding: 40px 0 56px; color: var(--secondary); font-size: 0.9rem; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid var(--border); padding-top: 24px; }
+
+    /* Lightbox */
+    dialog.lightbox { border: 0; padding: 0; background: transparent; max-width: min(96vw, 1600px); max-height: 94vh; }
+    dialog.lightbox::backdrop { background: rgba(8, 10, 14, 0.82); backdrop-filter: blur(4px); }
+    dialog.lightbox img { max-height: 86vh; width: auto; margin: 0 auto; border-radius: 12px; }
+    dialog.lightbox p { color: #e6e6ee; text-align: center; margin: 12px 0 0; }
+    dialog.lightbox .close { position: fixed; top: 16px; right: 20px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,.16); color: #fff; font-size: 1.4rem; cursor: pointer; }
+
+    /* Reveal on scroll */
+    .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .js .reveal.visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } }
+
+    @media (max-width: 900px) {
+      .hero .wrap, .showcase, .band, .wrist { grid-template-columns: 1fr; }
+      .hero { padding-top: 40px; }
+      .tablist { flex-direction: row; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+      .tab { min-width: 230px; scroll-snap-align: start; }
+      .band, .wrist { padding: 28px; }
+      .wrap { padding: 0 16px; }
+      section { padding: 44px 0; }
+      nav { gap: 4px 14px; font-size: 0.95rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="#top"><img src="zero-hour/images/icon.png" width="30" height="30" alt="">Zero Hour</a>
+      <nav aria-label="Zero Hour pages">
+        <a href="index.html"><span aria-hidden="true">‹ </span>All apps</a>
+        <a href="Zero-Hour-Features-Page.html" aria-current="page">Features</a>
+        <a href="Zero-Hour-Support-Page.html">Support</a>
+        <a href="Zero-Hour-Privacy-Page.html">Privacy policy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="hero" id="top">
+      <div class="wrap">
+        <div>
+          <span class="eyebrow">Countdowns · Alerts · Widgets</span>
+          <h1>Count down to <span class="accent">what’s next.</span></h1>
+          <p class="lede">Birthdays, trips, anniversaries and personal milestones, counted down in days, hours, minutes and seconds.</p>
+          <div class="cta">
+            <a class="store-badge" href="https://apps.apple.com/app/id6818877138"><img src="zero-hour/badges/app-store-black.svg" width="150" height="50" alt="Download Zero Hour on the App Store"></a>
+            <a class="button secondary" href="#features">See the features</a>
+          </div>
+          <ul class="platforms" aria-label="Available on">
+            <li>iPhone</li><li>iPad</li><li>Apple Watch</li>
+            <li class="soon">Mac · coming soon</li><li class="soon">Apple Vision Pro · coming soon</li>
+          </ul>
+        </div>
+        <div class="stage">
+          <div class="phone"><img src="zero-hour/images/iphone/countdown.jpg" width="644" height="1399" alt="Zero Hour on iPhone counting down 14 days to A weekend away, above a list of upcoming events."></div>
+          <div class="phone"><img src="zero-hour/images/iphone/birthday.jpg" width="644" height="1399" alt="Zero Hour on iPhone with an orange countdown to Mia’s birthday." loading="lazy"></div>
+          <div class="watch"><img src="zero-hour/images/watch/next-event.jpg" width="422" height="514" alt="Zero Hour on Apple Watch showing the next event." loading="lazy"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2>Every moment, its own countdown</h2>
+          <p>Choose a feature to see it, and a device to see it on.</p>
+          <div class="device-switch" role="radiogroup" aria-label="Show screenshots for">
+            <button type="button" role="radio" data-device="iphone" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/></svg>iPhone</button>
+            <button type="button" role="radio" data-device="ipad" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/></svg>iPad</button>
+            <button type="button" role="radio" data-device="duo" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M12 5v14"/></svg>iPhone Duo</button>
+          </div>
+        </div>
+        <div class="showcase reveal">
+          <div class="tablist" role="tablist" aria-label="Features" aria-orientation="vertical">
+            <button class="tab" role="tab" id="tab-countdown" aria-controls="panel-countdown" aria-selected="true">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/></svg></span>
+              <span><strong>Live countdowns</strong><span class="sub">Days, hours, minutes and seconds</span></span>
+            </button>
+            <button class="tab" role="tab" id="tab-alerts" aria-controls="panel-alerts" aria-selected="false" tabindex="-1">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg></span>
+              <span><strong>Alerts at zero</strong><span class="sub">An alarm, a notification, or both</span></span>
+            </button>
+            <button class="tab" role="tab" id="tab-icons" aria-controls="panel-icons" aria-selected="false" tabindex="-1">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M17.5 14l1.2 2.3 2.3 1.2-2.3 1.2-1.2 2.3-1.2-2.3-2.3-1.2 2.3-1.2z"/></svg></span>
+              <span><strong>Icons and colours</strong><span class="sub">34 icons, two of your own, nine themes</span></span>
+            </button>
+            <button class="tab" role="tab" id="tab-swipe" aria-controls="panel-swipe" aria-selected="false" tabindex="-1">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span>
+              <span><strong>Swipe through what’s coming</strong><span class="sub">Bring any event into focus</span></span>
+            </button>
+          </div>
+
+          <div>
+            <div class="panel" role="tabpanel" id="panel-countdown" aria-labelledby="tab-countdown">
+              <figure><img class="shot" data-shot="countdown" src="zero-hour/images/iphone/countdown.jpg" width="644" height="1399" loading="lazy" alt="The Next Up countdown to A weekend away, with eight upcoming events listed below."><figcaption class="shot-note" hidden></figcaption></figure>
+              <h3>See exactly how long is left</h3>
+              <ul>
+                <li><strong>Next Up</strong> always shows your nearest event, ticking down to the second.</li>
+                <li>Every upcoming event sits in one list, soonest first. Tap one to show its countdown.</li>
+                <li>On iPad and iPhone Duo, the countdown and your list sit <strong>side by side</strong>.</li>
+              </ul>
+            </div>
+            <div class="panel" role="tabpanel" id="panel-alerts" aria-labelledby="tab-alerts" hidden>
+              <figure><img class="shot" data-shot="alerts" src="zero-hour/images/iphone/editor-and-alerts.jpg" width="644" height="1399" loading="lazy" alt="The Edit event screen with a title, date and time, and switches for Alarm at zero and Notification at zero."><figcaption class="shot-note" hidden></figcaption></figure>
+              <h3>Know the moment it arrives</h3>
+              <ul>
+                <li>Turn on an <strong>alarm</strong>, a <strong>notification</strong>, or both, for each event.</li>
+                <li>Alarms can sound through Silent Mode and Focus. Notifications follow your device’s settings.</li>
+                <li>Both work while Zero Hour is closed. You choose alerts separately on each device.</li>
+              </ul>
+            </div>
+            <div class="panel" role="tabpanel" id="panel-icons" aria-labelledby="tab-icons" hidden>
+              <figure><img class="shot" data-shot="icons" src="zero-hour/images/iphone/icons.jpg" width="644" height="1399" loading="lazy" alt="The Choose icon screen with two custom icons above a searchable grid of icons such as Travel, Birthday, Music and Milestone."><figcaption class="shot-note" hidden></figcaption></figure>
+              <h3>Give every event its own look</h3>
+              <ul>
+                <li>Search <strong>34 built-in icons</strong> for trips, celebrations, shopping, sport and more.</li>
+                <li>Set up <strong>two custom icons</strong> with your own name and symbol.</li>
+                <li>Pick from <strong>nine colour themes</strong> for each countdown.</li>
+              </ul>
+            </div>
+            <div class="panel" role="tabpanel" id="panel-swipe" aria-labelledby="tab-swipe" hidden>
+              <figure><img class="shot" data-shot="swipe" src="zero-hour/images/iphone/birthday.jpg" width="644" height="1399" loading="lazy" alt="An orange countdown to Mia’s birthday, the second of eight events, selected in the list."><figcaption class="shot-note" hidden></figcaption></figure>
+              <h3>Look further ahead</h3>
+              <ul>
+                <li><strong>Swipe left or right</strong> on the countdown to move through your events.</li>
+                <li>Or tap any event in the list to bring it into focus.</li>
+                <li>On iPhone Duo, your selected event and any edit stay with you as you fold or unfold.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="watch">
+      <div class="wrap">
+        <div class="wrist reveal">
+          <div class="watch"><img src="zero-hour/images/watch/next-event.jpg" width="422" height="514" loading="lazy" alt="Zero Hour on Apple Watch: Next event, A weekend away, in 14 days, 7 hours, 57 minutes and 7 seconds."></div>
+          <div>
+            <h2>Your next countdown, on your wrist</h2>
+            <p>The Apple Watch companion shows your next event at a glance. It gets your events from your paired iPhone.</p>
+            <p>On your Home Screen, small and medium widgets keep your next event in view.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="everything">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2>Simple by design</h2>
+          <p>Everything you need to keep the moments that matter in view.</p>
+        </div>
+        <div class="grid reveal">
+          <div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19.5 10 4 4 0 0 1 18 18z"/></svg></div><h3>iCloud sync</h3><p>Events sync through your private iCloud between your iPhone and iPad, and offline changes catch up later.</p></div>
+          <div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="18" height="8" rx="2"/></svg></div><h3>Home Screen widgets</h3><p>Small and medium widgets show your next event without opening the app.</p></div>
+          <div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="6" width="10" height="12" rx="3"/><path d="M9 6l1-3h4l1 3M9 18l1 3h4l1-3"/></svg></div><h3>Apple Watch</h3><p>Check the next countdown on your wrist.</p></div>
+          <div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M12 5v14"/></svg></div><h3>iPhone Duo ready</h3><p>A focused countdown when folded, and your list alongside it when unfolded.</p></div>
+          <div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div><h3>No account</h3><p>Start counting down straight away. No sign-up, ads or subscriptions.</p></div>
+          <div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg></div><h3>Free</h3><p>Zero Hour is free on the App Store.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="band reveal">
+          <div>
+            <h2>Your events stay yours</h2>
+            <p>Zero Hour has no server of its own. Events stay on your device, or in your private iCloud database when iCloud is on. The developer never receives your event content through the app.</p>
+          </div>
+          <ul>
+            <li>No analytics, advertising or tracking</li>
+            <li>Alert choices stay on each device</li>
+            <li><a href="Zero-Hour-Privacy-Page.html">Read the privacy policy</a></li>
+            <li><a href="https://apps.apple.com/app/id6818877138">Get Zero Hour on the App Store</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span style="display:flex; align-items:center; gap:16px; flex-wrap:wrap"><a class="store-badge" href="https://apps.apple.com/app/id6818877138"><img src="zero-hour/badges/app-store-black.svg" width="120" height="40" style="height:40px" alt="Download Zero Hour on the App Store"></a>© 2026 Stewart Dunn · <a href="index.html">More apps</a></span>
+      <span><a href="Zero-Hour-Support-Page.html">Support</a> · <a href="Zero-Hour-Privacy-Page.html">Privacy policy</a></span>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" aria-label="Screenshot">
+    <button class="close" aria-label="Close">×</button>
+    <img alt="">
+    <p></p>
+  </dialog>
+
+  <script>
+    // Feature tabs: click, or use the arrow keys, Home and End.
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+    function select(tab, focus) {
+      tabs.forEach(t => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', on);
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) tab.focus();
+    }
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(tab, false));
+      tab.addEventListener('keydown', e => {
+        const keys = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+        let next = null;
+        if (e.key in keys) next = tabs[(i + keys[e.key] + tabs.length) % tabs.length];
+        if (e.key === 'Home') next = tabs[0];
+        if (e.key === 'End') next = tabs[tabs.length - 1];
+        if (next) { e.preventDefault(); select(next, true); }
+      });
+    });
+
+    // Device switcher for the feature screenshots.
+    const SIZE = { iphone: [644, 1399], ipad: [1200, 1600], duo: [1400, 985] };
+    const SHOTS = {
+      countdown: { iphone: 'iphone/countdown.jpg', ipad: 'ipad/countdown.jpg', duo: 'duo/countdown.jpg' },
+      alerts:    { iphone: 'iphone/editor-and-alerts.jpg', ipad: 'ipad/editor-and-alerts.jpg', duo: 'ipad/editor-and-alerts.jpg' },
+      icons:     { iphone: 'iphone/icons.jpg', ipad: 'ipad/icons.jpg', duo: 'duo/icons.jpg' },
+      swipe:     { iphone: 'iphone/birthday.jpg', ipad: 'ipad/birthday.jpg', duo: 'duo/birthday.jpg' }
+    };
+    const NOTES = { alerts: { duo: 'Shown on iPad. The editor works the same on iPhone Duo.' } };
+    function setDevice(device, animate) {
+      document.querySelectorAll('.device-switch [role="radio"]').forEach(b => {
+        const on = b.dataset.device === device;
+        b.setAttribute('aria-checked', on);
+        b.tabIndex = on ? 0 : -1;
+      });
+      document.querySelectorAll('img[data-shot]').forEach(img => {
+        const key = img.dataset.shot;
+        const path = SHOTS[key][device];
+        const [w, h] = SIZE[path.split('/')[0]];
+        const apply = () => {
+          img.src = 'zero-hour/images/' + path;
+          img.width = w; img.height = h;
+          img.classList.toggle('phone-shot', path.startsWith('iphone/'));
+          img.classList.remove('fading');
+        };
+        if (animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          img.classList.add('fading'); setTimeout(apply, 180);
+        } else apply();
+        const note = img.closest('figure').querySelector('.shot-note');
+        const text = NOTES[key]?.[device];
+        note.hidden = !text; note.textContent = text || '';
+      });
+      try { localStorage.setItem('zero-hour-device', device); } catch (e) {}
+    }
+    const radios = [...document.querySelectorAll('.device-switch [role="radio"]')];
+    radios.forEach((radio, i) => {
+      radio.addEventListener('click', () => setDevice(radio.dataset.device, true));
+      radio.addEventListener('keydown', e => {
+        const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (!step) return;
+        e.preventDefault();
+        const next = radios[(i + step + radios.length) % radios.length];
+        setDevice(next.dataset.device, true); next.focus();
+      });
+    });
+    let saved = null;
+    try { saved = localStorage.getItem('zero-hour-device'); } catch (e) {}
+    const guess = /Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1 ? 'ipad' : 'iphone';
+    const asked = new URLSearchParams(location.search).get('device');
+    setDevice(SIZE[asked] ? asked : SIZE[saved] ? saved : guess, false);
+
+    // Lightbox for screenshots.
+    const box = document.querySelector('dialog.lightbox');
+    const boxImg = box.querySelector('img');
+    const boxCaption = box.querySelector('p');
+    document.querySelectorAll('.panel .shot').forEach(img => img.addEventListener('click', () => {
+      boxImg.src = img.src; boxImg.alt = img.alt;
+      boxCaption.textContent = img.closest('.panel').querySelector('h3').textContent;
+      box.showModal();
+    }));
+    box.querySelector('.close').addEventListener('click', () => box.close());
+    box.addEventListener('click', e => { if (e.target === box) box.close(); });
+
+    // Gentle reveal as sections scroll into view; show everything if unsupported.
+    if (!('IntersectionObserver' in window)) {
+      document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+    } else {
+      const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+      }), { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }
+  </script>
+</body>
+</html>
