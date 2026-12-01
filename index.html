@@ -3,22 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Apps by Stewart Dunn — Agendex, Fintrack and Zero Hour</title>
-  <meta name="description" content="Agendex, a paper-style diary. Fintrack, a spending tracker. Zero Hour, a countdown app. Features, support and privacy policies.">
+  <title>Apps by Stewart Dunn — Agendex, Fintrack, Zero Hour and Threadkeeper</title>
+  <meta name="description" content="Agendex, a paper-style diary. Fintrack, a spending tracker. Zero Hour, a countdown app. Threadkeeper, an archive for your iPhone conversations. Features, support and privacy policies.">
   <meta property="og:title" content="Apps by Stewart Dunn">
-  <meta property="og:description" content="Agendex, Fintrack and Zero Hour for Apple devices.">
+  <meta property="og:description" content="Agendex, Fintrack, Zero Hour and Threadkeeper for Apple devices.">
   <meta property="og:image" content="https://apps.sdmail.net/agendex/images/week.jpg">
   <style>
     :root {
       color-scheme: light dark;
       --background: #f5f5fa; --surface: #ffffff; --text: #20202a; --secondary: #626273; --border: #dedee9;
-      --agendex: #0b6b63; --fintrack: #2f6b4a; --zero: #5146dc; --warm: #e07a2e; --on-accent: #fff;
+      --agendex: #0b6b63; --fintrack: #2f6b4a; --zero: #5146dc; --keeper: #0a7f91; --warm: #e07a2e; --on-accent: #fff;
       --shadow: 0 24px 60px -24px rgba(20, 30, 40, 0.35);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 17px; line-height: 1.6;
     }
     @media (prefers-color-scheme: dark) {
       :root { --background: #17171c; --surface: #22222a; --text: #f0f0f5; --secondary: #bbbbca; --border: #41414d;
-        --agendex: #74d6c9; --fintrack: #8fd3a8; --zero: #b8b0ff; --on-accent: #17171c; --shadow: 0 24px 60px -24px rgba(0,0,0,.7); }
+        --agendex: #74d6c9; --fintrack: #8fd3a8; --zero: #b8b0ff; --keeper: #5fd4e4; --on-accent: #17171c; --shadow: 0 24px 60px -24px rgba(0,0,0,.7); }
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -32,6 +32,7 @@
     .agendex { --accent: var(--agendex); --tint: rgba(11,107,99,.13); }
     .fintrack { --accent: var(--fintrack); --tint: rgba(47,107,74,.14); }
     .zero { --accent: var(--zero); --tint: rgba(81,70,220,.13); }
+    .keeper { --accent: var(--keeper); --tint: rgba(10,127,145,.13); }
 
     .site-header { position: sticky; top: 0; z-index: 5; backdrop-filter: saturate(180%) blur(16px); -webkit-backdrop-filter: saturate(180%) blur(16px);
       background: color-mix(in srgb, var(--background) 78%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent); }
@@ -87,6 +88,19 @@
     .units b { display: block; font-size: clamp(1.5rem, 5vw, 2.4rem); line-height: 1.1; font-variant-numeric: tabular-nums; }
     .units span { font-size: .75rem; opacity: .9; }
 
+    .mac { margin: 0 auto; max-width: 520px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); overflow: hidden; font-size: 13px; line-height: 1.4; }
+    .mac .bar { display: flex; align-items: center; gap: 7px; padding: 10px 14px; border-bottom: 1px solid var(--border); }
+    .mac .bar i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; }
+    .mac .bar i:nth-child(2) { background: #febc2e; } .mac .bar i:nth-child(3) { background: #28c840; }
+    .mac .bar b { margin-left: auto; padding: 2px 9px; border-radius: 999px; background: var(--keeper); color: var(--on-accent); font-size: 11px; }
+    .mac .chat { padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+    .mac .day { align-self: center; color: var(--secondary); font-size: 11px; }
+    .mac .msg { max-width: 78%; padding: 7px 12px; border-radius: 16px; }
+    .mac .in { align-self: flex-start; background: color-mix(in srgb, var(--text) 9%, transparent); }
+    .mac .out { align-self: flex-end; background: #0a84ff; color: #fff; }
+    .mac .wa { align-self: flex-end; background: #0a8f80; color: #fff; }
+    .mac .call { align-self: center; color: var(--secondary); font-size: 11.5px; }
+
     footer { padding: 40px 0 56px; color: var(--secondary); font-size: .92rem; }
     footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; border-top: 1px solid var(--border); padding-top: 24px; }
 
@@ -106,19 +120,20 @@
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="#content">Apps by Stewart Dunn</a>
-      <nav aria-label="Apps"><a href="#agendex">Agendex</a><a href="#fintrack">Fintrack</a><a href="#zero-hour">Zero Hour</a></nav>
+      <nav aria-label="Apps"><a href="#agendex">Agendex</a><a href="#fintrack">Fintrack</a><a href="#zero-hour">Zero Hour</a><a href="#threadkeeper">Threadkeeper</a></nav>
     </div>
   </header>
 
   <main id="content">
     <section class="hero">
       <div class="wrap">
-        <h1>Apps for your days, your money and your big dates</h1>
-        <p class="lede">A paper-style diary, a spending tracker and a countdown app, made for Apple devices.</p>
+        <h1>Apps for your days, your money, your big dates and your conversations</h1>
+        <p class="lede">A paper-style diary, a spending tracker, a countdown app and an archive for your iPhone conversations, made for Apple devices.</p>
         <ul class="launcher">
           <li><a href="#agendex"><img src="agendex/images/icon.png" width="256" height="256" alt="">Agendex</a></li>
           <li><a href="#fintrack"><img src="fintrack/images/icon.png" width="256" height="256" alt="">Fintrack</a></li>
           <li><a href="#zero-hour"><img src="zero-hour/images/icon.png" width="256" height="256" alt="">Zero Hour</a></li>
+          <li><a href="#threadkeeper"><img src="threadkeeper/images/icon.png" width="256" height="256" alt="">Threadkeeper</a></li>
         </ul>
       </div>
     </section>
@@ -181,6 +196,34 @@
             <strong>New Year’s Day</strong><span class="when" id="when">1 January</span>
             <div class="units" aria-hidden="true">
               <div><b id="d">31</b><span>days</span></div><div><b id="h">08</b><span>hours</span></div><div><b id="m">00</b><span>mins</span></div><div><b id="s">00</b><span>secs</span></div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="app keeper" id="threadkeeper">
+      <div class="wrap"><div class="card flip">
+        <div class="copy">
+          <div class="title"><img src="threadkeeper/images/icon.png" width="64" height="64" alt=""><div><h2>Threadkeeper</h2><p class="status">Free download for Mac</p></div></div>
+          <h3>Keep every conversation, for good</h3>
+          <p>Back up your iPhone to your Mac and keep your Messages, WhatsApp chats, call history and voice memos in a permanent, encrypted, searchable archive, even after you delete them from your iPhone.</p>
+          <ul class="points"><li>Mac</li><li>iPhone backups</li></ul>
+          <div class="actions">
+            <a class="button" href="threadkeeper/Threadkeeper.dmg" download>Download for Mac</a>
+            <a href="Threadkeeper-Features-Page.html">Explore Threadkeeper</a>
+          </div>
+          <div class="links"><a href="Threadkeeper-Support-Page.html">Support</a><a href="Threadkeeper-Privacy-Page.html">Privacy policy</a></div>
+        </div>
+        <div class="stage">
+          <div class="mac" role="img" aria-label="Illustration of a conversation in Threadkeeper’s archive, with iMessage and WhatsApp messages and a FaceTime call">
+            <div class="bar" aria-hidden="true"><i></i><i></i><i></i><b>Archive</b></div>
+            <div class="chat" aria-hidden="true">
+              <span class="day">Saturday 14 March 2026</span>
+              <div class="msg in">Look who learnt to swim this morning!</div>
+              <div class="msg out">No way! That’s amazing 🎉</div>
+              <span class="call">Outgoing FaceTime call, 12:41</span>
+              <div class="msg wa">Sending you the video on WhatsApp now</div>
             </div>
           </div>
         </div>

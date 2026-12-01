@@ -1,0 +1,49 @@
+THREADKEEPER SOFTWARE LICENCE
+Version 1, November 2026
+
+Threadkeeper is free software in the sense that it costs nothing. It is not open-source software. Copyright © 2026 Stewart Dunn. All rights reserved.
+
+By installing or using Threadkeeper you agree to this licence. If you don’t agree, don’t install or use it.
+
+1. YOUR LICENCE
+You may install and use Threadkeeper, free of charge, on Macs that you own or control, to back up, archive, view and export your own data, or data you are entitled to access.
+
+2. WHAT YOU MAY NOT DO
+Except as allowed in section 4 or by law, you may not:
+(a) copy, share, publish, sell, rent or otherwise distribute Threadkeeper, or make it available for others to download, without written permission from the developer;
+(b) modify, adapt or translate Threadkeeper, or create works based on it;
+(c) reverse engineer, decompile or disassemble Threadkeeper;
+(d) remove or change any copyright, licence or other notices in it.
+
+3. OWNERSHIP
+Threadkeeper is licensed, not sold. The developer keeps all rights, title and interest in it, including its name, icon and design. Only the rights stated in this licence are granted to you.
+
+4. OPEN-SOURCE COMPONENTS
+Threadkeeper includes open-source components that are licensed to you under their own licences, listed in Threadkeeper’s Acknowledgements. Nothing in this licence limits your rights under those licences. In particular, for the components licensed under the GNU Lesser General Public License (LGPL), you may modify or replace them, and reverse engineer Threadkeeper for the purpose of debugging such modifications.
+
+5. YOUR DATA
+Threadkeeper works with your iPhone, your backups and the files on your Mac. It does not send your data anywhere. You are responsible for your data, for keeping your passwords safe, and for keeping other copies of anything important. If you lose the password for an encrypted backup or for the archive, its contents cannot be recovered.
+
+6. PRE-RELEASE VERSIONS
+Pre-release and test versions may contain errors and may not work as intended. Don’t rely on them as your only copy of any data.
+
+7. NO WARRANTY
+To the extent permitted by law, Threadkeeper is provided “as is”, without warranty of any kind, express or implied, including warranties of merchantability, fitness for a particular purpose and non-infringement.
+
+8. LIMITATION OF LIABILITY
+To the extent permitted by law, the developer is not liable for any loss or damage arising from the use of, or inability to use, Threadkeeper, including loss of data, loss of profits, or indirect or consequential loss.
+
+9. AUSTRALIAN CONSUMER LAW
+Nothing in this licence excludes, restricts or modifies any guarantee, right or remedy you have under the Australian Consumer Law or other laws that cannot be excluded. Where liability for breach of such a guarantee can be limited, it is limited, at the developer’s option, to supplying the software again or paying the cost of having it supplied again.
+
+10. TRADEMARKS AND AFFILIATION
+Threadkeeper is not affiliated with, endorsed by or sponsored by Apple Inc. or WhatsApp LLC. iPhone, iMessage, FaceTime, Finder and Mac are trademarks of Apple Inc. WhatsApp is a trademark of WhatsApp LLC. These names are used only to describe what Threadkeeper works with.
+
+11. ENDING THIS LICENCE
+This licence ends automatically if you break it. When it ends, you must stop using Threadkeeper and delete all copies. Your own data and exports remain yours.
+
+12. CHANGES
+The developer may update this licence for future versions. Each version of Threadkeeper is covered by the licence it came with.
+
+13. GOVERNING LAW
+This licence is governed by the laws of Queensland, Australia, and you submit to the non-exclusive jurisdiction of its courts.

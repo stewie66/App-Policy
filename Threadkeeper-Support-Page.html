@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Threadkeeper support</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --background: #f5f5fa;
+      --surface: #ffffff;
+      --text: #20202a;
+      --secondary: #626273;
+      --accent: #0a7f91;
+      --border: #dedee9;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--background); color: var(--text); }
+    .page { max-width: 820px; margin: 0 auto; padding: 32px 24px 48px; }
+    .site-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      margin-bottom: 24px;
+    }
+    .brand { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.03em; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+    nav a { display: inline-block; padding: 8px 0; }
+    nav a[aria-current="page"] { font-weight: 700; }
+    main {
+      padding: clamp(24px, 5vw, 48px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+    }
+    h1 { margin: 0 0 24px; font-size: clamp(1.8rem, 5vw, 2.4rem); line-height: 1.2; letter-spacing: -0.04em; }
+    h2 { margin: 36px 0 12px; font-size: 1.25rem; line-height: 1.35; letter-spacing: -0.02em; }
+    p { margin: 0 0 18px; }
+    ul, ol { margin: 0 0 18px; padding-left: 24px; }
+    li + li { margin-top: 8px; }
+    a { color: var(--accent); text-underline-offset: 0.18em; overflow-wrap: anywhere; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+    .draft-note { color: var(--secondary); padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+    .skip-link { position: absolute; top: 8px; left: 8px; transform: translateY(-200%); padding: 8px 16px; background: var(--surface); z-index: 1; }
+    .skip-link:focus { transform: none; }
+    main > :last-child { margin-bottom: 0; }
+    @media (prefers-color-scheme: dark) {
+      :root { --background: #17171c; --surface: #22222a; --text: #f0f0f5; --secondary: #bbbbca; --accent: #5fd4e4; --border: #41414d; }
+    }
+    @media (max-width: 480px) {
+      .page { padding: 24px 16px 32px; }
+      main { border-radius: 20px; }
+    }
+    @media print {
+      :root { color-scheme: light; --surface: #fff; --text: #000; --secondary: #333; --accent: #000; }
+      body { background: #fff; }
+      .page { max-width: none; padding: 0; }
+      .site-header, .skip-link { display: none; }
+      main { border: 0; padding: 0; }
+      h2 { break-after: avoid; }
+      p, li { orphans: 3; widows: 3; }
+    }
+    table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 0.95rem; }
+    th, td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--border); }
+    th { font-weight: 600; }
+    h3 { margin: 24px 0 8px; font-size: 1.05rem; letter-spacing: -0.01em; }
+    .download { display: inline-block; padding: 10px 18px; border-radius: 999px; background: var(--accent); color: var(--surface); font-weight: 600; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div class="page">
+    <header class="site-header">
+      <span class="brand">Threadkeeper</span>
+      <nav aria-label="Support and privacy">
+        <a href="index.html"><span aria-hidden="true">‹ </span>All apps</a>
+        <a href="Threadkeeper-Features-Page.html">Features</a>
+        <a href="Threadkeeper-Support-Page.html" aria-current="page">Support</a>
+        <a href="Threadkeeper-Privacy-Page.html">Privacy policy</a>
+      </nav>
+    </header>
+    <main id="content" tabindex="-1">
+<h1>Threadkeeper support</h1>
+      <p>Threadkeeper backs up your iPhone to your Mac and keeps your Messages, WhatsApp chats, call history and voice memos in a permanent, encrypted, searchable archive.</p>
+      <p><a class="download" href="threadkeeper/Threadkeeper.dmg" download>Download Threadkeeper for Mac</a></p>
+      <p>Free · Version 1.1 (34) · macOS 26 or later. Threadkeeper also includes full help: choose <strong>Help › Threadkeeper Help</strong> in the app.</p>
+      <h2 id="install">Install Threadkeeper</h2>
+      <ol>
+      <li>Download the disk image and open it.</li>
+      <li>Drag Threadkeeper into the Applications folder in its window.</li>
+      <li>Open Threadkeeper from Applications or Spotlight.</li>
+      <li>Read the licence shown at first launch, then choose <strong>Agree</strong>.</li>
+      </ol>
+      <p>Threadkeeper is signed with a Developer ID and notarized by Apple. To update, download the latest version and replace the copy in Applications. Your backups, archive and settings are kept.</p>
+      <h2 id="get-started">Get started</h2>
+      <p>The first time you open Threadkeeper, the <strong>Setup Assistant</strong> walks you through these steps. To run it again, choose <strong>Threadkeeper › Setup Assistant…</strong></p>
+      <ol>
+      <li><strong>Turn on encrypted backups.</strong> Connect your iPhone, select it in Finder and turn on <strong>Encrypt local backup</strong>. iOS only includes call history in encrypted backups. Keep the password safe: without it, backups can’t be opened.</li>
+      <li><strong>Choose where backups are saved.</strong> A backup can be as large as the data on your iPhone, so a separate data disk is ideal.</li>
+      <li><strong>Make your first backup.</strong> Click <strong>Back Up Now</strong>. The first backup copies everything and can take an hour or more; later ones only copy what changed.</li>
+      <li><strong>Create your archive.</strong> Click <strong>Create Archive…</strong>, choose where to keep it and a password, then click <strong>Add to Archive</strong> next to your backup.</li>
+      <li><strong>Optional: back up automatically.</strong> In Settings, choose <strong>Back Up Automatically</strong> and turn on <strong>Open Threadkeeper at Login</strong>.</li>
+      </ol>
+      <h2 id="finder-backups">Already back up in Finder?</h2>
+      <p>You can keep doing that. In Settings, set <strong>Back Up With</strong> to <strong>Finder</strong> and Threadkeeper adds each new Finder backup to the archive while it’s open. Or choose <strong>Threadkeeper</strong> with <strong>Use Finder’s Folder</strong>, so Finder and Threadkeeper share one backup. Reading Finder’s backups needs Full Disk Access.</p>
+      <h2 id="troubleshooting">Troubleshooting</h2>
+      <h3>“No iPhone Connected”</h3>
+      <p>Use a cable that carries data, not just power, and unlock your iPhone. If it asks whether to trust this computer, tap <strong>Trust</strong> and enter your passcode.</p>
+      <h3>The backup seems stuck</h3>
+      <p><strong>Preparing the backup</strong> and <strong>iPhone is preparing the backup</strong> can each take several minutes. At the start, your iPhone asks for its passcode, so unlock it and check. A percentage that pauses is usually a large video being copied.</p>
+      <h3>“The password is incorrect”</h3>
+      <p>Use the password you chose when you turned on <strong>Encrypt local backup</strong> in Finder. If you’ve forgotten it, you can reset it on your iPhone in <strong>Settings › General › Transfer or Reset iPhone › Reset › Reset All Settings</strong>. That also resets other settings, and older backups still need the old password.</p>
+      <h3>No call history</h3>
+      <p>Call history is only included in encrypted backups. Turn on <strong>Encrypt local backup</strong> in Finder, then make a new backup.</p>
+      <h3>Finder backups don’t appear</h3>
+      <ol>
+      <li>Open <strong>System Settings › Privacy &amp; Security › Full Disk Access</strong>.</li>
+      <li>Click <strong>+</strong>, choose <strong>Threadkeeper</strong> in Applications, and turn it on.</li>
+      <li>Quit and reopen Threadkeeper.</li>
+      </ol>
+      <h3>“The archive can’t be found”</h3>
+      <p>The archive’s disk isn’t connected. Connect it and try again.</p>
+      <h3>WhatsApp chats are missing</h3>
+      <p>Make a new backup. Chats from WhatsApp Business aren’t included yet.</p>
+      <h3>Signal and Telegram</h3>
+      <p>Signal keeps its messages out of iPhone backups on purpose, and Telegram keeps most messages in its own cloud, so neither can be archived.</p>
+      <h2 id="keep-a-second-copy">Keep a second copy of your archive</h2>
+      <p>The archive holds things that may no longer exist anywhere else. Keep a copy on another disk, for example with Time Machine, and copy it while Threadkeeper is closed. If you forget the archive password, the archive can’t be opened.</p>
+      <h2 id="requirements">Requirements</h2>
+      <ul>
+      <li>A Mac with macOS 26 or later.</li>
+      <li>An iPhone, and a data cable for the first backup. Later backups can use Wi-Fi.</li>
+      <li>Space for your iPhone backup and archive, ideally on a separate data disk.</li>
+      </ul>
+      <h2 id="open-source">Licence and open-source components</h2>
+      <p>Threadkeeper is free to use under its <a href="threadkeeper/License.txt">licence</a>. It is not affiliated with, endorsed by or sponsored by Apple Inc. or WhatsApp LLC.</p>
+      <p>It includes these open-source components, which are licensed to you under their own licences. Their source code is available here:</p>
+      <table>
+      <thead><tr><th>Component</th><th>Licence</th><th>Source</th></tr></thead>
+      <tbody>
+      <tr><td>libimobiledevice 1.4.0</td><td>LGPL 2.1 or later</td><td><a href="threadkeeper/source/libimobiledevice-1.4.0.tar.bz2">Download</a></td></tr>
+      <tr><td>libimobiledevice-glue 1.3.3</td><td>LGPL 2.1 or later</td><td><a href="threadkeeper/source/libimobiledevice-glue-1.3.3.tar.bz2">Download</a></td></tr>
+      <tr><td>libplist 2.8.1</td><td>LGPL 2.1 or later</td><td><a href="threadkeeper/source/libplist-2.8.1.tar.bz2">Download</a></td></tr>
+      <tr><td>libusbmuxd 2.1.1</td><td>LGPL 2.1 or later</td><td><a href="threadkeeper/source/libusbmuxd-2.1.1.tar.bz2">Download</a></td></tr>
+      <tr><td>OpenSSL 4.1.0</td><td>Apache License 2.0</td><td><a href="https://openssl-library.org/source/">openssl-library.org</a></td></tr>
+      </tbody>
+      </table>
+      <h2 id="contact">Contact</h2>
+      <p>Email <a href="mailto:appsupport@app.sdmail.net">appsupport@app.sdmail.net</a> for help. Include your Mac model, macOS version, Threadkeeper’s version (in <strong>Settings</strong>) and what happened. Please don’t send your passwords or private messages.</p>
+      <p>Read the <a href="Threadkeeper-Privacy-Page.html">Threadkeeper privacy policy</a>.</p>
+    </main>
+  </div>
+</body>
+</html>
