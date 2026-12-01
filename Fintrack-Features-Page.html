@@ -5,7 +5,7 @@
   <script>document.documentElement.classList.add('js')</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fintrack — see where your money goes (beta on TestFlight)</title>
-  <meta name="description" content="Fintrack logs purchases as you pay, imports bank statements, tracks bills and subscriptions, and shows your spending by day, week, month, quarter or year. Everything stays on your iPhone. Now in beta on TestFlight.">
+  <meta name="description" content="Fintrack logs purchases as you pay, imports bank statements, tracks bills and subscriptions, and shows your spending by day, week, month, quarter or year. Everything stays on your iPhone. Available in Australia, New Zealand and the UK; now in beta on TestFlight.">
   <meta property="og:title" content="Fintrack — see where your money goes">
   <meta property="og:description" content="Automatic logging, statement import, bills, subscriptions and budgets, all on your device. Now in beta on TestFlight.">
   <meta property="og:image" content="https://stewie66.github.io/App-Policy/fintrack/images/ipad-overview.jpg">
@@ -65,6 +65,10 @@
     .hero { padding: 64px 0 40px; overflow: hidden; }
     .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
     .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: 0.85rem; margin-bottom: 16px; }
+    .countries { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+    .countries .label { font-size: 0.85rem; font-weight: 600; color: var(--secondary); margin-right: 2px; }
+    .countries li.country { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: 0.85rem; }
+    .countries .flag { font-size: 1.05rem; line-height: 1; }
     .eyebrow .live { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 0 0 rgba(79,154,108,.6); animation: pulse 2s infinite; }
     @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(79,154,108,.55); } 70% { box-shadow: 0 0 0 9px rgba(79,154,108,0); } 100% { box-shadow: 0 0 0 0 rgba(79,154,108,0); } }
     @media (prefers-reduced-motion: reduce) { .eyebrow .live { animation: none; } }
@@ -238,6 +242,12 @@
             <a class="button secondary" href="#features">See the features</a>
           </div>
           <p class="platforms">For iPhone, iPad and iPhone Duo. Fintrack 2.0 is in public testing through TestFlight and isn’t on the App Store yet.</p>
+          <ul class="countries" aria-label="Available in">
+            <li class="label" aria-hidden="true">Available in</li>
+            <li class="country"><span class="flag" aria-hidden="true">🇦🇺</span>Australia</li>
+            <li class="country"><span class="flag" aria-hidden="true">🇳🇿</span>New Zealand</li>
+            <li class="country"><span class="flag" aria-hidden="true">🇬🇧</span>United Kingdom</li>
+          </ul>
         </div>
         <div style="position: relative">
           <div class="phone">
@@ -454,6 +464,7 @@
           <div>
             <h2>Fintrack is in beta</h2>
             <p>Fintrack 2.0 is available to test through Apple’s <strong>TestFlight</strong> app before it comes to the App Store. New builds arrive often, each with notes on what’s new and what to try.</p>
+            <p>Fintrack is made for, and released in, <strong>Australia, New Zealand and the United Kingdom</strong>, where it reads the statement formats of local banks and card providers. More countries are planned.</p>
             <p>As a beta, you may run into the odd rough edge. Your feedback, sent straight from TestFlight with a screenshot, decides what gets fixed and built next.</p>
             <div class="cta" style="margin-top: 20px">
               <a class="button light" href="mailto:appsupport@app.sdmail.net?subject=Fintrack%20TestFlight%20beta&amp;body=I%27d%20like%20to%20join%20the%20Fintrack%20beta.%20My%20Apple%20Account%20email%20is%3A%20">Request a TestFlight invite</a>
