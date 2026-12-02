@@ -8,7 +8,7 @@
   <meta name="description" content="Threadkeeper backs up your iPhone to your Mac and keeps your Messages, WhatsApp chats, call history and voice memos in a permanent, encrypted, searchable archive. Free for macOS 26 or later.">
   <meta property="og:title" content="Threadkeeper — keep every conversation">
   <meta property="og:description" content="A permanent, encrypted, searchable archive of your Messages, WhatsApp chats, call history and voice memos, on your Mac.">
-  <meta property="og:image" content="https://apps.sdmail.net/threadkeeper/images/icon.png">
+  <meta property="og:image" content="https://apps.sdmail.net/threadkeeper/images/messages.jpg">
   <style>
     :root {
       color-scheme: light dark;
@@ -63,29 +63,29 @@
     .platforms { margin: 22px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
     .platforms li { padding: 5px 13px; border-radius: 999px; background: var(--accent-soft); font-size: 0.88rem; font-weight: 600; }
 
-    /* Illustrated Mac window */
-    .mac { border-radius: 14px; background: var(--window); border: 1px solid var(--border); box-shadow: var(--shadow); overflow: hidden; font-size: 13px; line-height: 1.4; }
-    .mac .bar { display: flex; align-items: center; gap: 7px; padding: 10px 14px; border-bottom: 1px solid var(--border); }
-    .mac .bar i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; }
-    .mac .bar i:nth-child(2) { background: #febc2e; } .mac .bar i:nth-child(3) { background: #28c840; }
-    .mac .bar b { margin-left: auto; padding: 2px 9px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 11px; }
-    .mac .body { display: grid; grid-template-columns: 30% 1fr; min-height: 330px; }
-    .mac .side { background: var(--sidebar); padding: 12px 8px; }
-    .mac .side div { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 7px; color: var(--text); }
-    .mac .side div.on { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
-    .mac .side svg { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-    .mac .chat { padding: 14px 16px; display: flex; flex-direction: column; gap: 7px; }
-    .mac .day { align-self: center; color: var(--secondary); font-size: 11px; margin: 2px 0 4px; }
-    .mac .msg { max-width: 76%; padding: 7px 12px; border-radius: 16px; }
-    .mac .in { align-self: flex-start; background: var(--bubble-in); }
-    .mac .out { align-self: flex-end; background: #0a84ff; color: #fff; }
-    .mac .wa { align-self: flex-end; background: #0a8f80; color: #fff; }
-    .mac .call { align-self: center; color: var(--secondary); font-size: 11.5px; display: flex; gap: 6px; align-items: center; }
-    .mac .call svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; }
-    .mac .meta { font-size: 10.5px; color: var(--secondary); align-self: flex-end; margin-top: -4px; }
-    .mac .photo { align-self: flex-start; width: 46%; aspect-ratio: 4 / 3; border-radius: 16px; background: linear-gradient(150deg, #ffcf70, #ff7a59 55%, #7a5cff); position: relative; }
-    .mac .photo::after { content: "LIVE"; position: absolute; left: 8px; top: 8px; font-size: 9px; font-weight: 700; letter-spacing: .06em; padding: 1px 6px; border-radius: 6px; background: rgba(0,0,0,.35); color: #fff; }
-    @media (max-width: 520px) { .mac .side span { display: none; } .mac .body { grid-template-columns: 46px 1fr; } }
+    /* Screenshots */
+    .macshot { border-radius: 12px; box-shadow: var(--shadow), 0 0 0 1px rgba(0,0,0,.08); }
+    .hero .macshot { width: 100%; }
+
+    /* Tour (tabs) */
+    .showcase { display: grid; grid-template-columns: minmax(250px, 0.75fr) minmax(0, 2fr); gap: 32px; align-items: start; }
+    .showcase > * { min-width: 0; }
+    .tablist { display: flex; flex-direction: column; gap: 6px; }
+    .tab { text-align: left; width: 100%; font: inherit; color: var(--text); background: transparent; border: 1px solid transparent; border-radius: 16px; padding: 14px 16px; cursor: pointer; display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: start; transition: background 0.2s, border-color 0.2s; }
+    .tab:hover { background: var(--surface); }
+    .tab[aria-selected="true"] { background: var(--surface); border-color: var(--border); box-shadow: 0 10px 30px -18px rgba(0,0,0,.4); }
+    .tab .icon { width: 36px; height: 36px; border-radius: 10px; }
+    .tab .icon svg { width: 20px; height: 20px; }
+    .tab strong { display: block; font-size: 1rem; }
+    .tab span.sub { display: block; color: var(--secondary); font-size: 0.88rem; line-height: 1.4; margin-top: 2px; }
+    .tab:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .panel[hidden] { display: none; }
+    .panel figure { margin: 0; }
+    .panel a { display: block; cursor: zoom-in; }
+    .panel img { animation: fade 0.45s ease; }
+    .panel figcaption { margin: 14px 4px 0; color: var(--secondary); font-size: 0.95rem; }
+    @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .panel img { animation: none; } }
 
     /* Sections */
     section { padding: 64px 0; }
@@ -142,7 +142,9 @@
     @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } }
 
     @media (max-width: 900px) {
-      .hero .wrap, .band, .split { grid-template-columns: 1fr; }
+      .hero .wrap, .band, .split, .showcase { grid-template-columns: 1fr; }
+      .tablist { flex-direction: row; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+      .tab { min-width: 220px; scroll-snap-align: start; }
       .hero { padding-top: 40px; }
       .band { padding: 28px; }
       .wrap { padding: 0 16px; }
@@ -176,33 +178,55 @@
             <a class="button" href="threadkeeper/Threadkeeper.dmg" download>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Download for Mac
             </a>
-            <a class="button secondary" href="#features">See the features</a>
+            <a class="button secondary" href="#tour">Take a look</a>
           </div>
           <p class="download-note">Free · Version 1.1 (34) · 5.6 MB · Notarized by Apple</p>
           <ul class="platforms" aria-label="Works with">
             <li>Mac · macOS 26 or later</li><li>iPhone</li>
           </ul>
         </div>
-        <div class="mac" role="img" aria-label="Illustration of Threadkeeper’s archive window: a sidebar with Search, People, Messages, WhatsApp, Call History and Voice Memos, beside a conversation with chat bubbles, a Live Photo and a call.">
-          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><b>Archive</b></div>
-          <div class="body" aria-hidden="true">
-            <div class="side">
-              <div><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg><span>Search</span></div>
-              <div class="on"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.3 2.8-5 5.5-5s4.9 1.7 5.5 5"/><circle cx="16.5" cy="9" r="2.6"/><path d="M16 14c2.4 0 4 1.5 4.5 4"/></svg><span>People</span></div>
-              <div><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Messages</span></div>
-              <div><svg viewBox="0 0 24 24"><path d="M5 19l1.2-3.6A7.5 7.5 0 1 1 9 18.4z"/></svg><span>WhatsApp</span></div>
-              <div><svg viewBox="0 0 24 24"><path d="M6.5 3.5 9 4l1.3 4-2 1.6a12 12 0 0 0 6.1 6.1l1.6-2 4 1.3.5 2.5c0 1.4-1.3 2.5-3 2.5A15 15 0 0 1 4 7.5c0-1.7 1.1-3 2.5-4z"/></svg><span>Call History</span></div>
-              <div><svg viewBox="0 0 24 24"><path d="M3 12h1.5M7 8v8M10.5 5v14M14 9v6M17.5 7v10M21 12h-1"/></svg><span>Voice Memos</span></div>
-            </div>
-            <div class="chat">
-              <span class="day">Saturday 14 March 2026</span>
-              <div class="msg in">Look who learnt to swim this morning!</div>
-              <div class="photo"></div>
-              <div class="msg out">No way! That’s amazing 🎉</div>
-              <span class="meta">iMessage · Loved</span>
-              <span class="call"><svg viewBox="0 0 24 24"><path d="M6.5 3.5 9 4l1.3 4-2 1.6a12 12 0 0 0 6.1 6.1l1.6-2 4 1.3.5 2.5c0 1.4-1.3 2.5-3 2.5A15 15 0 0 1 4 7.5c0-1.7 1.1-3 2.5-4z"/></svg>Outgoing FaceTime call, 12:41</span>
-              <div class="msg wa">Sending you the video on WhatsApp now</div>
-            </div>
+        <img class="macshot" src="threadkeeper/images/messages.jpg" width="1600" height="1030" alt="Threadkeeper showing a Messages conversation from the archive, with photos, reactions and an edited message.">
+      </div>
+    </section>
+
+    <section id="tour">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2>Take a look</h2>
+          <p>Every screenshot here uses a demo archive of made-up people and conversations.</p>
+        </div>
+        <div class="showcase reveal">
+          <div class="tablist" role="tablist" aria-label="Threadkeeper screens">
+            <button class="tab" role="tab" id="tab-messages" aria-controls="panel-messages" aria-selected="true" tabindex="0"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span><strong>Messages</strong><span class="sub">Every conversation, as chat bubbles</span></span></button>
+            <button class="tab" role="tab" id="tab-whatsapp" aria-controls="panel-whatsapp" aria-selected="false" tabindex="-1"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19l1.2-3.6A7.5 7.5 0 1 1 9 18.4z"/></svg></span><span><strong>WhatsApp</strong><span class="sub">Chats, photos and voice notes</span></span></button>
+            <button class="tab" role="tab" id="tab-people" aria-controls="panel-people" aria-selected="false" tabindex="-1"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.3 2.8-5 5.5-5s4.9 1.7 5.5 5"/><circle cx="16.5" cy="9" r="2.6"/><path d="M16 14c2.4 0 4 1.5 4.5 4"/></svg></span><span><strong>People</strong><span class="sub">One timeline per person</span></span></button>
+            <button class="tab" role="tab" id="tab-search" aria-controls="panel-search" aria-selected="false" tabindex="-1"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg></span><span><strong>Search</strong><span class="sub">Find any message in seconds</span></span></button>
+            <button class="tab" role="tab" id="tab-calls" aria-controls="panel-calls" aria-selected="false" tabindex="-1"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 3.5 9 4l1.3 4-2 1.6a12 12 0 0 0 6.1 6.1l1.6-2 4 1.3.5 2.5c0 1.4-1.3 2.5-3 2.5A15 15 0 0 1 4 7.5c0-1.7 1.1-3 2.5-4z"/></svg></span><span><strong>Call History</strong><span class="sub">Every call, in detail</span></span></button>
+            <button class="tab" role="tab" id="tab-memos" aria-controls="panel-memos" aria-selected="false" tabindex="-1"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h1.5M7 8v8M10.5 5v14M14 9v6M17.5 7v10M21 12h-1"/></svg></span><span><strong>Voice Memos</strong><span class="sub">Recordings, kept and playable</span></span></button>
+            <button class="tab" role="tab" id="tab-start" aria-controls="panel-start" aria-selected="false" tabindex="-1"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16v12H4zM3 4h18v3H3zM10 11h4"/></svg></span><span><strong>Your archive</strong><span class="sub">Everything at a glance</span></span></button>
+          </div>
+          <div>
+          <div class="panel" role="tabpanel" id="panel-messages" aria-labelledby="tab-messages">
+            <figure><a href="threadkeeper/images/messages.jpg" target="_blank"><img class="macshot" src="threadkeeper/images/messages.jpg" width="1600" height="1030" alt="A Messages conversation from the archive, with photos, reactions and an Edited label." loading="lazy"></a><figcaption>Read iMessage, SMS and RCS conversations offline, grouped by day, with photos, videos, Live Photos, reactions and edits.</figcaption></figure>
+          </div>
+          <div class="panel" role="tabpanel" id="panel-whatsapp" aria-labelledby="tab-whatsapp" hidden>
+            <figure><a href="threadkeeper/images/whatsapp.jpg" target="_blank"><img class="macshot" src="threadkeeper/images/whatsapp.jpg" width="1600" height="1030" alt="A WhatsApp conversation in Threadkeeper, with a photo and a reaction." loading="lazy"></a><figcaption>WhatsApp chats and groups sit alongside your messages, in WhatsApp’s teal, with their photos, videos and files.</figcaption></figure>
+          </div>
+          <div class="panel" role="tabpanel" id="panel-people" aria-labelledby="tab-people" hidden>
+            <figure><a href="threadkeeper/images/people.jpg" target="_blank"><img class="macshot" src="threadkeeper/images/people.jpg" width="1600" height="1030" alt="The People list, with everything from Mum in one timeline, including a FaceTime call." loading="lazy"></a><figcaption>Messages, WhatsApp chats and calls with each person, together in a single timeline, matched by contact name.</figcaption></figure>
+          </div>
+          <div class="panel" role="tabpanel" id="panel-search" aria-labelledby="tab-search" hidden>
+            <figure><a href="threadkeeper/images/search.jpg" target="_blank"><img class="macshot" src="threadkeeper/images/search.jpg" width="1600" height="1030" alt="Searching the archive for “lunch”, with the matching message highlighted in its conversation." loading="lazy"></a><figcaption>Search every conversation at once. Click a result to jump to the message, highlighted in its conversation.</figcaption></figure>
+          </div>
+          <div class="panel" role="tabpanel" id="panel-calls" aria-labelledby="tab-calls" hidden>
+            <figure><a href="threadkeeper/images/calls.jpg" target="_blank"><img class="macshot" src="threadkeeper/images/calls.jpg" width="1600" height="1030" alt="Call history, with a FaceTime call’s details and every call with Mum." loading="lazy"></a><figcaption>Phone, FaceTime and WhatsApp calls, with missed calls in red and every call with the same person below.</figcaption></figure>
+          </div>
+          <div class="panel" role="tabpanel" id="panel-memos" aria-labelledby="tab-memos" hidden>
+            <figure><a href="threadkeeper/images/memos.jpg" target="_blank"><img class="macshot" src="threadkeeper/images/memos.jpg" width="1600" height="1030" alt="Voice memos in the archive, with a recording’s details." loading="lazy"></a><figcaption>Recordings from your iPhone and this Mac’s Voice Memos library, ready to play or export.</figcaption></figure>
+          </div>
+          <div class="panel" role="tabpanel" id="panel-start" aria-labelledby="tab-start" hidden>
+            <figure><a href="threadkeeper/images/start.jpg" target="_blank"><img class="macshot" src="threadkeeper/images/start.jpg" width="1600" height="840" alt="Threadkeeper’s start screen, with archive totals, messages per month and the iPhone backup card." loading="lazy"></a><figcaption>The start screen shows what’s in your archive, messages per month, and your iPhone’s last backup.</figcaption></figure>
+          </div>
           </div>
         </div>
       </div>
@@ -337,6 +361,29 @@
   </footer>
 
   <script>
+    // Screenshot tour tabs: click, or use the arrow keys, Home and End.
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+    function select(tab, focus) {
+      tabs.forEach(t => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', on);
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) tab.focus();
+    }
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(tab, false));
+      tab.addEventListener('keydown', e => {
+        const keys = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+        let next = null;
+        if (e.key in keys) next = tabs[(i + keys[e.key] + tabs.length) % tabs.length];
+        if (e.key === 'Home') next = tabs[0];
+        if (e.key === 'End') next = tabs[tabs.length - 1];
+        if (next) { e.preventDefault(); select(next, true); }
+      });
+    });
+
     // Gentle reveal as sections scroll into view; show everything if unsupported.
     if (!('IntersectionObserver' in window)) {
       document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));

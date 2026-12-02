@@ -88,18 +88,15 @@
     .units b { display: block; font-size: clamp(1.5rem, 5vw, 2.4rem); line-height: 1.1; font-variant-numeric: tabular-nums; }
     .units span { font-size: .75rem; opacity: .9; }
 
-    .mac { margin: 0 auto; max-width: 520px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); overflow: hidden; font-size: 13px; line-height: 1.4; }
-    .mac .bar { display: flex; align-items: center; gap: 7px; padding: 10px 14px; border-bottom: 1px solid var(--border); }
-    .mac .bar i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; }
-    .mac .bar i:nth-child(2) { background: #febc2e; } .mac .bar i:nth-child(3) { background: #28c840; }
-    .mac .bar b { margin-left: auto; padding: 2px 9px; border-radius: 999px; background: var(--keeper); color: var(--on-accent); font-size: 11px; }
-    .mac .chat { padding: 16px; display: flex; flex-direction: column; gap: 8px; }
-    .mac .day { align-self: center; color: var(--secondary); font-size: 11px; }
-    .mac .msg { max-width: 78%; padding: 7px 12px; border-radius: 16px; }
-    .mac .in { align-self: flex-start; background: color-mix(in srgb, var(--text) 9%, transparent); }
-    .mac .out { align-self: flex-end; background: #0a84ff; color: #fff; }
-    .mac .wa { align-self: flex-end; background: #0a8f80; color: #fff; }
-    .mac .call { align-self: center; color: var(--secondary); font-size: 11.5px; }
+    .macshot { border-radius: 12px; box-shadow: var(--shadow), 0 0 0 1px rgba(0,0,0,.08); }
+    .keeper .stage { padding-bottom: 56px; }
+    .keeper .stage .macshot:first-child { width: 86%; }
+    .keeper .stage .macshot + .macshot { position: absolute; right: -14px; bottom: 0; width: 58%; }
+    .dl-badge { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 16px 0 12px; border-radius: 10px; background: #000; color: #fff; text-decoration: none; border: 1px solid #a6a6a6; }
+    .dl-badge svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dl-badge span { display: flex; flex-direction: column; line-height: 1.05; }
+    .dl-badge small { font-size: .68rem; font-weight: 500; }
+    .dl-badge b { font-size: 1.2rem; font-weight: 600; letter-spacing: -0.01em; }
 
     footer { padding: 40px 0 56px; color: var(--secondary); font-size: .92rem; }
     footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; border-top: 1px solid var(--border); padding-top: 24px; }
@@ -210,22 +207,14 @@
           <p>Back up your iPhone to your Mac and keep your Messages, WhatsApp chats, call history and voice memos in a permanent, encrypted, searchable archive, even after you delete them from your iPhone.</p>
           <ul class="points"><li>Mac</li><li>iPhone backups</li></ul>
           <div class="actions">
-            <a class="button" href="threadkeeper/Threadkeeper.dmg" download>Download for Mac</a>
-            <a href="Threadkeeper-Features-Page.html">Explore Threadkeeper</a>
+            <a class="dl-badge" href="threadkeeper/Threadkeeper.dmg" download aria-label="Download Threadkeeper for Mac"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg><span><small>Free download for</small><b>Mac</b></span></a>
+            <a class="button" href="Threadkeeper-Features-Page.html">Explore Threadkeeper</a>
           </div>
           <div class="links"><a href="Threadkeeper-Support-Page.html">Support</a><a href="Threadkeeper-Privacy-Page.html">Privacy policy</a></div>
         </div>
         <div class="stage">
-          <div class="mac" role="img" aria-label="Illustration of a conversation in Threadkeeper’s archive, with iMessage and WhatsApp messages and a FaceTime call">
-            <div class="bar" aria-hidden="true"><i></i><i></i><i></i><b>Archive</b></div>
-            <div class="chat" aria-hidden="true">
-              <span class="day">Saturday 14 March 2026</span>
-              <div class="msg in">Look who learnt to swim this morning!</div>
-              <div class="msg out">No way! That’s amazing 🎉</div>
-              <span class="call">Outgoing FaceTime call, 12:41</span>
-              <div class="msg wa">Sending you the video on WhatsApp now</div>
-            </div>
-          </div>
+          <img class="macshot" src="threadkeeper/images/messages.jpg" width="1600" height="1030" alt="Threadkeeper showing a Messages conversation from the archive, with photos, reactions and an edited message" loading="lazy">
+          <img class="macshot" src="threadkeeper/images/calls.jpg" width="1600" height="1030" alt="Threadkeeper’s call history, with details of a FaceTime call" loading="lazy">
         </div>
       </div></div>
     </section>
