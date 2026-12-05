@@ -235,6 +235,12 @@
     .phones .phone { width: 100%; border-radius: 34px; padding: 8px; }
     .phones .phone img { border-radius: 27px; }
     @media (max-width: 900px) { .shots { grid-template-columns: 1fr; } }
+    .duo { display: grid; grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr); gap: 32px; align-items: end; margin-top: 40px; }
+    .duo figure { margin: 0; }
+    .duo figcaption { margin-top: 12px; text-align: center; color: var(--secondary); font-size: 0.92rem; font-weight: 600; }
+    .duo .folded { border-radius: 34px; padding: 8px; background: linear-gradient(160deg, #34383a, #0e0f10); box-shadow: var(--shadow); max-width: 300px; margin: 0 auto; }
+    .duo .folded img { border-radius: 27px; }
+    @media (max-width: 900px) { .duo { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -302,7 +308,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2>Take a closer look</h2>
-          <p>PDAWrite on iPhone and iPad, from the beta.</p>
+          <p>PDAWrite on iPhone, iPad and iPhone Duo, from the beta.</p>
         </div>
         <div class="shots">
           <figure class="tablet-shot"><div class="tablet"><img src="pdawrite/images/ipad-outline.jpg" width="1200" height="1600" alt="PDAWrite on iPad: the outline in a sidebar beside the document, with two sections collapsed" loading="lazy"></div><figcaption>iPad: outline beside the text</figcaption></figure>
@@ -312,6 +318,10 @@
             <figure><div class="phone"><img src="pdawrite/images/styles.jpg" width="660" height="1434" alt="The Styles tab of the Format inspector on iPhone, listing Normal and Heading 1 to 4 with their outline levels and shortcut keys" loading="lazy"></div><figcaption>Styles and outline levels</figcaption></figure>
             <figure><div class="phone"><img src="pdawrite/images/lcd.jpg" width="660" height="1434" alt="PDAWrite on iPhone in the LCD appearance, dark text on pale green-grey, with collapsed sections" loading="lazy"></div><figcaption>The Psion LCD look</figcaption></figure>
           </div>
+        </div>
+        <div class="duo">
+          <figure><div class="tablet"><img src="pdawrite/images/duo-open.jpg" width="1600" height="1125" alt="PDAWrite on iPhone Duo, unfolded: the outline beside the Editor Guide, with the toolbar along the right edge" loading="lazy"></div><figcaption>iPhone Duo, unfolded: outline and text side by side</figcaption></figure>
+          <figure><div class="folded"><img src="pdawrite/images/duo-folded.jpg" width="701" height="1020" alt="PDAWrite on the outer display of iPhone Duo, folded, in the LCD appearance" loading="lazy"></div><figcaption>Folded: carry on writing on the outer display</figcaption></figure>
         </div>
       </div>
     </section>
