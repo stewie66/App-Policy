@@ -241,6 +241,32 @@
     .psion-shot figcaption { margin-top: 10px; text-align: center; color: var(--secondary); font-size: 0.9rem; }
     .big h2 { margin-top: 0; }
     @media (max-width: 900px) { .psion-band { grid-template-columns: 1fr; } }
+
+    /* Device switcher and tour, as on the Agendex page */
+    .device-switch { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; margin-top: 18px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); }
+    .device-switch button { font: inherit; font-size: 0.9rem; font-weight: 600; color: var(--secondary); background: transparent; border: 0; border-radius: 999px; padding: 7px 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: background 0.2s, color 0.2s; }
+    .device-switch button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+    .device-switch button:hover { color: var(--text); }
+    .device-switch button[aria-checked="true"] { background: var(--accent); color: #fff; }
+    @media (prefers-color-scheme: dark) { .device-switch button[aria-checked="true"] { color: #1d2416; } }
+    .hero .device-wrap { position: relative; display: flex; justify-content: center; }
+    .device { position: relative; width: 100%; border-radius: 28px; padding: 12px; background: linear-gradient(160deg, #34383a, #0e0f10); box-shadow: var(--shadow); transition: max-width 0.4s ease, border-radius 0.4s ease, padding 0.4s ease; }
+    .device img { border-radius: 18px; transition: opacity 0.25s ease; }
+    .hero .device { transform: perspective(1600px) rotateY(-9deg) rotateX(3deg); transition: transform 0.6s cubic-bezier(.2,.8,.2,1), max-width 0.4s ease; }
+    .hero .device:hover { transform: perspective(1600px) rotateY(-3deg) rotateX(1deg); }
+    .device.iphone { max-width: 300px; border-radius: 48px; padding: 10px; }
+    .device.iphone img { border-radius: 40px; }
+    .device.duo { border-radius: 26px; }
+    .device.duo::after { content: ""; position: absolute; top: 12px; bottom: 12px; left: 50%; width: 1px; background: rgba(0,0,0,.08); }
+    .hero .device.iphone { transform: none; }
+    .fading { opacity: 0 !important; }
+    .tour-panel { display: block; padding: 20px; border-radius: 24px; }
+    .tour-panel .shot { border-radius: 14px; border: 1px solid var(--border); cursor: zoom-in; animation: fade 0.45s ease; }
+    .tour-panel .shot.phone-shot { max-height: 620px; width: auto; margin: 0 auto; }
+    .tour-panel h3 { margin: 18px 4px 6px; }
+    .tour-panel ul { margin: 0 4px; }
+    .shot-note { margin: 10px 4px 0; color: var(--secondary); font-size: 0.85rem; text-align: center; }
+    @media (prefers-reduced-motion: reduce) { .device, .device img, .hero .device, .hero .device:hover { transition: none; transform: none; } .tour-panel .shot { animation: none; } }
   </style>
 </head>
 <body>
@@ -270,9 +296,16 @@
             <a class="button secondary" href="#features">See the features</a>
           </div>
           <p class="platforms">For iPhone, iPad, iPhone Duo and Mac. PDASheet is PDAWrite’s companion, and isn’t on the App Store yet.</p>
+          <div class="device-switch" role="radiogroup" aria-label="Show screenshots for">
+            <button type="button" role="radio" data-device="ipad" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/></svg>iPad</button>
+            <button type="button" role="radio" data-device="iphone" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/></svg>iPhone</button>
+            <button type="button" role="radio" data-device="duo" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M12 5v14"/></svg>iPhone Duo</button>
+          </div>
         </div>
-        <div class="phone">
-          <img src="pdasheet/images/worksheet.jpg" width="660" height="1435" alt="PDASheet on iPhone showing the Meridian Annual Review, a Psion Sheet file, with the formula =B13−B14 on the input line">
+        <div class="device-wrap">
+          <div class="device ipad" data-frame>
+            <img data-shot="hero" src="pdasheet/images/ipad/worksheet.jpg" width="1600" height="1200" alt="PDASheet showing the Meridian Annual Review, a Psion Sheet file, with shaded section headings, borders and a formula on the input line">
+          </div>
         </div>
       </div>
     </section>
@@ -309,19 +342,99 @@
       </div>
     </section>
 
-    <section id="gallery" style="padding-top: 0">
+    <section id="tour" style="padding-top: 0">
       <div class="wrap">
         <div class="section-head">
           <h2>Take a closer look</h2>
-          <p>PDASheet on iPhone and iPad, with the Meridian Annual Review, a sample Psion Sheet file that comes with the app.</p>
+          <p>PDASheet with the Meridian Annual Review, a sample Psion Sheet file that comes with the app. Choose a feature to see it, and a device to see it on: iPad in landscape, iPhone, or the open iPhone Duo.</p>
+          <div class="device-switch" role="radiogroup" aria-label="Show screenshots for">
+            <button type="button" role="radio" data-device="ipad" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/></svg>iPad</button>
+            <button type="button" role="radio" data-device="iphone" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/></svg>iPhone</button>
+            <button type="button" role="radio" data-device="duo" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M12 5v14"/></svg>iPhone Duo</button>
+          </div>
         </div>
-        <div class="shots">
-          <figure><div class="tablet"><img src="pdasheet/images/ipad-worksheet.jpg" width="1200" height="1600" alt="PDASheet on iPad showing the whole Meridian Annual Review, with shaded section headings, borders and the formula =SUM(B39:E39) on the input line" loading="lazy"></div><figcaption>iPad: the whole worksheet at once</figcaption></figure>
-          <div class="phones">
-            <figure><div class="phone"><img src="pdasheet/images/worksheet.jpg" width="660" height="1435" alt="PDASheet on iPhone with the cell B15 selected and its formula =B13−B14 on the input line" loading="lazy"></div><figcaption>Formulas on the input line</figcaption></figure>
-            <figure><div class="phone"><img src="pdasheet/images/lcd.jpg" width="660" height="1435" alt="The same worksheet in the LCD appearance, dark figures on pale green-grey" loading="lazy"></div><figcaption>The Psion LCD look</figcaption></figure>
-            <figure><div class="phone"><img src="pdasheet/images/functions.jpg" width="660" height="1435" alt="The Insert Function list on iPhone, showing mathematical functions with their arguments" loading="lazy"></div><figcaption>Insert a function</figcaption></figure>
-            <figure><div class="phone"><img src="pdasheet/images/sheet-menu.jpg" width="660" height="1435" alt="The Sheet menu on iPhone, with Cut, Copy, Paste, Clear, Insert, Delete, Fill, Sort and Column Width" loading="lazy"></div><figcaption>Every command in the Sheet menu</figcaption></figure>
+        <div class="showcase">
+          <div class="tablist" role="tablist" aria-label="PDASheet features" aria-orientation="vertical">
+            <button class="tab" role="tab" id="tab-worksheet" aria-controls="panel-worksheet" aria-selected="true">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16M9 6v12"/></svg></span>
+              <span><strong>Formulas on the input line</strong><span class="sub">Every cell’s formula, as on the Psion</span></span>
+            </button>
+            <button class="tab" role="tab" id="tab-functions" aria-controls="panel-functions" aria-selected="false" tabindex="-1">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 4H6l6 8-6 8h12"/></svg></span>
+              <span><strong>Over a hundred functions</strong><span class="sub">Mathematical to financial</span></span>
+            </button>
+            <button class="tab" role="tab" id="tab-menu" aria-controls="panel-menu" aria-selected="false" tabindex="-1">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+              <span><strong>Every Sheet command</strong><span class="sub">Insert, fill, sort, freeze panes</span></span>
+            </button>
+            <button class="tab" role="tab" id="tab-goto" aria-controls="panel-goto" aria-selected="false" tabindex="-1">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.5-4.5"/></svg></span>
+              <span><strong>Go To and names</strong><span class="sub">Jump to a cell, range or name</span></span>
+            </button>
+            <button class="tab" role="tab" id="tab-lcd" aria-controls="panel-lcd" aria-selected="false" tabindex="-1">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h10M7 13h6"/></svg></span>
+              <span><strong>The Psion LCD look</strong><span class="sub">Dark on pale green-grey</span></span>
+            </button>
+            <button class="tab" role="tab" id="tab-help" aria-controls="panel-help" aria-selected="false" tabindex="-1">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg></span>
+              <span><strong>Help built in</strong><span class="sub">Every command and function</span></span>
+            </button>
+          </div>
+          <div>
+            <div class="panel tour-panel" role="tabpanel" id="panel-worksheet" aria-labelledby="tab-worksheet">
+              <figure><img class="shot" data-shot="worksheet" src="pdasheet/images/ipad/worksheet.jpg" width="1600" height="1200" loading="lazy" alt="PDASheet showing the Meridian Annual Review with a formula selected"><figcaption class="shot-note" hidden></figcaption></figure>
+              <h3>A real worksheet</h3>
+              <ul>
+                <li>The <strong>input line</strong> shows the current cell’s reference and its entry or formula, such as <code>=B13-B14</code>.</li>
+                <li>Fonts, bold and italic, borders, shading and number formats, kept from Psion and Excel files alike.</li>
+                <li>The status bar shows the sum, count and average of the selection, and the file’s format.</li>
+              </ul>
+            </div>
+            <div class="panel tour-panel" role="tabpanel" id="panel-functions" aria-labelledby="tab-functions" hidden>
+              <figure><img class="shot" data-shot="functions" src="pdasheet/images/ipad/functions.jpg" width="1600" height="1200" loading="lazy" alt="The Insert Function list with mathematical functions and their arguments"><figcaption class="shot-note" hidden></figcaption></figure>
+              <h3>Insert a function</h3>
+              <ul>
+                <li>Mathematical, statistical, financial, date and time, text, lookup and logical functions.</li>
+                <li>Each one is listed with its arguments; search by name, or press ⇧⌘F with a keyboard.</li>
+                <li>Recalculation is automatic, or manual when you choose, as in Sheet’s Preferences.</li>
+              </ul>
+            </div>
+            <div class="panel tour-panel" role="tabpanel" id="panel-menu" aria-labelledby="tab-menu" hidden>
+              <figure><img class="shot" data-shot="menu" src="pdasheet/images/ipad/sheet-menu.jpg" width="1600" height="1200" loading="lazy" alt="The Sheet menu with Cut, Copy, Paste, Insert, Delete, Fill, Sort and Column Width"><figcaption class="shot-note" hidden></figcaption></figure>
+              <h3>The Sheet menu</h3>
+              <ul>
+                <li>Cut, copy and paste cells, insert and delete rows and columns, fill down and right, and sort.</li>
+                <li>Column widths and row heights, frozen panes, zero values and grid lines.</li>
+                <li>On iPad and the iPhone Duo’s inner screen, bold, italic, alignment and number formats sit in the toolbar.</li>
+              </ul>
+            </div>
+            <div class="panel tour-panel" role="tabpanel" id="panel-goto" aria-labelledby="tab-goto" hidden>
+              <figure><img class="shot" data-shot="goto" src="pdasheet/images/ipad/goto.jpg" width="1600" height="1200" loading="lazy" alt="Go To, listing the workbook’s names TaxRate, VATRate, Shares and Discount"><figcaption class="shot-note" hidden></figcaption></figure>
+              <h3>Names and Go To</h3>
+              <ul>
+                <li>Name a cell or a range, such as <strong>TaxRate</strong>, and use the name in formulas.</li>
+                <li>Go To jumps to a cell, a range like A1:C5, or any name in the workbook.</li>
+                <li>Names come with Psion files and Excel workbooks, and are saved back to both.</li>
+              </ul>
+            </div>
+            <div class="panel tour-panel" role="tabpanel" id="panel-lcd" aria-labelledby="tab-lcd" hidden>
+              <figure><img class="shot" data-shot="lcd" src="pdasheet/images/ipad/lcd.jpg" width="1600" height="1200" loading="lazy" alt="The worksheet in the LCD appearance, dark figures on pale green-grey"><figcaption class="shot-note" hidden></figcaption></figure>
+              <h3>Light, Dark and LCD</h3>
+              <ul>
+                <li>Work in Light or Dark mode, or in <strong>LCD</strong>, with dark figures on the pale green-grey of a Series 5 screen.</li>
+                <li>Shading shows in shades of the screen, as it did on the Psion.</li>
+                <li>Zoom from 50% to 200%, with a pinch on iPhone and iPad.</li>
+              </ul>
+            </div>
+            <div class="panel tour-panel" role="tabpanel" id="panel-help" aria-labelledby="tab-help" hidden>
+              <figure><img class="shot" data-shot="help" src="pdasheet/images/ipad/help.jpg" width="1600" height="1200" loading="lazy" alt="PDASheet Help, with topics for the basics and for calculating"><figcaption class="shot-note" hidden></figcaption></figure>
+              <h3>Help when you need it</h3>
+              <ul>
+                <li>PDASheet Help is in the Sheet menu, and in the Help menu on the Mac.</li>
+                <li>Search it, or browse by topic: entering, formulas, every function, formatting, printing and Psion files.</li>
+                <li>Three samples come with the app: the Sheet Guide, the Meridian Annual Review and a household budget.</li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
@@ -340,18 +453,6 @@
       </div>
     </section>
 
-    <section style="padding-top: 0">
-      <div class="wrap">
-        <div class="big">
-          <button type="button" data-full="pdasheet/images/ipad-help.jpg" data-caption="PDASheet Help on iPad"><div class="tablet"><img src="pdasheet/images/ipad-help.jpg" width="1200" height="1600" alt="PDASheet Help on iPad, open at Getting Started, over the worksheet" loading="lazy"></div><p class="caption"><strong>Help built in.</strong> A full guide covers every command, function and shortcut.</p></button>
-          <div>
-            <h2>Help when you need it</h2>
-            <p style="color: var(--secondary)">PDASheet Help is in the Sheet menu on iPhone and iPad, and in the Help menu on the Mac. Search it, or browse it by topic: entering information, selecting and moving, formulas, every function, formatting, printing, and working with Psion files.</p>
-            <p style="color: var(--secondary)">Three samples come with the app: the Sheet Guide, the Meridian Annual Review, which uses every Sheet feature, and a household budget in Excel.</p>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <section id="beta">
       <div class="wrap">
@@ -416,22 +517,103 @@
 
   <dialog class="lightbox" aria-label="Screenshot"><button class="close" type="button" aria-label="Close">×</button><img alt=""><p></p></dialog>
   <script>
-    (function () {
-      var box = document.querySelector('dialog.lightbox');
-      if (!box || !box.showModal) return;
-      var img = box.querySelector('img'), cap = box.querySelector('p');
-      function open(src, alt, caption) { img.src = src; img.alt = alt || ''; cap.textContent = caption || ''; box.showModal(); }
-      document.querySelectorAll('.big button, .phones .phone, .shots .tablet').forEach(function (el) {
-        el.style.cursor = 'zoom-in';
-        el.addEventListener('click', function () {
-          var i = el.querySelector('img');
-          var fig = el.closest('figure');
-          open(el.dataset.full || i.src, i.alt, el.dataset.caption || (fig && fig.querySelector('figcaption') ? fig.querySelector('figcaption').textContent : ''));
+    // Feature tabs: click, or use the arrow keys, Home and End.
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+    function select(tab, focus) {
+      tabs.forEach(t => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', on);
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) tab.focus();
+    }
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(tab, false));
+      tab.addEventListener('keydown', e => {
+        const keys = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+        let next = null;
+        if (e.key in keys) next = tabs[(i + keys[e.key] + tabs.length) % tabs.length];
+        if (e.key === 'Home') next = tabs[0];
+        if (e.key === 'End') next = tabs[tabs.length - 1];
+        if (next) { e.preventDefault(); select(next, true); }
+      });
+    });
+
+    // Device switcher: one choice drives the hero and every tour screenshot.
+    const W = { ipad: [1600, 1200], iphone: [644, 1400], duo: [1600, 1125] };
+    const SHOTS = {
+      hero:      { ipad: 'ipad/worksheet.jpg', iphone: 'iphone/worksheet.jpg', duo: 'duo/worksheet.jpg' },
+      worksheet: { ipad: 'ipad/worksheet.jpg', iphone: 'iphone/worksheet.jpg', duo: 'duo/worksheet.jpg' },
+      functions: { ipad: 'ipad/functions.jpg', iphone: 'iphone/functions.jpg', duo: 'duo/functions.jpg' },
+      menu:      { ipad: 'ipad/sheet-menu.jpg', iphone: 'iphone/sheet-menu.jpg', duo: 'duo/sheet-menu.jpg' },
+      goto:      { ipad: 'ipad/goto.jpg', iphone: 'duo/goto.jpg', duo: 'duo/goto.jpg' },
+      lcd:       { ipad: 'ipad/lcd.jpg', iphone: 'iphone/lcd.jpg', duo: 'duo/lcd.jpg' },
+      help:      { ipad: 'ipad/help.jpg', iphone: 'duo/help.jpg', duo: 'duo/help.jpg' }
+    };
+    // Where a screen isn't shown on the chosen device, say which one it is.
+    const NOTES = {
+      goto: { iphone: 'Shown on iPhone Duo. Go To works the same on iPhone, from the Sheet menu.' },
+      help: { iphone: 'Shown on iPhone Duo. Help works the same on iPhone, from the Sheet menu.' }
+    };
+    function setDevice(device, animate) {
+      document.querySelectorAll('.device-switch [role="radio"]').forEach(b => {
+        const on = b.dataset.device === device;
+        b.setAttribute('aria-checked', on);
+        b.tabIndex = on ? 0 : -1;
+      });
+      document.querySelectorAll('img[data-shot]').forEach(img => {
+        const key = img.dataset.shot;
+        const path = SHOTS[key][device];
+        const [w, h] = W[path.split('/')[0]];
+        const apply = () => {
+          img.src = 'pdasheet/images/' + path;
+          img.width = w; img.height = h;
+          img.classList.toggle('phone-shot', path.startsWith('iphone/'));
+          img.classList.remove('fading');
+        };
+        if (animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          img.classList.add('fading'); setTimeout(apply, 180);
+        } else apply();
+        const note = img.closest('figure')?.querySelector('.shot-note');
+        if (note) {
+          const text = NOTES[key]?.[device];
+          note.hidden = !text; note.textContent = text || '';
+        }
+      });
+      const frame = document.querySelector('[data-frame]');
+      frame.className = 'device ' + device;
+      try { localStorage.setItem('pdasheet-device', device); } catch (e) {}
+    }
+    document.querySelectorAll('.device-switch').forEach(group => {
+      const radios = [...group.querySelectorAll('[role="radio"]')];
+      radios.forEach((radio, i) => {
+        radio.addEventListener('click', () => setDevice(radio.dataset.device, true));
+        radio.addEventListener('keydown', e => {
+          const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+          if (!step) return;
+          e.preventDefault();
+          const next = radios[(i + step + radios.length) % radios.length];
+          setDevice(next.dataset.device, true); next.focus();
         });
       });
-      box.querySelector('.close').addEventListener('click', function () { box.close(); });
-      box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
-    })();
+    });
+    let saved = null;
+    try { saved = localStorage.getItem('pdasheet-device'); } catch (e) {}
+    const guess = /iPhone/.test(navigator.userAgent) ? 'iphone' : 'ipad';
+    const asked = new URLSearchParams(location.search).get('device');
+    setDevice(SHOTS.hero[asked] ? asked : SHOTS.hero[saved] ? saved : guess, false);
+
+    // Lightbox for screenshots.
+    const box = document.querySelector('dialog.lightbox');
+    if (box && box.showModal) {
+      const boxImg = box.querySelector('img'), boxCaption = box.querySelector('p');
+      const open = (src, caption, alt) => { boxImg.src = src; boxImg.alt = alt || ''; boxCaption.textContent = caption || ''; box.showModal(); };
+      document.querySelectorAll('.tour-panel .shot').forEach(img => img.addEventListener('click', () =>
+        open(img.src, img.closest('.panel').querySelector('h3').textContent, img.alt)));
+      box.querySelector('.close').addEventListener('click', () => box.close());
+      box.addEventListener('click', e => { if (e.target === box) box.close(); });
+    }
   </script>
 </body>
 </html>
