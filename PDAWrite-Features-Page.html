@@ -119,18 +119,27 @@
     .tab .icon svg { width: 20px; height: 20px; }
     .tab strong { display: block; font-size: 1rem; }
     .tab span.sub { display: block; color: var(--secondary); font-size: 0.88rem; line-height: 1.4; margin-top: 2px; }
-    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 28px; padding: 28px; box-shadow: var(--shadow); display: grid; grid-template-columns: minmax(200px, 280px) 1fr; gap: 32px; align-items: center; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 20px; box-shadow: var(--shadow); }
     .panel[hidden] { display: none; }
     .panel figure { margin: 0; }
-    .panel .phone { width: 100%; border-radius: 40px; padding: 9px; cursor: zoom-in; animation: fade 0.45s ease; }
-    .panel .phone img { border-radius: 32px; }
-    .panel h3 { margin: 0 0 10px; font-size: 1.45rem; letter-spacing: -0.025em; }
-    .panel p { margin: 0 0 14px; color: var(--secondary); }
-    .panel ul { margin: 0; padding-left: 20px; color: var(--secondary); }
-    .panel li + li { margin-top: 8px; }
+    .panel .shot { border-radius: 14px; border: 1px solid var(--border); cursor: zoom-in; animation: fade 0.45s ease; transition: opacity 0.25s ease; }
+    .panel .shot.phone { max-height: 620px; width: auto; margin: 0 auto; border-radius: 28px; }
+    .panel h3 { margin: 18px 4px 6px; font-size: 1.3rem; letter-spacing: -0.02em; }
+    .panel ul { margin: 0 4px; padding-left: 20px; color: var(--secondary); }
+    .panel li + li { margin-top: 6px; }
     .panel li strong { color: var(--text); }
+    .fading { opacity: 0 !important; }
+    .shot-note { margin: 10px 4px 0; color: var(--secondary); font-size: 0.85rem; text-align: center; }
     @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-    @media (prefers-reduced-motion: reduce) { .panel .phone { animation: none; } }
+    @media (prefers-reduced-motion: reduce) { .panel .shot { animation: none; transition: none; } }
+
+    /* Device switcher */
+    .device-switch { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; margin-top: 20px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); }
+    .device-switch button { font: inherit; font-size: 0.9rem; font-weight: 600; color: var(--secondary); background: transparent; border: 0; border-radius: 999px; padding: 7px 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: background 0.2s, color 0.2s; }
+    .device-switch button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+    .device-switch button:hover { color: var(--text); }
+    .device-switch button[aria-checked="true"] { background: var(--accent); color: #fff; }
+    @media (prefers-color-scheme: dark) { .device-switch button[aria-checked="true"] { color: #1d2416; } }
 
     /* Big screens */
     .big { display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px; align-items: end; }
@@ -203,8 +212,8 @@
       .stats { grid-template-columns: 1fr 1fr; }
       .tablist { flex-direction: row; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
       .tab { min-width: 220px; scroll-snap-align: start; }
-      .panel { grid-template-columns: 1fr; padding: 20px; }
-      .panel .phone { max-width: 260px; margin: 0 auto; }
+      .panel { padding: 14px; }
+      .panel .shot.phone { max-height: 520px; }
       .band { padding: 28px; }
       .wrap { padding: 0 16px; }
       section { padding: 44px 0; }
@@ -228,19 +237,6 @@
     .family img { width: 56px; height: 56px; border-radius: 23%; flex: none; }
     .family h3 { margin: 0 0 2px; }
     @media (max-width: 900px) { .family { grid-template-columns: 1fr; } }
-    .shots { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 32px; align-items: start; }
-    .shots figure { margin: 0; }
-    .shots figcaption { margin-top: 12px; text-align: center; color: var(--secondary); font-size: 0.92rem; font-weight: 600; }
-    .phones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-    .phones .phone { width: 100%; border-radius: 34px; padding: 8px; }
-    .phones .phone img { border-radius: 27px; }
-    @media (max-width: 900px) { .shots { grid-template-columns: 1fr; } }
-    .duo { display: grid; grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr); gap: 32px; align-items: end; margin-top: 40px; }
-    .duo figure { margin: 0; }
-    .duo figcaption { margin-top: 12px; text-align: center; color: var(--secondary); font-size: 0.92rem; font-weight: 600; }
-    .duo .folded { border-radius: 34px; padding: 8px; background: linear-gradient(160deg, #34383a, #0e0f10); box-shadow: var(--shadow); max-width: 300px; margin: 0 auto; }
-    .duo .folded img { border-radius: 27px; }
-    @media (max-width: 900px) { .duo { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -308,20 +304,109 @@
       <div class="wrap">
         <div class="section-head">
           <h2>Take a closer look</h2>
-          <p>PDAWrite on iPhone, iPad and iPhone Duo, from the beta.</p>
-        </div>
-        <div class="shots">
-          <figure class="tablet-shot"><div class="tablet"><img src="pdawrite/images/ipad-outline.jpg" width="1200" height="1600" alt="PDAWrite on iPad: the outline in a sidebar beside the document, with two sections collapsed" loading="lazy"></div><figcaption>iPad: outline beside the text</figcaption></figure>
-          <div class="phones">
-            <figure><div class="phone"><img src="pdawrite/images/editor.jpg" width="660" height="1434" alt="PDAWrite on iPhone editing the Editor Guide, with headings and formatted text" loading="lazy"></div><figcaption>Write with headings</figcaption></figure>
-            <figure><div class="phone"><img src="pdawrite/images/outline.jpg" width="660" height="1434" alt="The outline on iPhone, with two sections collapsed" loading="lazy"></div><figcaption>Collapse the outline</figcaption></figure>
-            <figure><div class="phone"><img src="pdawrite/images/styles.jpg" width="660" height="1434" alt="The Styles tab of the Format inspector on iPhone, listing Normal and Heading 1 to 4 with their outline levels and shortcut keys" loading="lazy"></div><figcaption>Styles and outline levels</figcaption></figure>
-            <figure><div class="phone"><img src="pdawrite/images/lcd.jpg" width="660" height="1434" alt="PDAWrite on iPhone in the LCD appearance, dark text on pale green-grey, with collapsed sections" loading="lazy"></div><figcaption>The Psion LCD look</figcaption></figure>
+          <p>Screenshots from the beta. Choose a feature to see it, and a device to see it on.</p>
+          <div class="device-switch" role="radiogroup" aria-label="Show screenshots for">
+            <button type="button" role="radio" data-device="ipad" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/></svg>iPad</button>
+            <button type="button" role="radio" data-device="iphone" aria-checked="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/></svg>iPhone</button>
+            <button type="button" role="radio" data-device="duo" aria-checked="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M12 5v14"/></svg>iPhone Duo</button>
           </div>
         </div>
-        <div class="duo">
-          <figure><div class="tablet"><img src="pdawrite/images/duo-open.jpg" width="1600" height="1125" alt="PDAWrite on iPhone Duo, unfolded: the outline beside the Editor Guide, with the toolbar along the right edge" loading="lazy"></div><figcaption>iPhone Duo, unfolded: outline and text side by side</figcaption></figure>
-          <figure><div class="folded"><img src="pdawrite/images/duo-folded.jpg" width="701" height="1020" alt="PDAWrite on the outer display of iPhone Duo, folded, in the LCD appearance" loading="lazy"></div><figcaption>Folded: carry on writing on the outer display</figcaption></figure>
+        <div class="showcase">
+          <div class="tablist" role="tablist" aria-label="Features" aria-orientation="vertical">
+            <button class="tab" role="tab" id="tab-editor" aria-controls="panel-editor" aria-selected="true">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M4 11h16M4 15h16M4 19h11"/></svg></span>
+              <span><strong>Write with headings</strong><span class="sub">A clean page, keyboard first</span></span>
+            </button>
+            <button class="tab" role="tab" id="tab-outline" aria-controls="panel-outline" aria-selected="false" tabindex="-1">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M5.5 8h1.5M5.5 11h1.5M12 8h6M12 11h6M12 14h4"/></svg></span>
+              <span><strong>Outline beside your text</strong><span class="sub">Jump to any heading</span></span>
+            </button>
+            <button class="tab" role="tab" id="tab-collapsed" aria-controls="panel-collapsed" aria-selected="false" tabindex="-1">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l2 2 2-2M11 7h9M4 13l2 2 2-2M11 14h5"/><circle cx="18.5" cy="14" r=".5"/><circle cx="20.5" cy="14" r=".5"/><path d="M5 19l2-1-2-1M11 18h9"/></svg></span>
+              <span><strong>Collapse any section</strong><span class="sub">See the shape of a long document</span></span>
+            </button>
+            <button class="tab" role="tab" id="tab-format" aria-controls="panel-format" aria-selected="false" tabindex="-1">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg></span>
+              <span><strong>Format inspector</strong><span class="sub">Fonts, paragraphs and colour</span></span>
+            </button>
+            <button class="tab" role="tab" id="tab-styles" aria-controls="panel-styles" aria-selected="false" tabindex="-1">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h11M4 10h8M4 15h11M4 20h8"/><rect x="17" y="3" width="4" height="4" rx="1"/><rect x="17" y="13" width="4" height="4" rx="1"/></svg></span>
+              <span><strong>Styles with outline levels</strong><span class="sub">And a shortcut key for each</span></span>
+            </button>
+            <button class="tab" role="tab" id="tab-print" aria-controls="panel-print" aria-selected="false" tabindex="-1">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg></span>
+              <span><strong>Print preview and PDF</strong><span class="sub">See the pages before you print</span></span>
+            </button>
+            <button class="tab" role="tab" id="tab-lcd" aria-controls="panel-lcd" aria-selected="false" tabindex="-1">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h8M6 12h12M6 15h6"/></svg></span>
+              <span><strong>The Psion LCD look</strong><span class="sub">Dark text on pale green-grey</span></span>
+            </button>
+          </div>
+
+          <div>
+            <div class="panel" role="tabpanel" id="panel-editor" aria-labelledby="tab-editor">
+              <figure><img class="shot" data-shot="editor" src="pdawrite/images/ipad/editor.jpg" width="1600" height="1200" loading="lazy" alt="PDAWrite editing the Editor Guide, with headings, bold, italic, coloured text, centred and right-aligned paragraphs, a bullet and a bordered paragraph."><figcaption class="shot-note" hidden></figcaption></figure>
+              <h3>Words first, toolbar out of the way</h3>
+              <ul>
+                <li>Headings, <strong>bold</strong>, italic, underline, strikethrough, superscript, subscript and colour, all from the toolbar or the keyboard.</li>
+                <li>Alignment, indents, bullets, borders and shading, saved straight into Word, RTF or Psion Word files.</li>
+                <li>A word and character count, the current style and the file format sit quietly along the bottom.</li>
+              </ul>
+            </div>
+            <div class="panel" role="tabpanel" id="panel-outline" aria-labelledby="tab-outline" hidden>
+              <figure><img class="shot" data-shot="outline" src="pdawrite/images/ipad/outline.jpg" width="1600" height="1200" loading="lazy" alt="The outline in a sidebar beside the document, listing every heading by level."><figcaption class="shot-note" hidden></figcaption></figure>
+              <h3>The outline Psion owners remember</h3>
+              <ul>
+                <li>Every heading appears in the outline, indented by level. Tap one to jump straight to it.</li>
+                <li>Show only the levels you need, or everything, from the Outline View menu, or with Control-Command and a number.</li>
+                <li>Tab and Shift-Tab move a heading a level deeper or higher as you write.</li>
+              </ul>
+            </div>
+            <div class="panel" role="tabpanel" id="panel-collapsed" aria-labelledby="tab-collapsed" hidden>
+              <figure><img class="shot" data-shot="collapsed" src="pdawrite/images/ipad/collapsed.jpg" width="1600" height="1200" loading="lazy" alt="Two sections collapsed: their headings show a ⋯ badge and their text is hidden, while the rest of the document stays open."><figcaption class="shot-note" hidden></figcaption></figure>
+              <h3>Fold away what you’re not working on</h3>
+              <ul>
+                <li>Collapse a heading with its chevron in the outline, or with <strong>Collapse Section</strong>. Its text hides until the next heading of the same level.</li>
+                <li>Collapsing only changes the view. Hidden text is still saved, copied and counted.</li>
+                <li>Edit beside a collapsed section safely: anything that would change hidden text opens it first.</li>
+              </ul>
+            </div>
+            <div class="panel" role="tabpanel" id="panel-format" aria-labelledby="tab-format" hidden>
+              <figure><img class="shot" data-shot="format" src="pdawrite/images/ipad/format.jpg" width="1600" height="1200" loading="lazy" alt="The Format inspector open beside the document, with font, size, bold, italic, underline, strikethrough, position and text colour."><figcaption class="shot-note" hidden></figcaption></figure>
+              <h3>Every setting, beside the page</h3>
+              <ul>
+                <li>The <strong>Text</strong> tab sets the font, size, style, raised or lowered position and colour.</li>
+                <li>The <strong>Paragraph</strong> tab sets alignment, indents, spacing, tab stops, borders, shading and bullets.</li>
+                <li>On iPad, iPhone Duo and Mac, the inspector stays open beside your writing.</li>
+              </ul>
+            </div>
+            <div class="panel" role="tabpanel" id="panel-styles" aria-labelledby="tab-styles" hidden>
+              <figure><img class="shot" data-shot="styles" src="pdawrite/images/ipad/styles.jpg" width="1600" height="1200" loading="lazy" alt="The Styles tab of the Format inspector, listing Normal and Heading 1 to 4 with their outline levels and shortcut keys."><figcaption class="shot-note" hidden></figcaption></figure>
+              <h3>Styles that build the outline</h3>
+              <ul>
+                <li>Each paragraph style can have its own outline level, from 1 to 8, so headings land in the outline automatically.</li>
+                <li>Give a style a shortcut key and apply it with Control-Option-Command and that key.</li>
+                <li>Make a new style from the selection, or modify and delete the ones you have.</li>
+              </ul>
+            </div>
+            <div class="panel" role="tabpanel" id="panel-print" aria-labelledby="tab-print" hidden>
+              <figure><img class="shot" data-shot="print" src="pdawrite/images/ipad/print.jpg" width="1600" height="1200" loading="lazy" alt="Print Preview showing the first of two pages of the Editor Guide, with buttons to share, print and get help."><figcaption class="shot-note" hidden></figcaption></figure>
+              <h3>Pages, the way they’ll print</h3>
+              <ul>
+                <li><strong>Print Preview</strong> shows every page, then prints or shares a PDF.</li>
+                <li>Page Setup sets the paper, margins, and headers and footers with page numbers and dates.</li>
+                <li>Show page breaks as you write, or wrap lines to the page width so the screen matches the paper.</li>
+              </ul>
+            </div>
+            <div class="panel" role="tabpanel" id="panel-lcd" aria-labelledby="tab-lcd" hidden>
+              <figure><img class="shot" data-shot="lcd" src="pdawrite/images/ipad/lcd.jpg" width="1600" height="1200" loading="lazy" alt="PDAWrite in the LCD appearance: dark text on the pale green-grey of a Psion Series 5 screen, with two sections collapsed."><figcaption class="shot-note" hidden></figcaption></figure>
+              <h3>Just like the Series 5 screen</h3>
+              <ul>
+                <li>Choose <strong>LCD</strong> in View Options for dark text on pale green-grey, or follow Light and Dark mode.</li>
+                <li>Pick one screen font for everything, as the Psion did. Documents keep their own fonts for saving and printing.</li>
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -385,6 +470,104 @@
       <span><a href="PDAWrite-Support-Page.html">Support</a> · <a href="PDAWrite-Privacy-Page.html">Privacy policy</a></span>
     </div>
   </footer>
+  <dialog class="lightbox" aria-label="Screenshot"><button class="close" type="button" aria-label="Close">×</button><img alt=""><p></p></dialog>
+
+  <script>
+    // Feature tabs: arrow keys move between them, as in a tab list.
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+    function select(tab, focus) {
+      tabs.forEach(t => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', on);
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) tab.focus();
+    }
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(tab, false));
+      tab.addEventListener('keydown', e => {
+        const keys = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+        let next = null;
+        if (e.key in keys) next = tabs[(i + keys[e.key] + tabs.length) % tabs.length];
+        if (e.key === 'Home') next = tabs[0];
+        if (e.key === 'End') next = tabs[tabs.length - 1];
+        if (next) { e.preventDefault(); select(next, true); }
+      });
+    });
+
+    // Device switcher: one choice drives every feature screenshot.
+    const SIZES = { ipad: [1600, 1200], iphone: [660, 1434], duo: [1600, 1125], 'duo/folded': [701, 1020] };
+    const SHOTS = {
+      editor:    { ipad: 'ipad/editor.jpg', iphone: 'iphone/editor.jpg', duo: 'duo/folded.jpg' },
+      outline:   { ipad: 'ipad/outline.jpg', iphone: 'iphone/outline.jpg', duo: 'duo/outline.jpg' },
+      collapsed: { ipad: 'ipad/collapsed.jpg', iphone: 'iphone/outline.jpg', duo: 'duo/collapsed.jpg' },
+      format:    { ipad: 'ipad/format.jpg', iphone: 'iphone/format.jpg', duo: 'duo/format.jpg' },
+      styles:    { ipad: 'ipad/styles.jpg', iphone: 'iphone/styles.jpg', duo: 'duo/styles.jpg' },
+      print:     { ipad: 'ipad/print.jpg', iphone: 'iphone/print.jpg', duo: 'duo/print.jpg' },
+      lcd:       { ipad: 'ipad/lcd.jpg', iphone: 'iphone/lcd.jpg', duo: 'duo/lcd.jpg' }
+    };
+    // A word under a screenshot where it needs one.
+    const NOTES = {
+      editor:    { duo: 'Folded, on the outer display. Unfold it for the outline and text side by side.' },
+      collapsed: { iphone: 'On iPhone, the outline opens as a sheet. Collapsed sections show a chevron pointing right.' }
+    };
+    function setDevice(device, animate) {
+      document.querySelectorAll('.device-switch [role="radio"]').forEach(b => {
+        const on = b.dataset.device === device;
+        b.setAttribute('aria-checked', on);
+        b.tabIndex = on ? 0 : -1;
+      });
+      document.querySelectorAll('img[data-shot]').forEach(img => {
+        const key = img.dataset.shot;
+        const path = SHOTS[key][device];
+        const [w, h] = SIZES[path.replace('.jpg', '')] || SIZES[path.split('/')[0]];
+        const apply = () => {
+          img.src = 'pdawrite/images/' + path;
+          img.width = w; img.height = h;
+          img.classList.toggle('phone', h > w);
+          img.classList.remove('fading');
+        };
+        if (animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          img.classList.add('fading'); setTimeout(apply, 180);
+        } else apply();
+        const note = img.closest('figure').querySelector('.shot-note');
+        const text = NOTES[key]?.[device];
+        note.hidden = !text; note.textContent = text || '';
+      });
+      try { localStorage.setItem('pdawrite-device', device); } catch (e) {}
+    }
+    document.querySelectorAll('.device-switch').forEach(group => {
+      const radios = [...group.querySelectorAll('[role="radio"]')];
+      radios.forEach((radio, i) => {
+        radio.addEventListener('click', () => setDevice(radio.dataset.device, true));
+        radio.addEventListener('keydown', e => {
+          const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+          if (!step) return;
+          e.preventDefault();
+          const next = radios[(i + step + radios.length) % radios.length];
+          setDevice(next.dataset.device, true); next.focus();
+        });
+      });
+    });
+    let saved = null;
+    try { saved = localStorage.getItem('pdawrite-device'); } catch (e) {}
+    const asked = new URLSearchParams(location.search).get('device');
+    const guess = /iPhone/.test(navigator.userAgent) ? 'iphone' : 'ipad';
+    setDevice(SHOTS.editor[asked] ? asked : SHOTS.editor[saved] ? saved : guess, false);
+
+    // Lightbox: click a screenshot to see it full size.
+    const box = document.querySelector('dialog.lightbox');
+    const boxImg = box.querySelector('img');
+    const boxCaption = box.querySelector('p');
+    document.querySelectorAll('.panel .shot').forEach(img => img.addEventListener('click', () => {
+      boxImg.src = img.src; boxImg.alt = img.alt;
+      boxCaption.textContent = img.closest('.panel').querySelector('h3').textContent;
+      box.showModal();
+    }));
+    box.querySelector('.close').addEventListener('click', () => box.close());
+    box.addEventListener('click', e => { if (e.target === box) box.close(); });
+  </script>
   <p class="wrap" style="color: var(--secondary); font-size: .8rem; padding-bottom: 32px">Psion, Series 3, Series 5 and netBook are trademarks of their respective owners. Microsoft and Word are trademarks of the Microsoft group of companies. PDAWrite is an independent app and is not affiliated with, sponsored or endorsed by Psion or Microsoft.</p>
 </body>
 </html>
