@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDASheet support</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --background: #f5f5fa;
+      --surface: #ffffff;
+      --text: #20202a;
+      --secondary: #626273;
+      --accent: #4b5b3d;
+      --border: #dedee9;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--background); color: var(--text); }
+    .page { max-width: 820px; margin: 0 auto; padding: 32px 24px 48px; }
+    .site-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      margin-bottom: 24px;
+    }
+    .brand { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.03em; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+    nav a { display: inline-block; padding: 8px 0; }
+    nav a[aria-current="page"] { font-weight: 700; }
+    main {
+      padding: clamp(24px, 5vw, 48px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+    }
+    h1 { margin: 0 0 24px; font-size: clamp(1.8rem, 5vw, 2.4rem); line-height: 1.2; letter-spacing: -0.04em; }
+    h2 { margin: 36px 0 12px; font-size: 1.25rem; line-height: 1.35; letter-spacing: -0.02em; }
+    p { margin: 0 0 18px; }
+    ul, ol { margin: 0 0 18px; padding-left: 24px; }
+    li + li { margin-top: 8px; }
+    a { color: var(--accent); text-underline-offset: 0.18em; overflow-wrap: anywhere; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+    .draft-note { color: var(--secondary); padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+    .skip-link { position: absolute; top: 8px; left: 8px; transform: translateY(-200%); padding: 8px 16px; background: var(--surface); z-index: 1; }
+    .skip-link:focus { transform: none; }
+    main > :last-child { margin-bottom: 0; }
+    @media (prefers-color-scheme: dark) {
+      :root { --background: #17171c; --surface: #22222a; --text: #f0f0f5; --secondary: #bbbbca; --accent: #c3d49a; --border: #41414d; }
+    }
+    @media (max-width: 480px) {
+      .page { padding: 24px 16px 32px; }
+      main { border-radius: 20px; }
+    }
+    @media print {
+      :root { color-scheme: light; --surface: #fff; --text: #000; --secondary: #333; --accent: #000; }
+      body { background: #fff; }
+      .page { max-width: none; padding: 0; }
+      .site-header, .skip-link { display: none; }
+      main { border: 0; padding: 0; }
+      h2 { break-after: avoid; }
+      p, li { orphans: 3; widows: 3; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div class="page">
+    <header class="site-header">
+      <span class="brand">PDASheet</span>
+      <nav aria-label="Support and privacy">
+        <a href="index.html"><span aria-hidden="true">‹ </span>All apps</a>
+        <a href="PDASheet-Features-Page.html">Features</a>
+        <a href="PDASheet-Support-Page.html" aria-current="page">Support</a>
+        <a href="PDASheet-Privacy-Page.html">Privacy policy</a>
+      </nav>
+    </header>
+    <main id="content" tabindex="-1">
+      <h1>PDASheet support</h1>
+      <p><strong>PDASheet</strong><br>
+Spreadsheet</p>
+      <p>PDASheet is a keyboard-friendly spreadsheet, inspired by Psion Series 5 Sheet, for iPhone, including iPhone Duo, iPad and Mac. It opens and saves Psion Series 5, 5mx, 7 and netBook Sheet files, Excel workbooks (.xlsx), and CSV and tab-separated text, and opens Series 3 Sheet files. A full user guide is built into the app: on iPhone and iPad choose <strong>Help</strong> in the Sheet menu; on Mac choose <strong>Help › PDASheet Help</strong>.</p>
+      <h2 id="getting-started">Getting started</h2>
+      <ol>
+      <li>Create a worksheet: on Mac choose <strong>File › New</strong>; on iPhone and iPad tap <strong>New Worksheet</strong>.</li>
+      <li>Select a cell and type. Start with <strong>=</strong> for a formula, such as <code>=SUM(B2:B8)</code>, or with <strong>&#39;</strong> to keep an entry as text. Enter moves down; Tab moves right.</li>
+      <li>Open a sample for a tour: on Mac choose <strong>File › New from Sample</strong>; on iPhone and iPad tap <strong>More…</strong> on the launch screen, or use <strong>Samples</strong> in the Sheet menu.</li>
+      </ol>
+      <h2 id="common-questions">Common questions</h2>
+      <ul>
+      <li><strong>A worksheet opened read-only.</strong> It holds something PDASheet can&#39;t keep, such as an Excel chart, so it is never changed. Tap <strong>Details</strong> in the banner to see why, or <strong>Edit a Copy</strong> to make an editable copy. Sheets inside Psion Word and Agenda files also open read-only.</li>
+      <li><strong>Where are my worksheets on iPhone or iPad?</strong> In the PDASheet folder in the Files app, or wherever you saved them, such as iCloud Drive. The samples are in its Samples folder.</li>
+      <li><strong>How do I move files to and from a Psion?</strong> Copy them with PsiWin, a CompactFlash card or a backup, or use the files from a Series 5 emulator. Psion files without an extension open too; PDASheet recognises them by their contents.</li>
+      <li><strong>A Psion file won&#39;t open.</strong> Password-protected Psion files can&#39;t be opened; remove the password on the Psion first.</li>
+      <li><strong>My Psion worksheet&#39;s graphs are missing.</strong> PDASheet doesn&#39;t show Sheet&#39;s graphs yet, but saving as Psion Sheet keeps them for the Psion. Exporting to Excel or CSV doesn&#39;t.</li>
+      <li><strong>The currency symbol is wrong.</strong> Psion files don&#39;t store it; the Psion took it from its own settings. Set it in <strong>View Options</strong> in the Sheet menu, or Settings on the Mac.</li>
+      <li><strong>A number shows as ###.</strong> It is too wide for its column. Widen the column by dragging the edge of its heading, or with <strong>Column Width</strong> in the Sheet menu.</li>
+      <li><strong>New worksheets are Excel files.</strong> New worksheets save as Excel workbooks. To keep a copy in another format, such as Psion Sheet, use <strong>Export As</strong> in the Sheet menu.</li>
+      </ul>
+      <h2 id="requirements">Requirements</h2>
+      <ul>
+      <li>iPhone or iPad: iOS or iPadOS 27.1 or later, including iPhone Duo.</li>
+      <li>Mac: macOS 27 or later.</li>
+      </ul>
+      <h2 id="contact-and-privacy">Contact and privacy</h2>
+      <p>Email <a href="mailto:appsupport@app.sdmail.net">appsupport@app.sdmail.net</a> for help. Include your device model, operating-system version, the app version and build, and what happened. If a particular file causes the problem, attaching it helps, but please only send worksheets you&#39;re happy to share.</p>
+      <p>Read the <a href="PDASheet-Privacy-Page.html">PDASheet privacy policy</a>.</p>
+    </main>
+  </div>
+</body>
+</html>

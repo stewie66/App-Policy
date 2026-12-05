@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Apps by Stewart Dunn — Agendex, Fintrack, Zero Hour, Threadkeeper and PDAWrite</title>
-  <meta name="description" content="Agendex, a paper-style diary. Fintrack, a spending tracker. Zero Hour, a countdown app. Threadkeeper, an archive for your iPhone conversations. PDAWrite, a word processor and outliner inspired by Psion. Features, support and privacy policies.">
+  <title>Apps by Stewart Dunn — Agendex, Fintrack, Zero Hour, Threadkeeper, PDAWrite and PDASheet</title>
+  <meta name="description" content="Agendex, a paper-style diary. Fintrack, a spending tracker. Zero Hour, a countdown app. Threadkeeper, an archive for your iPhone conversations. PDAWrite, a word processor and outliner inspired by Psion. PDASheet, a spreadsheet inspired by Psion. Features, support and privacy policies.">
   <meta property="og:title" content="Apps by Stewart Dunn">
-  <meta property="og:description" content="Agendex, Fintrack, Zero Hour, Threadkeeper and PDAWrite for Apple devices.">
+  <meta property="og:description" content="Agendex, Fintrack, Zero Hour, Threadkeeper, PDAWrite and PDASheet for Apple devices.">
   <meta property="og:image" content="https://apps.sdmail.net/agendex/images/week.jpg">
   <style>
     :root {
@@ -110,6 +110,11 @@
     .lcd p { margin: 0 0 4px 18px; }
     .lcd .caret { display: inline-block; width: 2px; height: 1.05em; vertical-align: text-bottom; background: #262b1e; animation: blink 1.1s steps(1) infinite; }
     @keyframes blink { 50% { opacity: 0; } }
+    .pdasheet .stage { padding: 0 0 40px 0; }
+    .pdasheet .stage .tablet { width: 82%; }
+    .pdasheet .stage .phone { position: absolute; right: -14px; bottom: 0; width: 30%; border-radius: 28px; padding: 6px; }
+    .pdasheet .stage .phone img { border-radius: 23px; }
+    .soon-grid.single { grid-template-columns: minmax(0, 1fr); max-width: 640px; margin: 0 auto; }
     .soon-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
     .soon-grid .card { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 36px; }
     .soon-grid .copy > p { margin-bottom: 18px; }
@@ -136,21 +141,22 @@
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="#content">Apps by Stewart Dunn</a>
-      <nav aria-label="Apps"><a href="#agendex">Agendex</a><a href="#fintrack">Fintrack</a><a href="#zero-hour">Zero Hour</a><a href="#threadkeeper">Threadkeeper</a><a href="#pdawrite">PDAWrite</a></nav>
+      <nav aria-label="Apps"><a href="#agendex">Agendex</a><a href="#fintrack">Fintrack</a><a href="#zero-hour">Zero Hour</a><a href="#threadkeeper">Threadkeeper</a><a href="#pdawrite">PDAWrite</a><a href="#pdasheet">PDASheet</a></nav>
     </div>
   </header>
 
   <main id="content">
     <section class="hero">
       <div class="wrap">
-        <h1>Apps for your days, your money, your big dates, your conversations and your writing</h1>
-        <p class="lede">A paper-style diary, a spending tracker, a countdown app, an archive for your iPhone conversations and a word processor inspired by Psion, made for Apple devices.</p>
+        <h1>Apps for your days, your money, your big dates, your conversations, your writing and your figures</h1>
+        <p class="lede">A paper-style diary, a spending tracker, a countdown app, an archive for your iPhone conversations and a word processor and spreadsheet inspired by Psion, made for Apple devices.</p>
         <ul class="launcher">
           <li><a href="#agendex"><img src="agendex/images/icon.png" width="256" height="256" alt="">Agendex</a></li>
           <li><a href="#fintrack"><img src="fintrack/images/icon.png" width="256" height="256" alt="">Fintrack</a></li>
           <li><a href="#zero-hour"><img src="zero-hour/images/icon.png" width="256" height="256" alt="">Zero Hour</a></li>
           <li><a href="#threadkeeper"><img src="threadkeeper/images/icon.png" width="256" height="256" alt="">Threadkeeper</a></li>
           <li><a href="#pdawrite"><img src="pdawrite/images/icon.png" width="256" height="256" alt="">PDAWrite</a></li>
+          <li><a href="#pdasheet"><img src="pdasheet/images/icon.png" width="256" height="256" alt="">PDASheet</a></li>
         </ul>
       </div>
     </section>
@@ -268,18 +274,30 @@
       </div></div>
     </section>
 
+    <section class="app pda pdasheet" id="pdasheet">
+      <div class="wrap"><div class="card flip">
+        <div class="copy">
+          <div class="title"><img src="pdasheet/images/icon.png" width="64" height="64" alt=""><div><h2>PDASheet</h2><p class="status">Coming soon</p></div></div>
+          <h3>Spreadsheets, the Psion way</h3>
+          <p>A fast, keyboard-friendly spreadsheet inspired by Psion Series 5 Sheet. Over a hundred functions, and Psion Sheet, Series 3, Excel and CSV files, formulas and all.</p>
+          <ul class="points"><li>iPhone</li><li>iPad</li><li>iPhone Duo</li><li>Mac</li></ul>
+          <div class="actions">
+            <a class="button" href="PDASheet-Features-Page.html#beta">Ask to try the beta</a>
+            <a href="PDASheet-Features-Page.html">Explore PDASheet</a>
+          </div>
+          <div class="links"><a href="PDASheet-Support-Page.html">Support</a><a href="PDASheet-Privacy-Page.html">Privacy policy</a></div>
+        </div>
+        <div class="stage">
+          <div class="tablet"><img src="pdasheet/images/ipad-worksheet.jpg" width="1200" height="1600" alt="PDASheet on iPad showing the Meridian Annual Review, a Psion Sheet file, with a SUM formula on the input line" loading="lazy"></div>
+          <div class="phone"><img src="pdasheet/images/lcd.jpg" width="660" height="1435" alt="PDASheet on iPhone in the LCD appearance, like a Psion Series 5 screen" loading="lazy"></div>
+        </div>
+      </div></div>
+    </section>
+
     <section class="app pda" id="coming-soon">
       <div class="wrap">
-        <p class="family-note">PDAWrite is the first of three apps inspired by the Psion Series 5.</p>
-        <div class="soon-grid">
-          <div class="card">
-            <div class="copy">
-              <div class="title"><img src="pdasheet/images/icon.png" width="64" height="64" alt=""><div><h2>PDASheet</h2><p class="status">Coming soon</p></div></div>
-              <h3>Spreadsheets, the Psion way</h3>
-              <p>A spreadsheet inspired by Psion Sheet, for iPhone, iPad and Mac.</p>
-              <ul class="points"><li class="soon">Coming soon</li></ul>
-            </div>
-          </div>
+        <p class="family-note">PDAWrite and PDASheet are two of three apps inspired by the Psion Series 5.</p>
+        <div class="soon-grid single">
           <div class="card">
             <div class="copy">
               <div class="title"><img src="pdadata/images/icon.png" width="64" height="64" alt=""><div><h2>PDAData</h2><p class="status">Coming soon</p></div></div>
