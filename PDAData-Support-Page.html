@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDAData support</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --background: #f5f5fa;
+      --surface: #ffffff;
+      --text: #20202a;
+      --secondary: #626273;
+      --accent: #4b5b3d;
+      --border: #dedee9;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--background); color: var(--text); }
+    .page { max-width: 820px; margin: 0 auto; padding: 32px 24px 48px; }
+    .site-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      margin-bottom: 24px;
+    }
+    .brand { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.03em; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+    nav a { display: inline-block; padding: 8px 0; }
+    nav a[aria-current="page"] { font-weight: 700; }
+    main {
+      padding: clamp(24px, 5vw, 48px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+    }
+    h1 { margin: 0 0 24px; font-size: clamp(1.8rem, 5vw, 2.4rem); line-height: 1.2; letter-spacing: -0.04em; }
+    h2 { margin: 36px 0 12px; font-size: 1.25rem; line-height: 1.35; letter-spacing: -0.02em; }
+    p { margin: 0 0 18px; }
+    ul, ol { margin: 0 0 18px; padding-left: 24px; }
+    li + li { margin-top: 8px; }
+    a { color: var(--accent); text-underline-offset: 0.18em; overflow-wrap: anywhere; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+    .draft-note { color: var(--secondary); padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+    .skip-link { position: absolute; top: 8px; left: 8px; transform: translateY(-200%); padding: 8px 16px; background: var(--surface); z-index: 1; }
+    .skip-link:focus { transform: none; }
+    main > :last-child { margin-bottom: 0; }
+    @media (prefers-color-scheme: dark) {
+      :root { --background: #17171c; --surface: #22222a; --text: #f0f0f5; --secondary: #bbbbca; --accent: #c3d49a; --border: #41414d; }
+    }
+    @media (max-width: 480px) {
+      .page { padding: 24px 16px 32px; }
+      main { border-radius: 20px; }
+    }
+    @media print {
+      :root { color-scheme: light; --surface: #fff; --text: #000; --secondary: #333; --accent: #000; }
+      body { background: #fff; }
+      .page { max-width: none; padding: 0; }
+      .site-header, .skip-link { display: none; }
+      main { border: 0; padding: 0; }
+      h2 { break-after: avoid; }
+      p, li { orphans: 3; widows: 3; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div class="page">
+    <header class="site-header">
+      <span class="brand">PDAData</span>
+      <nav aria-label="Support and privacy">
+        <a href="index.html"><span aria-hidden="true">‹ </span>All apps</a>
+        <a href="PDAData-Features-Page.html">Features</a>
+        <a href="PDAData-Support-Page.html" aria-current="page">Support</a>
+        <a href="PDAData-Privacy-Page.html">Privacy policy</a>
+      </nav>
+    </header>
+    <main id="content" tabindex="-1">
+      <h1>PDAData support</h1>
+      <p><strong>PDAData</strong><br>
+Card-file database</p>
+      <p>PDAData is a card-file database, inspired by Psion Series 5 Data, for iPhone, including iPhone Duo, iPad and Mac. It opens and saves Psion Series 5, 5mx, 7, Revo and netBook Data files, Psion Series 3, 3a, 3c, 3mx and Siena Data files, CSV and tab-separated text, Excel workbooks (.xlsx) and JSON, and opens vCard contacts. A full user guide is built into the app: on iPhone and iPad choose <strong>PDAData Help</strong> in the More menu; on Mac choose <strong>Help › PDAData Help</strong>.</p>
+      <h2 id="getting-started">Getting started</h2>
+      <ol>
+      <li>Create a data file: on Mac choose <strong>File › New</strong>; on iPhone and iPad tap <strong>New Data File</strong>. The menu beside the title chooses its format. A new file starts with the Data app’s address-book labels: Name, HomeTel, WorkTel, Fax, Address, Email, Mobile and Notes.</li>
+      <li>Add an entry with <strong>+</strong> in the toolbar (⇧⌘N) and fill in its card. Everything you type is kept as you go.</li>
+      <li>Change the labels with <strong>Labels</strong> (⌘L): add, rename, reorder or delete them, and choose each one’s type.</li>
+      <li>Open a sample for a tour: tap <strong>Data Guide</strong> on the launch screen on iPhone and iPad, or choose <strong>File › New from Sample</strong> on Mac. The Samples folder in PDAData’s files also has an address book, the Meridian customer register and a book list.</li>
+      </ol>
+      <h2 id="common-questions">Common questions</h2>
+      <ul>
+      <li><strong>A file opened read-only.</strong> It holds something PDAData can’t keep, such as a Sketch embedded in a Psion entry, so it is never changed. Tap <strong>Details</strong> in the banner to see why, or <strong>Edit a Copy</strong> to make an editable copy. vCard files always open read-only; Edit a Copy keeps the contacts as a Psion Data file.</li>
+      <li><strong>Where are my data files on iPhone or iPad?</strong> In the PDAData folder in the Files app, or wherever you saved them, such as iCloud Drive. The samples are in its Samples folder.</li>
+      <li><strong>How do I move files to and from a Psion?</strong> Copy them with PsiWin, a CompactFlash card, or a serial or infrared link, or use the files from a Psion emulator. Psion files without an extension open too; PDAData recognises them by their contents.</li>
+      <li><strong>A blank number shows as −100, or a blank date as a real date.</strong> That is how the Psion’s Data app saves an empty Number, Floating Point or Date label, and PDAData shows the values as the Psion stored them.</li>
+      <li><strong>Characters turned into ?.</strong> Psion files use the Psion’s own character set, so characters it lacks, such as emoji, are saved as ?. CSV, Excel and JSON keep every character.</li>
+      <li><strong>My Series 3 file lost its numbers and dates.</strong> Data on the Series 3 keeps every value as text, so saving as Series 3 Data stores numbers, dates and Yes/No as text, as the Psion does.</li>
+      <li><strong>Sorting didn’t change the file.</strong> Sort changes only the view. To put the entries in that order in the file, choose <strong>Keep This Order in the File</strong>.</li>
+      <li><strong>I want a copy in another format.</strong> Use <strong>Export As</strong> in the More menu (File › Export As on Mac) for Psion Data, Psion Series 3 Data, CSV, tab-separated text, Excel, JSON or PDF. The open file stays as it is.</li>
+      </ul>
+      <h2 id="requirements">Requirements</h2>
+      <ul>
+      <li>iPhone or iPad: iOS or iPadOS 27.1 or later, including iPhone Duo.</li>
+      <li>Mac: macOS 27 or later.</li>
+      </ul>
+      <h2 id="contact-and-privacy">Contact and privacy</h2>
+      <p>Email <a href="mailto:appsupport@app.sdmail.net">appsupport@app.sdmail.net</a> for help. Include your device model, operating-system version, the app version and build, and what happened. If a particular file causes the problem, attaching it helps, but please only send data files you’re happy to share.</p>
+      <p>Read the <a href="PDAData-Privacy-Page.html">PDAData privacy policy</a>.</p>
+    </main>
+  </div>
+</body>
+</html>
