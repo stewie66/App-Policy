@@ -95,7 +95,7 @@
 
     /* Beta stamp over a screenshot */
     .beta-stamp { position: relative; display: block; }
-    .beta-stamp::after { content: "Beta"; position: absolute; top: 9%; right: 5%; transform: rotate(-9deg); padding: 0.18em 0.55em 0.22em; border: 3px solid currentColor; border-radius: 10px; background: rgba(255, 255, 255, 0.9); color: #0a7f91; font: 800 clamp(0.95rem, 2.6vw, 1.7rem)/1 -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.35); pointer-events: none; }
+    .beta-stamp::after { content: "Beta"; position: absolute; top: 6%; right: 4%; display: grid; place-items: center; width: clamp(34px, 5vw, 58px); aspect-ratio: 1; border-radius: 50%; border: 2px solid currentColor; outline: 1.5px solid currentColor; outline-offset: -4px; background: rgba(255, 255, 255, 0.92); color: #0a7f91; font: 800 clamp(0.5rem, 0.9vw, 0.7rem)/1 -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; transform: rotate(-12deg); box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.35); pointer-events: none; }
     .macshot { border-radius: 12px; box-shadow: var(--shadow), 0 0 0 1px rgba(0,0,0,.08); }
     .keeper .stage { padding-bottom: 56px; }
     .keeper .stage .beta-stamp { width: 86%; }
