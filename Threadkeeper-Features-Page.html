@@ -65,6 +65,9 @@
     .platforms li { padding: 5px 13px; border-radius: 999px; background: var(--accent-soft); font-size: 0.88rem; font-weight: 600; }
 
     /* Screenshots */
+    /* Beta stamp over a screenshot */
+    .beta-stamp { position: relative; display: block; }
+    .beta-stamp::after { content: "Beta"; position: absolute; top: 9%; right: 5%; transform: rotate(-9deg); padding: 0.18em 0.55em 0.22em; border: 3px solid currentColor; border-radius: 10px; background: rgba(255, 255, 255, 0.9); color: #0a7f91; font: 800 clamp(0.95rem, 2.6vw, 1.7rem)/1 -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.35); pointer-events: none; }
     .macshot { border-radius: 12px; box-shadow: var(--shadow), 0 0 0 1px rgba(0,0,0,.08); }
     .hero .macshot { width: 100%; }
 
@@ -186,7 +189,7 @@
             <li>Mac · macOS 26 or later</li><li>iPhone</li>
           </ul>
         </div>
-        <img class="macshot" src="threadkeeper/images/messages.jpg" width="1600" height="1030" alt="Threadkeeper showing a Messages conversation from the archive, with photos, reactions and an edited message.">
+        <span class="beta-stamp"><img class="macshot" src="threadkeeper/images/messages.jpg" width="1600" height="1030" alt="Threadkeeper beta showing a Messages conversation from the archive, with photos, reactions and an edited message."></span>
       </div>
     </section>
 

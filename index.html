@@ -93,10 +93,14 @@
     .units b { display: block; font-size: clamp(1.5rem, 5vw, 2.4rem); line-height: 1.1; font-variant-numeric: tabular-nums; }
     .units span { font-size: .75rem; opacity: .9; }
 
+    /* Beta stamp over a screenshot */
+    .beta-stamp { position: relative; display: block; }
+    .beta-stamp::after { content: "Beta"; position: absolute; top: 9%; right: 5%; transform: rotate(-9deg); padding: 0.18em 0.55em 0.22em; border: 3px solid currentColor; border-radius: 10px; background: rgba(255, 255, 255, 0.9); color: #0a7f91; font: 800 clamp(0.95rem, 2.6vw, 1.7rem)/1 -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.35); pointer-events: none; }
     .macshot { border-radius: 12px; box-shadow: var(--shadow), 0 0 0 1px rgba(0,0,0,.08); }
     .keeper .stage { padding-bottom: 56px; }
-    .keeper .stage .macshot:first-child { width: 86%; }
-    .keeper .stage .macshot + .macshot { position: absolute; right: -14px; bottom: 0; width: 58%; }
+    .keeper .stage .beta-stamp { width: 86%; }
+    .keeper .stage .beta-stamp .macshot { width: 100%; }
+    .keeper .stage .beta-stamp + .macshot { position: absolute; right: -14px; bottom: 0; width: 58%; }
     .dl-badge { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 16px 0 12px; border-radius: 10px; background: #000; color: #fff; text-decoration: none; border: 1px solid #a6a6a6; }
     .dl-badge svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     .dl-badge span { display: flex; flex-direction: column; line-height: 1.05; }
@@ -309,7 +313,7 @@
           <div class="links"><a href="Threadkeeper-Support-Page.html">Support</a><a href="Threadkeeper-Privacy-Page.html">Privacy policy</a></div>
         </div>
         <div class="stage">
-          <img class="macshot" src="threadkeeper/images/messages.jpg" width="1600" height="1030" alt="Threadkeeper showing a Messages conversation from the archive, with photos, reactions and an edited message" loading="lazy">
+          <span class="beta-stamp"><img class="macshot" src="threadkeeper/images/messages.jpg" width="1600" height="1030" alt="Threadkeeper beta showing a Messages conversation from the archive, with photos, reactions and an edited message" loading="lazy"></span>
           <img class="macshot" src="threadkeeper/images/calls.jpg" width="1600" height="1030" alt="Threadkeeper’s call history, with details of a FaceTime call" loading="lazy">
         </div>
       </div></div>
