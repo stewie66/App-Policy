@@ -204,6 +204,7 @@
             <button type="button" role="radio" data-device="iphone" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/></svg>iPhone</button>
             <button type="button" role="radio" data-device="ipad" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/></svg>iPad</button>
             <button type="button" role="radio" data-device="duo" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M12 5v14"/></svg>iPhone Duo</button>
+            <button type="button" role="radio" data-device="mac" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M1.5 19h21"/></svg>Mac</button>
           </div>
         </div>
         <div class="showcase reveal">
@@ -354,14 +355,14 @@
     });
 
     // Device switcher for the feature screenshots.
-    const SIZE = { iphone: [644, 1399], ipad: [1200, 1600], duo: [1400, 985] };
+    const SIZE = { iphone: [644, 1399], ipad: [1200, 1600], duo: [1400, 985], mac: [1600, 1000] };
     const SHOTS = {
-      countdown: { iphone: 'iphone/countdown.jpg', ipad: 'ipad/countdown.jpg', duo: 'duo/countdown.jpg' },
-      alerts:    { iphone: 'iphone/editor-and-alerts.jpg', ipad: 'ipad/editor-and-alerts.jpg', duo: 'ipad/editor-and-alerts.jpg' },
-      icons:     { iphone: 'iphone/icons.jpg', ipad: 'ipad/icons.jpg', duo: 'duo/icons.jpg' },
-      swipe:     { iphone: 'iphone/birthday.jpg', ipad: 'ipad/birthday.jpg', duo: 'duo/birthday.jpg' }
+      countdown: { iphone: 'iphone/countdown.jpg', ipad: 'ipad/countdown.jpg', duo: 'duo/countdown.jpg', mac: 'mac/countdown.jpg' },
+      alerts:    { iphone: 'iphone/editor-and-alerts.jpg', ipad: 'ipad/editor-and-alerts.jpg', duo: 'ipad/editor-and-alerts.jpg', mac: 'mac/editor-and-alerts.jpg' },
+      icons:     { iphone: 'iphone/icons.jpg', ipad: 'ipad/icons.jpg', duo: 'duo/icons.jpg', mac: 'mac/icons.jpg' },
+      swipe:     { iphone: 'iphone/birthday.jpg', ipad: 'ipad/birthday.jpg', duo: 'duo/birthday.jpg', mac: 'mac/birthday.jpg' }
     };
-    const NOTES = { alerts: { duo: 'Shown on iPad. The editor works the same on iPhone Duo.' } };
+    const NOTES = { alerts: { duo: 'Shown on iPad. The editor works the same on iPhone Duo.', mac: 'On Mac, Zero Hour alerts you with a notification at zero.' } };
     function setDevice(device, animate) {
       document.querySelectorAll('.device-switch [role="radio"]').forEach(b => {
         const on = b.dataset.device === device;
@@ -400,7 +401,7 @@
     });
     let saved = null;
     try { saved = localStorage.getItem('zero-hour-device'); } catch (e) {}
-    const guess = /Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1 ? 'ipad' : 'iphone';
+    const guess = /Macintosh/.test(navigator.userAgent) ? (navigator.maxTouchPoints > 1 ? 'ipad' : 'mac') : 'iphone';
     const asked = new URLSearchParams(location.search).get('device');
     setDevice(SIZE[asked] ? asked : SIZE[saved] ? saved : guess, false);
 
