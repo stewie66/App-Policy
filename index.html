@@ -12,13 +12,13 @@
     :root {
       color-scheme: light dark;
       --background: #f5f5fa; --surface: #ffffff; --text: #20202a; --secondary: #626273; --border: #dedee9;
-      --agendex: #0b6b63; --fintrack: #2f6b4a; --zero: #5146dc; --keeper: #0a7f91; --pda: #4b5b3d; --warm: #e07a2e; --on-accent: #fff;
+      --agendex: #0b6b63; --fintrack: #2f6b4a; --zero: #5146dc; --keeper: #0a7f91; --notesmdx: #3658b7; --pda: #4b5b3d; --warm: #e07a2e; --on-accent: #fff;
       --shadow: 0 24px 60px -24px rgba(20, 30, 40, 0.35);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 17px; line-height: 1.6;
     }
     @media (prefers-color-scheme: dark) {
       :root { --background: #17171c; --surface: #22222a; --text: #f0f0f5; --secondary: #bbbbca; --border: #41414d;
-        --agendex: #74d6c9; --fintrack: #8fd3a8; --zero: #b8b0ff; --keeper: #5fd4e4; --pda: #c3d49a; --on-accent: #17171c; --shadow: 0 24px 60px -24px rgba(0,0,0,.7); }
+        --agendex: #74d6c9; --fintrack: #8fd3a8; --zero: #b8b0ff; --keeper: #5fd4e4; --notesmdx: #82a2ff; --pda: #c3d49a; --on-accent: #17171c; --shadow: 0 24px 60px -24px rgba(0,0,0,.7); }
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -33,6 +33,7 @@
     .fintrack { --accent: var(--fintrack); --tint: rgba(47,107,74,.14); }
     .zero { --accent: var(--zero); --tint: rgba(81,70,220,.13); }
     .keeper { --accent: var(--keeper); --tint: rgba(10,127,145,.13); }
+    .notesmdx { --accent: var(--notesmdx); --tint: rgba(54,88,183,.13); }
     .pda { --accent: var(--pda); --tint: rgba(75,91,61,.15); }
 
     .site-header { position: sticky; top: 0; z-index: 5; backdrop-filter: saturate(180%) blur(16px); -webkit-backdrop-filter: saturate(180%) blur(16px);
@@ -80,6 +81,9 @@
     .agendex .stage { padding: 0 0 44px 0; }
     .agendex .stage .phone { position: absolute; right: -14px; bottom: 0; width: 25%; border-radius: 26px; padding: 5px; }
     .agendex .stage .phone img { border-radius: 21px; }
+    .notesmdx .stage { padding: 0 0 44px 0; }
+    .notesmdx .stage .phone { position: absolute; right: -14px; bottom: 0; width: 25%; border-radius: 26px; padding: 5px; }
+    .notesmdx .stage .phone img { border-radius: 21px; }
     .fintrack .stage { display: flex; justify-content: center; align-items: center; }
     .fintrack .stage .phone { width: 46%; max-width: 270px; transform: rotate(-4deg); }
     .fintrack .stage .phone + .phone { margin-left: -4%; transform: translateY(26px) rotate(5deg); }
@@ -148,7 +152,7 @@
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="#content">Apps by Stewart Dunn</a>
-      <nav aria-label="Apps"><a href="#agendex">Agendex</a><a href="#pdawrite">PDAWrite</a><a href="#pdasheet">PDASheet</a><a href="#pdadata">PDAData</a><a href="#fintrack">Fintrack</a><a href="#zero-hour">Zero Hour</a><a href="#threadkeeper">Threadkeeper</a></nav>
+      <nav aria-label="Apps"><a href="#agendex">Agendex</a><a href="#pdawrite">PDAWrite</a><a href="#pdasheet">PDASheet</a><a href="#pdadata">PDAData</a><a href="#fintrack">Fintrack</a><a href="#zero-hour">Zero Hour</a><a href="#notesmdx">Notes MDx</a><a href="#threadkeeper">Threadkeeper</a></nav>
     </div>
   </header>
 
@@ -156,7 +160,7 @@
     <section class="hero">
       <div class="wrap">
         <h1>Apps for everyday life</h1>
-        <p class="lede">A paper-style diary and a word processor, spreadsheet and card-file database inspired by Psion, plus a spending tracker, a countdown app and an archive for your iPhone conversations, made for Apple devices.</p>
+        <p class="lede">A paper-style diary and a word processor, spreadsheet and card-file database inspired by Psion, plus a Markdown notes app, a spending tracker, a countdown app and an archive for your iPhone conversations, made for Apple devices.</p>
         <div class="launcher-groups">
           <ul class="launcher" aria-label="Psion-inspired">
             <li><a href="#agendex"><img src="agendex/images/icon.png" width="256" height="256" alt="">Agendex</a></li>
@@ -167,6 +171,7 @@
           <ul class="launcher" aria-label="More apps">
             <li><a href="#fintrack"><img src="fintrack/images/icon.png" width="256" height="256" alt="">Fintrack</a></li>
             <li><a href="#zero-hour"><img src="zero-hour/images/icon.png" width="256" height="256" alt="">Zero Hour</a></li>
+            <li><a href="#notesmdx"><img src="notesmdx/images/icon.png" width="256" height="256" alt="">Notes MDx</a></li>
             <li><a href="#threadkeeper"><img src="threadkeeper/images/icon.png" width="256" height="256" alt="">Threadkeeper</a></li>
           </ul>
         </div>
@@ -315,6 +320,25 @@
         <div class="stage">
           <span class="beta-stamp"><img class="macshot" src="threadkeeper/images/messages.jpg" width="1600" height="1030" alt="Threadkeeper beta showing a Messages conversation from the archive, with photos, reactions and an edited message" loading="lazy"></span>
           <img class="macshot" src="threadkeeper/images/calls.jpg" width="1600" height="1030" alt="Threadkeeper’s call history, with details of a FaceTime call" loading="lazy">
+        </div>
+      </div></div>
+    </section>
+    <section class="app notesmdx" id="notesmdx">
+      <div class="wrap"><div class="card flip">
+        <div class="copy">
+          <div class="title"><img src="notesmdx/images/icon.png" width="64" height="64" alt=""><div><h2>Notes MDx</h2><p class="status">Beta on TestFlight</p></div></div>
+          <h3>Markdown notes, on every device</h3>
+          <p>Write in Markdown and see it formatted as you type. Notebooks, tags, note history and backups, with private sync through iCloud or your own Joplin Server.</p>
+          <ul class="points"><li>iPhone</li><li>iPad</li><li>Mac</li></ul>
+          <div class="actions">
+            <a class="button secondary" href="NotesMDx-Features-Page.html#beta">Join the beta</a>
+            <a class="button" href="NotesMDx-Features-Page.html">Explore Notes MDx</a>
+          </div>
+          <div class="links"><a href="NotesMDx-Support-Page.html">Support</a><a href="NotesMDx-Privacy-Page.html">Privacy policy</a></div>
+        </div>
+        <div class="stage">
+          <div class="tablet"><img src="notesmdx/images/ipad/library.jpg" width="1600" height="1200" alt="Notes MDx on iPad with notebooks, the note list and a note in Preview" loading="lazy"></div>
+          <div class="phone"><img src="notesmdx/images/iphone/preview.jpg" width="659" height="1434" alt="A note with a table in Preview on iPhone" loading="lazy"></div>
         </div>
       </div></div>
     </section>

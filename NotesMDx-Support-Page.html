@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notes MDx support</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --background: #f5f5fa;
+      --surface: #ffffff;
+      --text: #20202a;
+      --secondary: #626273;
+      --accent: #3658b7;
+      --border: #dedee9;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--background); color: var(--text); }
+    .page { max-width: 820px; margin: 0 auto; padding: 32px 24px 48px; }
+    .site-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      margin-bottom: 24px;
+    }
+    .brand { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.03em; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+    nav a { display: inline-block; padding: 8px 0; }
+    nav a[aria-current="page"] { font-weight: 700; }
+    main {
+      padding: clamp(24px, 5vw, 48px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+    }
+    h1 { margin: 0 0 24px; font-size: clamp(1.8rem, 5vw, 2.4rem); line-height: 1.2; letter-spacing: -0.04em; }
+    h2 { margin: 36px 0 12px; font-size: 1.25rem; line-height: 1.35; letter-spacing: -0.02em; }
+    p { margin: 0 0 18px; }
+    ul, ol { margin: 0 0 18px; padding-left: 24px; }
+    li + li { margin-top: 8px; }
+    a { color: var(--accent); text-underline-offset: 0.18em; overflow-wrap: anywhere; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+    .draft-note { color: var(--secondary); padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+    .skip-link { position: absolute; top: 8px; left: 8px; transform: translateY(-200%); padding: 8px 16px; background: var(--surface); z-index: 1; }
+    .skip-link:focus { transform: none; }
+    main > :last-child { margin-bottom: 0; }
+    @media (prefers-color-scheme: dark) {
+      :root { --background: #17171c; --surface: #22222a; --text: #f0f0f5; --secondary: #bbbbca; --accent: #82a2ff; --border: #41414d; }
+    }
+    @media (max-width: 480px) {
+      .page { padding: 24px 16px 32px; }
+      main { border-radius: 20px; }
+    }
+    @media print {
+      :root { color-scheme: light; --surface: #fff; --text: #000; --secondary: #333; --accent: #000; }
+      body { background: #fff; }
+      .page { max-width: none; padding: 0; }
+      .site-header, .skip-link { display: none; }
+      main { border: 0; padding: 0; }
+      h2 { break-after: avoid; }
+      p, li { orphans: 3; widows: 3; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div class="page">
+    <header class="site-header">
+      <span class="brand">Notes MDx</span>
+      <nav aria-label="Support and privacy">
+        <a href="index.html"><span aria-hidden="true">‹ </span>All apps</a>
+        <a href="NotesMDx-Features-Page.html">Features</a>
+        <a href="NotesMDx-Support-Page.html" aria-current="page">Support</a>
+        <a href="NotesMDx-Privacy-Page.html">Privacy policy</a>
+      </nav>
+    </header>
+    <main id="content" tabindex="-1">
+      <h1>Notes MDx support</h1>
+      <p><strong>Notes MDx</strong><br>
+Markdown notes for iPhone, iPad and Mac</p>
+      <p>Notes MDx is a Markdown notes app with Preview and Live Preview, notebooks, tags, note history and backups. Keep your notes on your device, or sync them through iCloud or your own Joplin Server. A full user guide is built into the app: on iPhone and iPad choose <strong>Help</strong> in the sidebar; on Mac choose <strong>Help › Notes MDx Help</strong> or press Command-?.</p>
+      <h2 id="getting-started">Getting started</h2>
+      <ol>
+      <li>Create a notebook with <strong>Notebook Actions</strong> in the sidebar, then tap <strong>New Note</strong>. Touch and hold New Note to start from a template.</li>
+      <li>Write in Markdown, then switch to <strong>Preview</strong>, or choose <strong>Live Preview</strong> on iPad and Mac to see both side by side.</li>
+      <li>To sync, open <strong>Settings</strong> and choose <strong>iCloud</strong> or <strong>Joplin Server</strong>.</li>
+      </ol>
+      <h2 id="common-questions">Common questions</h2>
+      <ul>
+      <li><strong>Changes aren’t reaching another device.</strong> Check both devices use the same sync service and account in Settings, then tap <strong>Sync Now</strong> on each. If <strong>Sync only on Wi-Fi</strong> is on, connect to Wi-Fi. For iCloud, both devices need the same Apple Account; for Joplin Server, use <strong>Test Connection</strong> to check the address and password.</li>
+      <li><strong>Sync says “Unlock your device to sync”.</strong> The device restarted and hasn’t been unlocked yet. Unlock it once and sync continues.</li>
+      <li><strong>Lines run together in Preview.</strong> Each Return starts a new line, as in Joplin. Leave a blank line to start a new paragraph.</li>
+      <li><strong>Images don’t show.</strong> Images stored in a note may still be downloading, so sync and try again. Images from websites stay hidden until you load them for the note or turn on <strong>Load Remote Images</strong> in Settings.</li>
+      <li><strong>A shared item hasn’t appeared.</strong> Open Notes MDx and wait a few seconds; shared content is collected while the app is open.</li>
+      <li><strong>Live Preview opens as Write.</strong> Live Preview needs room for two panes. Widen the window, rotate to landscape, or hide the sidebar and note list.</li>
+      <li><strong>A very large note shows as plain text.</strong> Notes over 1 MB aren’t formatted, so they stay quick to open. You can still edit them in Write.</li>
+      <li><strong>Can I use encrypted Joplin notes?</strong> Not yet. Joplin end-to-end encrypted libraries aren’t supported.</li>
+      <li><strong>Before trying anything drastic,</strong> make a backup with <strong>Create Backup…</strong> in Settings. Restoring backups and replacing libraries affect every note.</li>
+      </ul>
+      <h2 id="beta">Testing the beta</h2>
+      <p>Notes MDx is in beta on TestFlight. <a href="https://testflight.apple.com/join/cBVXenbY">Join the TestFlight beta</a>, and send feedback from the TestFlight app with a screenshot.</p>
+      <h2 id="requirements">Requirements</h2>
+      <ul>
+      <li>iPhone or iPad: iOS or iPadOS 26 or later.</li>
+      <li>Mac: macOS 26 or later.</li>
+      <li>Sync is optional: iCloud needs an Apple Account; Joplin Server needs your own server and account.</li>
+      </ul>
+      <h2 id="contact-and-privacy">Contact and privacy</h2>
+      <p>Email <a href="mailto:appsupport@app.sdmail.net">appsupport@app.sdmail.net</a> for help. Include your device model, operating-system version, the app version and build, the sync service you use, and what happened. Please don’t send private notes or passwords; a made-up note that shows the problem is just as useful.</p>
+      <p>Read the <a href="NotesMDx-Privacy-Page.html">Notes MDx privacy policy</a>.</p>
+    </main>
+  </div>
+</body>
+</html>

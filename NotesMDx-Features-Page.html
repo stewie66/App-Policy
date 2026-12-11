@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>document.documentElement.classList.add('js')</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notes MDx — Markdown notes for iPhone, iPad and Mac (beta on TestFlight)</title>
+  <meta name="description" content="Notes MDx is a Markdown notes app for iPhone, iPad and Mac, with Preview and Live Preview, notebooks, tags, note history and backups. Keep notes on your device, or sync through iCloud or your own Joplin Server. Now in beta on TestFlight.">
+  <meta property="og:title" content="Notes MDx — Markdown notes, on every device">
+  <meta property="og:description" content="Write in Markdown, see it formatted as you type, and sync privately through iCloud or your own Joplin Server. Now in beta on TestFlight.">
+  <meta property="og:image" content="https://apps.sdmail.net/notesmdx/images/icon.png">
+  <link rel="icon" href="notesmdx/images/icon.png">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --background: #f4f6fb;
+      --surface: #ffffff;
+      --text: #1b1f2a;
+      --secondary: #5d6478;
+      --accent: #3658b7;
+      --accent-2: #5b7fe0;
+      --accent-soft: rgba(54, 88, 183, 0.12);
+      --warm: #c76b3a;
+      --violet: #7356c0;
+      --border: #dde2ee;
+      --shadow: 0 24px 60px -24px rgba(16, 36, 24, 0.38);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #121521; --surface: #1d2130; --text: #eef1f8; --secondary: #b4bccf;
+        --accent: #82a2ff; --accent-2: #6f8ff0; --accent-soft: rgba(130, 162, 255, 0.14);
+        --border: #363c52; --shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.75);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body { margin: 0; background: var(--background); color: var(--text); }
+    a { color: var(--accent); text-underline-offset: 0.18em; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+    img { max-width: 100%; height: auto; display: block; }
+    .skip-link { position: absolute; top: 8px; left: 8px; transform: translateY(-200%); padding: 8px 16px; background: var(--surface); z-index: 10; }
+    .skip-link:focus { transform: none; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+    /* Beta ribbon */
+    .ribbon { background: linear-gradient(90deg, #3658b7, #4a6ccc); color: #eef2fc; font-size: 0.92rem; text-align: center; padding: 8px 16px; }
+    .ribbon a { color: #fff; font-weight: 600; }
+
+    /* Header */
+    .site-header { position: sticky; top: 0; z-index: 5; backdrop-filter: saturate(180%) blur(16px); -webkit-backdrop-filter: saturate(180%) blur(16px);
+      background: color-mix(in srgb, var(--background) 78%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent); }
+    .site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-top: 12px; padding-bottom: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 1.15rem; font-weight: 700; letter-spacing: -0.03em; color: var(--text); text-decoration: none; }
+    .brand img { width: 30px; height: 30px; border-radius: 8px; }
+    .beta-pill { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+    nav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+    nav a { padding: 6px 0; text-decoration: none; font-weight: 500; }
+    nav a[aria-current="page"] { font-weight: 700; color: var(--text); }
+
+    /* Hero */
+    .hero { padding: 64px 0 40px; overflow: hidden; }
+    .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: 0.85rem; margin-bottom: 16px; }
+    .countries { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+    .countries .label { font-size: 0.85rem; font-weight: 600; color: var(--secondary); margin-right: 2px; }
+    .countries li.country { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: 0.85rem; }
+    .countries .flag { font-size: 1.05rem; line-height: 1; }
+    .eyebrow .live { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 0 0 rgba(91,127,224,.6); animation: pulse 2s infinite; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(91,127,224,.55); } 70% { box-shadow: 0 0 0 9px rgba(91,127,224,0); } 100% { box-shadow: 0 0 0 0 rgba(91,127,224,0); } }
+    @media (prefers-reduced-motion: reduce) { .eyebrow .live { animation: none; } }
+    h1 { margin: 0 0 18px; font-size: clamp(2.3rem, 5.5vw, 3.7rem); line-height: 1.04; letter-spacing: -0.045em; }
+    h1 .accent { background: linear-gradient(100deg, var(--accent), var(--accent-2) 55%, var(--warm)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lede { font-size: 1.2rem; color: var(--secondary); margin: 0 0 28px; max-width: 34ch; }
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .button { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; font-weight: 600; text-decoration: none; border: 1px solid transparent; }
+    .button svg { width: 18px; height: 18px; }
+    .button.primary { background: var(--accent); color: #fff; }
+    @media (prefers-color-scheme: dark) { .button.primary { color: #0f1a3a; } }
+    .button.secondary { border-color: var(--border); color: var(--text); background: var(--surface); }
+    .platforms { margin-top: 22px; color: var(--secondary); font-size: 0.92rem; }
+
+    .phone { position: relative; width: min(330px, 100%); margin: 0 auto; border-radius: 48px; padding: 11px; background: linear-gradient(160deg, #34383a, #0e0f10); box-shadow: var(--shadow); }
+    .phone img { border-radius: 38px; }
+    .hero .phone { transform: perspective(1600px) rotateY(-10deg) rotateX(3deg); transition: transform 0.6s cubic-bezier(.2,.8,.2,1); }
+    .hero .phone:hover { transform: perspective(1600px) rotateY(-3deg) rotateX(1deg); }
+    @media (prefers-reduced-motion: reduce) { .hero .phone, .hero .phone:hover { transform: none; } }
+    .floating-chip { position: absolute; padding: 9px 14px; border-radius: 14px; background: var(--surface); color: var(--text); box-shadow: var(--shadow); font-size: 0.85rem; font-weight: 600; display: flex; gap: 8px; align-items: center; white-space: nowrap; }
+    .floating-chip .amt { color: var(--secondary); font-weight: 500; }
+    .floating-chip svg { width: 16px; height: 16px; }
+    .chip-a { left: -4px; top: 16%; }
+    .chip-b { right: -8px; top: 48%; }
+    .chip-c { left: 8px; bottom: 10%; }
+    .chip-a svg { color: #e2a400; } .chip-b svg { color: var(--violet); } .chip-c svg { color: var(--accent-2); }
+
+    /* Stats strip */
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 8px; }
+    .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 18px 20px; }
+    .stat strong { display: block; font-size: 1.6rem; letter-spacing: -0.03em; }
+    .stat span { color: var(--secondary); font-size: 0.92rem; }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    .section-head { max-width: 720px; margin-bottom: 32px; }
+    h2 { margin: 0 0 10px; font-size: clamp(1.7rem, 3.6vw, 2.4rem); line-height: 1.15; letter-spacing: -0.035em; }
+    .section-head p { margin: 0; color: var(--secondary); font-size: 1.08rem; }
+
+    /* Feature showcase (tabs) */
+    .showcase { display: grid; grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.65fr); gap: 32px; align-items: start; }
+    .showcase > *, .hero .wrap > *, .band > *, .big > * { min-width: 0; }
+    .tablist { display: flex; flex-direction: column; gap: 6px; }
+    .tab { text-align: left; width: 100%; font: inherit; color: var(--text); background: transparent; border: 1px solid transparent; border-radius: 16px; padding: 14px 16px; cursor: pointer; display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: start; transition: background 0.2s, border-color 0.2s; }
+    .tab:hover { background: var(--surface); }
+    .tab[aria-selected="true"] { background: var(--surface); border-color: var(--border); box-shadow: 0 10px 30px -18px rgba(0,0,0,.4); }
+    .tab .icon { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+    .tab .icon svg { width: 20px; height: 20px; }
+    .tab strong { display: block; font-size: 1rem; }
+    .tab span.sub { display: block; color: var(--secondary); font-size: 0.88rem; line-height: 1.4; margin-top: 2px; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 20px; box-shadow: var(--shadow); }
+    .panel[hidden] { display: none; }
+    .panel figure { margin: 0; }
+    .panel .shot { border-radius: 14px; border: 1px solid var(--border); cursor: zoom-in; animation: fade 0.45s ease; transition: opacity 0.25s ease; }
+    .panel .shot.phone { max-height: 620px; width: auto; margin: 0 auto; border-radius: 28px; }
+    .panel h3 { margin: 18px 4px 6px; font-size: 1.3rem; letter-spacing: -0.02em; }
+    .panel ul { margin: 0 4px; padding-left: 20px; color: var(--secondary); }
+    .panel li + li { margin-top: 6px; }
+    .panel li strong { color: var(--text); }
+    .fading { opacity: 0 !important; }
+    .shot-note { margin: 10px 4px 0; color: var(--secondary); font-size: 0.85rem; text-align: center; }
+    @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .panel .shot { animation: none; transition: none; } }
+
+    /* Device switcher */
+    .device-switch { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; margin-top: 20px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); }
+    .device-switch button { font: inherit; font-size: 0.9rem; font-weight: 600; color: var(--secondary); background: transparent; border: 0; border-radius: 999px; padding: 7px 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: background 0.2s, color 0.2s; }
+    .device-switch button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+    .device-switch button:hover { color: var(--text); }
+    .device-switch button[aria-checked="true"] { background: var(--accent); color: #fff; }
+    @media (prefers-color-scheme: dark) { .device-switch button[aria-checked="true"] { color: #0f1a3a; } }
+
+    /* Big screens */
+    .big { display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px; align-items: end; }
+    .big button { all: unset; cursor: zoom-in; display: block; }
+    .big button:focus-visible { outline: 3px solid var(--accent); outline-offset: 6px; border-radius: 24px; }
+    .tablet { border-radius: 30px; padding: 14px; background: linear-gradient(160deg, #34383a, #0e0f10); box-shadow: var(--shadow); transition: transform 0.35s; }
+    .tablet img { border-radius: 18px; }
+    .big button:hover .tablet { transform: translateY(-4px); }
+    .big .caption { margin-top: 14px; text-align: center; color: var(--secondary); font-size: 0.95rem; }
+    .big .caption strong { color: var(--text); }
+
+    /* Feature grid */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 16px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 22px; transition: transform 0.25s, box-shadow 0.25s; }
+    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    @media (prefers-reduced-motion: reduce) { .card:hover { transform: none; } }
+    .card h3 { margin: 12px 0 6px; font-size: 1.08rem; letter-spacing: -0.01em; }
+    .card p { margin: 0; color: var(--secondary); font-size: 0.95rem; }
+    .card .icon { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+    .card .icon svg { width: 22px; height: 22px; }
+    .formats { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .formats span { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.03em; padding: 2px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); }
+
+    /* Gallery */
+    .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: 18px; }
+    .gallery button { all: unset; cursor: zoom-in; display: block; border-radius: 22px; overflow: hidden; background: var(--surface); border: 1px solid var(--border); transition: transform 0.25s, box-shadow 0.25s; }
+    .gallery button:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .gallery button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .gallery img { aspect-ratio: 9 / 15; object-fit: cover; object-position: top; width: 100%; }
+    .gallery .caption { padding: 10px 14px 12px; font-weight: 600; font-size: 0.92rem; }
+    .gallery .caption span { display: block; font-weight: 400; color: var(--secondary); font-size: 0.82rem; }
+
+    /* Beta + privacy bands */
+    .band { background: linear-gradient(135deg, #3658b7, #2c4795 60%, #1f3470); color: #eef2fc; border-radius: 28px; padding: 40px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: center; }
+    .band h2 { color: #fff; }
+    .band p { color: #dbe3f8; margin: 0 0 14px; }
+    .band p:last-child { margin-bottom: 0; }
+    .band ul { margin: 0; padding-left: 20px; color: #e3e9fa; }
+    .band li + li { margin-top: 8px; }
+    .band a { color: #fff; }
+    .band .button.light { background: #fff; color: #2c4795; }
+    .steps { list-style: none; padding: 0 !important; counter-reset: step; }
+    .steps li { counter-increment: step; display: grid; grid-template-columns: 32px 1fr; gap: 12px; align-items: start; }
+    .steps li::before { content: counter(step); width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,.18); color: #fff; font-weight: 700; display: grid; place-items: center; font-size: 0.9rem; }
+    .band.privacy { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .band.privacy h2 { color: var(--text); }
+    .band.privacy p, .band.privacy ul { color: var(--secondary); }
+    .band.privacy a { color: var(--accent); }
+
+    footer { padding: 40px 0 56px; color: var(--secondary); font-size: 0.9rem; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; border-top: 1px solid var(--border); padding-top: 24px; }
+
+    /* Lightbox */
+    dialog.lightbox { border: 0; padding: 0; background: transparent; max-width: min(96vw, 1600px); max-height: 94vh; }
+    dialog.lightbox::backdrop { background: rgba(8, 12, 10, 0.84); backdrop-filter: blur(4px); }
+    dialog.lightbox img { max-height: 86vh; width: auto; margin: 0 auto; border-radius: 16px; }
+    dialog.lightbox p { color: #e6eee9; text-align: center; margin: 12px 0 0; }
+    dialog.lightbox .close { position: fixed; top: 16px; right: 20px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,.16); color: #fff; font-size: 1.4rem; cursor: pointer; }
+
+    /* Reveal on scroll */
+    .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .js .reveal.visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } }
+
+    @media (max-width: 900px) {
+      .hero .wrap, .showcase, .band, .big { grid-template-columns: 1fr; }
+      .hero { padding-top: 36px; }
+      .hero .phone { transform: none; }
+      .chip-a, .chip-b, .chip-c { display: none; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .tablist { flex-direction: row; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+      .tab { min-width: 220px; scroll-snap-align: start; }
+      .panel { padding: 14px; }
+      .panel .shot.phone { max-height: 520px; }
+      .band { padding: 28px; }
+      .wrap { padding: 0 16px; }
+      section { padding: 44px 0; }
+      nav { gap: 4px 14px; font-size: 0.95rem; }
+    }
+  
+    .hero .device-wrap { position: relative; display: flex; justify-content: center; }
+    .device { position: relative; width: 100%; border-radius: 28px; padding: 12px; background: linear-gradient(160deg, #34383a, #0e0f10); box-shadow: var(--shadow); transition: max-width 0.4s ease, border-radius 0.4s ease, padding 0.4s ease; }
+    .device img { border-radius: 18px; transition: opacity 0.25s ease; }
+    .hero .device { transform: perspective(1600px) rotateY(-9deg) rotateX(3deg); transition: transform 0.6s cubic-bezier(.2,.8,.2,1), max-width 0.4s ease; }
+    .hero .device:hover { transform: perspective(1600px) rotateY(-3deg) rotateX(1deg); }
+    .device.iphone { max-width: 300px; border-radius: 48px; padding: 10px; }
+    .device.iphone img { border-radius: 40px; }
+    .device.duo { border-radius: 26px; }
+    .device.duo::after { content: ""; position: absolute; top: 12px; bottom: 12px; left: 50%; width: 1px; background: rgba(0,0,0,.08); }
+    .hero .device.iphone { transform: none; }
+    @media (max-width: 900px) { .hero .device { transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .device, .device img, .hero .device, .hero .device:hover { transition: none; transform: none; } }
+    .family { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .family .card { display: flex; gap: 14px; align-items: center; }
+    .family img { width: 56px; height: 56px; border-radius: 23%; flex: none; }
+    .family h3 { margin: 0 0 2px; }
+    @media (max-width: 900px) { .family { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="ribbon">Notes MDx 2.1 is in beta. <a href="https://testflight.apple.com/join/cBVXenbY">Join the TestFlight beta</a> and help shape it.</div>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="#top"><img src="notesmdx/images/icon.png" width="30" height="30" alt="">Notes MDx <span class="beta-pill">Beta</span></a>
+<nav aria-label="Notes MDx pages">
+<a href="index.html"><span aria-hidden="true">‹ </span>All apps</a>
+<a href="NotesMDx-Features-Page.html" aria-current="page">Features</a>
+<a href="NotesMDx-Support-Page.html">Support</a>
+<a href="NotesMDx-Privacy-Page.html">Privacy policy</a>
+</nav>
+</div>
+</header>
+
+<main id="content">
+<section class="hero" id="top">
+<div class="wrap">
+<div>
+<span class="eyebrow"><span class="live" aria-hidden="true"></span>Beta on TestFlight</span>
+<h1>Markdown notes, <span class="accent">on every device.</span></h1>
+<p class="lede">Write in Markdown and see it formatted as you type. Organise notes in notebooks and tags, keep every version, and sync privately through iCloud or your own Joplin Server.</p>
+<div class="cta">
+<a class="button primary" href="#beta">Join the beta</a>
+<a class="button secondary" href="#features">See the features</a>
+</div>
+<p class="platforms">For iPhone, iPad and Mac. Notes MDx is in testing through TestFlight and isn’t on the App Store yet.</p>
+<div class="device-switch" role="radiogroup" aria-label="Show screenshots for">
+<button type="button" role="radio" data-device="ipad" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/></svg>iPad</button>
+<button type="button" role="radio" data-device="iphone" aria-checked="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/></svg>iPhone</button>
+</div>
+</div>
+<div class="device-wrap">
+<div class="device ipad" data-frame>
+<img data-shot="hero" src="notesmdx/images/ipad/library.jpg" width="1600" height="1200" alt="Notes MDx on iPad with notebooks and tags in the sidebar, the note list, and a note open in Preview">
+</div>
+</div>
+</div>
+</section>
+
+<section id="features">
+<div class="wrap">
+<div class="section-head">
+<h2>Everything a notes app should do</h2>
+<p>Plain Markdown underneath, a polished app on top.</p>
+</div>
+<div class="grid">
+<div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M8 9l2 2-2 2M12 13h4"/></svg></div><h3>Markdown, formatted as you type</h3><p>Write in plain Markdown, then switch to <strong>Preview</strong>, or use <strong>Live Preview</strong> to see the source and the formatted note side by side.</p></div>
+<div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg></div><h3>Formatting without the syntax</h3><p>Buttons above the keyboard on iPhone and iPad, a Format menu with shortcuts on Mac, and <strong>Rich Text Editing</strong> when you’d rather not see the Markdown.</p></div>
+<div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div><h3>Notebooks and tags</h3><p>Nest notebooks, tag notes, filter by tag, and see a Tag Report. Sort by title or date, and search thousands of notes as you type.</p></div>
+<div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/><path d="M17 15l2 2 3-4"/></svg></div><h3>Tables, checklists and math</h3><p>Tables with column alignment, checklists, footnotes, code blocks and math equations, all rendered offline.</p></div>
+<div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 4a4 4 0 0 1 0 8H7a4 4 0 1 1 1-7.9"/><path d="M12 12v8M9 17l3 3 3-3"/></svg></div><h3>Sync your way</h3><p>Keep notes on one device, sync privately through iCloud, or connect your own Joplin Server. Switching services offers merge or replace, with a recovery backup.</p></div>
+<div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div><h3>Note history</h3><p>Every save is kept as a version. Look back through a note’s history and restore any earlier version.</p></div>
+<div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20l-7-4V8l7-4 7 4v8z"/><path d="M12 12l7-4M12 12v8M12 12L5 8"/></svg></div><h3>Images and sketches</h3><p>Add photos, drop in images, or draw a sketch with Apple Pencil on iPad and iPhone. Handwriting can be turned into text.</p></div>
+<div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Backups you control</h3><p>Back up the whole library to one file, protected with a password if you like, and restore it on any device. Import and export Markdown.</p></div>
+</div>
+</div>
+</section>
+
+<section id="gallery" style="padding-top: 0">
+<div class="wrap">
+<div class="section-head">
+<h2>Take a closer look</h2>
+<p>Screenshots from the beta, with made-up notes. Choose a feature to see it, and a device to see it on.</p>
+<div class="device-switch" role="radiogroup" aria-label="Show screenshots for">
+<button type="button" role="radio" data-device="ipad" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/></svg>iPad</button>
+<button type="button" role="radio" data-device="iphone" aria-checked="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/></svg>iPhone</button>
+</div>
+</div>
+<div class="showcase">
+<div class="tablist" role="tablist" aria-label="Features" aria-orientation="vertical">
+<button class="tab" role="tab" id="tab-preview" aria-controls="panel-preview" aria-selected="true">
+<span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
+<span><strong>Preview</strong><span class="sub">Tables, checklists and math</span></span>
+</button>
+<button class="tab" role="tab" id="tab-livepreview" aria-controls="panel-livepreview" aria-selected="false" tabindex="-1">
+<span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/></svg></span>
+<span><strong>Live Preview</strong><span class="sub">Source and result side by side</span></span>
+</button>
+<button class="tab" role="tab" id="tab-library" aria-controls="panel-library" aria-selected="false" tabindex="-1">
+<span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+<span><strong>Notebooks and tags</strong><span class="sub">Organise a whole library</span></span>
+</button>
+<button class="tab" role="tab" id="tab-write" aria-controls="panel-write" aria-selected="false" tabindex="-1">
+<span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>
+<span><strong>Write</strong><span class="sub">Formatting a tap away</span></span>
+</button>
+</div>
+
+<div>
+<div class="panel" role="tabpanel" id="panel-preview" aria-labelledby="tab-preview">
+<figure><img class="shot" data-shot="preview" src="notesmdx/images/ipad/preview.jpg" width="1600" height="1200" loading="lazy" alt="A note in Preview with a table of milestones, a checklist and a budget equation."><figcaption class="shot-note" hidden></figcaption></figure>
+<h3>See your notes formatted</h3>
+<ul>
+<li>Headings, bold, italic, quotes, code, tables with column alignment and checklists.</li>
+<li>Math equations, inline or displayed, rendered offline.</li>
+<li>Wide tables scroll sideways on their own, so the page never breaks.</li>
+</ul>
+</div>
+<div class="panel" role="tabpanel" id="panel-livepreview" aria-labelledby="tab-livepreview" hidden>
+<figure><img class="shot" data-shot="livepreview" src="notesmdx/images/ipad/livepreview.jpg" width="1600" height="1200" loading="lazy" alt="Live Preview: the Markdown source on the left and the formatted note on the right."><figcaption class="shot-note" hidden></figcaption></figure>
+<h3>Write and see it at once</h3>
+<ul>
+<li><strong>Live Preview</strong> puts the Markdown and the formatted note side by side, updating as you type.</li>
+<li>Even long notes stay quick: only what changed is redrawn.</li>
+<li>On iPhone, one button switches between <strong>Write</strong> and <strong>Preview</strong>.</li>
+</ul>
+</div>
+<div class="panel" role="tabpanel" id="panel-library" aria-labelledby="tab-library" hidden>
+<figure><img class="shot" data-shot="library" src="notesmdx/images/ipad/library.jpg" width="1600" height="1200" loading="lazy" alt="Notebooks and tags in the sidebar, the note list in the middle and a travel note open in Preview."><figcaption class="shot-note" hidden></figcaption></figure>
+<h3>Everything in its place</h3>
+<ul>
+<li>Nest notebooks as deep as you like and collapse the ones you’re not using.</li>
+<li>Tag notes, filter the list by tag, and see which notes have none.</li>
+<li>Notes show a short excerpt, the date and their size.</li>
+</ul>
+</div>
+<div class="panel" role="tabpanel" id="panel-write" aria-labelledby="tab-write" hidden>
+<figure><img class="shot" data-shot="write" src="notesmdx/images/ipad/livepreview.jpg" width="1600" height="1200" loading="lazy" alt="Writing in Markdown, with the formatted note beside it."><figcaption class="shot-note" hidden></figcaption></figure>
+<h3>Plain text, with help</h3>
+<ul>
+<li>Bold, italic, headings, lists, checklists and links from the buttons above the keyboard, or the Format menu on Mac.</li>
+<li>One Undo reverses each formatting action.</li>
+<li>Notes are saved as you type.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="beta">
+<div class="wrap">
+<div class="band">
+<div>
+<h2>Notes MDx is in beta</h2>
+<p>Notes MDx 2.1 is being tested through Apple’s <strong>TestFlight</strong> app before it comes to the App Store, free.</p>
+<p>As a beta, you may run into the odd rough edge, so make a backup first or try it with a test library. Your feedback, sent straight from TestFlight with a screenshot, decides what gets fixed next.</p>
+<div class="cta" style="margin-top: 20px">
+<a class="button light" href="https://testflight.apple.com/join/cBVXenbY">Join the beta on TestFlight</a>
+<a class="button secondary" href="https://apps.apple.com/app/testflight/id899247664" style="background: transparent; color: #fff; border-color: rgba(255,255,255,.4)">Get TestFlight</a>
+</div>
+</div>
+<ol class="steps">
+<li>Install TestFlight on your iPhone, iPad or Mac.</li>
+<li>Open the beta link on that device and tap Accept.</li>
+<li>Tap Install to add Notes MDx. TestFlight lets you know when a new build is ready.</li>
+</ol>
+</div>
+</div>
+</section>
+
+<section style="padding-top: 0">
+<div class="wrap">
+<div class="band privacy">
+<div>
+<h2>Your notes stay yours</h2>
+<p>Notes MDx has no account and no developer server. Your notes stay on your devices, and in your own iCloud or Joplin Server if you turn on sync.</p>
+</div>
+<ul>
+<li>No sign-up, no ads, no analytics, no tracking</li>
+<li>Images from websites stay blocked until you choose to load them, and scripts in notes never run</li>
+<li><a href="NotesMDx-Privacy-Page.html">Read the privacy policy</a></li>
+<li><a href="NotesMDx-Support-Page.html">Get help and support</a></li>
+</ul>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<span>© 2026 Stewart Dunn · Notes MDx 2.1 beta · <a href="index.html">More apps</a></span>
+<span><a href="NotesMDx-Support-Page.html">Support</a> · <a href="NotesMDx-Privacy-Page.html">Privacy policy</a></span>
+</div>
+</footer>
+<dialog class="lightbox" aria-label="Screenshot"><button class="close" type="button" aria-label="Close">×</button><img alt=""><p></p></dialog>
+
+  <script>
+    // Feature tabs: arrow keys move between them, as in a tab list.
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+    function select(tab, focus) {
+      tabs.forEach(t => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', on);
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) tab.focus();
+    }
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(tab, false));
+      tab.addEventListener('keydown', e => {
+        const keys = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+        let next = null;
+        if (e.key in keys) next = tabs[(i + keys[e.key] + tabs.length) % tabs.length];
+        if (e.key === 'Home') next = tabs[0];
+        if (e.key === 'End') next = tabs[tabs.length - 1];
+        if (next) { e.preventDefault(); select(next, true); }
+      });
+    });
+
+    // Device switcher: one choice drives the hero and every feature screenshot.
+    const SIZES = { ipad: [1600, 1200], iphone: [659, 1434] };
+  const SHOTS = {
+    hero:        { ipad: 'ipad/library.jpg', iphone: 'iphone/list.jpg' },
+    preview:     { ipad: 'ipad/preview.jpg', iphone: 'iphone/preview.jpg' },
+    livepreview: { ipad: 'ipad/livepreview.jpg', iphone: 'iphone/checklist.jpg' },
+    library:     { ipad: 'ipad/library.jpg', iphone: 'iphone/sidebar.jpg' },
+    write:       { ipad: 'ipad/livepreview.jpg', iphone: 'iphone/write.jpg' }
+  };
+  // A word under a screenshot where it needs one.
+  const NOTES = {
+    livepreview: { iphone: 'iPhone shows one pane at a time: here, the rest of the note in Preview.' },
+    write:       { ipad: 'On iPad and Mac, Live Preview shows the Markdown beside the result.' }
+  };
+  function setDevice(device, animate) {
+      document.querySelectorAll('.device-switch [role="radio"]').forEach(b => {
+        const on = b.dataset.device === device;
+        b.setAttribute('aria-checked', on);
+        b.tabIndex = on ? 0 : -1;
+      });
+      document.querySelectorAll('img[data-shot]').forEach(img => {
+        const key = img.dataset.shot;
+        const path = SHOTS[key][device];
+        const [w, h] = SIZES[path.replace('.jpg', '')] || SIZES[path.split('/')[0]];
+        const apply = () => {
+          img.src = 'notesmdx/images/' + path;
+          img.width = w; img.height = h;
+          if (img.classList.contains('shot')) img.classList.toggle('phone', h > w);
+          img.classList.remove('fading');
+        };
+        if (animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          img.classList.add('fading'); setTimeout(apply, 180);
+        } else apply();
+        const note = img.closest('figure')?.querySelector('.shot-note');
+        if (note) {
+          const text = NOTES[key]?.[device];
+          note.hidden = !text; note.textContent = text || '';
+        }
+      });
+      document.querySelector('[data-frame]').className = 'device ' + device;
+      try { localStorage.setItem('notesmdx-device', device); } catch (e) {}
+    }
+    document.querySelectorAll('.device-switch').forEach(group => {
+      const radios = [...group.querySelectorAll('[role="radio"]')];
+      radios.forEach((radio, i) => {
+        radio.addEventListener('click', () => setDevice(radio.dataset.device, true));
+        radio.addEventListener('keydown', e => {
+          const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+          if (!step) return;
+          e.preventDefault();
+          const next = radios[(i + step + radios.length) % radios.length];
+          setDevice(next.dataset.device, true); next.focus();
+        });
+      });
+    });
+    let saved = null;
+    try { saved = localStorage.getItem('notesmdx-device'); } catch (e) {}
+    const asked = new URLSearchParams(location.search).get('device');
+    const guess = /iPhone/.test(navigator.userAgent) ? 'iphone' : 'ipad';
+    setDevice(SHOTS.preview[asked] ? asked : SHOTS.preview[saved] ? saved : guess, false);
+
+    // Lightbox: click a screenshot to see it full size.
+    const box = document.querySelector('dialog.lightbox');
+    const boxImg = box.querySelector('img');
+    const boxCaption = box.querySelector('p');
+    document.querySelectorAll('.panel .shot').forEach(img => img.addEventListener('click', () => {
+      boxImg.src = img.src; boxImg.alt = img.alt;
+      boxCaption.textContent = img.closest('.panel').querySelector('h3').textContent;
+      box.showModal();
+    }));
+    box.querySelector('.close').addEventListener('click', () => box.close());
+    box.addEventListener('click', e => { if (e.target === box) box.close(); });
+  </script>
+</body>
+</html>
