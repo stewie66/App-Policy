@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notes MDx privacy policy</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --background: #f5f5fa;
+      --surface: #ffffff;
+      --text: #20202a;
+      --secondary: #626273;
+      --accent: #3658b7;
+      --border: #dedee9;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--background); color: var(--text); }
+    .page { max-width: 820px; margin: 0 auto; padding: 32px 24px 48px; }
+    .site-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      margin-bottom: 24px;
+    }
+    .brand { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.03em; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+    nav a { display: inline-block; padding: 8px 0; }
+    nav a[aria-current="page"] { font-weight: 700; }
+    main {
+      padding: clamp(24px, 5vw, 48px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+    }
+    h1 { margin: 0 0 24px; font-size: clamp(1.8rem, 5vw, 2.4rem); line-height: 1.2; letter-spacing: -0.04em; }
+    h2 { margin: 36px 0 12px; font-size: 1.25rem; line-height: 1.35; letter-spacing: -0.02em; }
+    p { margin: 0 0 18px; }
+    ul, ol { margin: 0 0 18px; padding-left: 24px; }
+    li + li { margin-top: 8px; }
+    a { color: var(--accent); text-underline-offset: 0.18em; overflow-wrap: anywhere; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+    .draft-note { color: var(--secondary); padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+    .skip-link { position: absolute; top: 8px; left: 8px; transform: translateY(-200%); padding: 8px 16px; background: var(--surface); z-index: 1; }
+    .skip-link:focus { transform: none; }
+    main > :last-child { margin-bottom: 0; }
+    @media (prefers-color-scheme: dark) {
+      :root { --background: #17171c; --surface: #22222a; --text: #f0f0f5; --secondary: #bbbbca; --accent: #82a2ff; --border: #41414d; }
+    }
+    @media (max-width: 480px) {
+      .page { padding: 24px 16px 32px; }
+      main { border-radius: 20px; }
+    }
+    @media print {
+      :root { color-scheme: light; --surface: #fff; --text: #000; --secondary: #333; --accent: #000; }
+      body { background: #fff; }
+      .page { max-width: none; padding: 0; }
+      .site-header, .skip-link { display: none; }
+      main { border: 0; padding: 0; }
+      h2 { break-after: avoid; }
+      p, li { orphans: 3; widows: 3; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div class="page">
+    <header class="site-header">
+      <span class="brand">Notes MDx</span>
+      <nav aria-label="Support and privacy">
+        <a href="index.html"><span aria-hidden="true">‹ </span>All apps</a>
+        <a href="NotesMDx-Privacy-Page.html" aria-current="page">Privacy policy</a>
+      </nav>
+    </header>
+    <main id="content" tabindex="-1">
+      <h1>Notes MDx privacy policy</h1>
+      <p><strong>Updated:</strong> 11 December 2026</p>
+      <p><strong>App:</strong> Notes MDx for iPhone, iPad and Mac<br>
+<strong>Developer:</strong> Stewart Dunn<br>
+<strong>Privacy contact:</strong> <a href="mailto:appsupport@app.sdmail.net">appsupport@app.sdmail.net</a></p>
+      <h2 id="summary">Summary</h2>
+      <p>Notes MDx collects no data. It has no developer account, no developer server, no advertising, no analytics and no third-party SDKs, and it does not track you across other apps or websites. The developer does not receive, store or sell your notes, attachments or anything else you write. Your notes stay on your devices, and in your own iCloud account or your own Joplin Server if you turn on sync.</p>
+      <h2 id="your-notes">Your notes on your device</h2>
+      <p>Notes MDx keeps your library in the app&#39;s storage on your device: notes, notebooks, tags, note history, the Trash, images, sketches and other attachments, and your settings. On iPhone and iPad these files use iOS data protection: they are encrypted with your device passcode from when the device restarts until you first unlock it. Your operating system may include them in device backups under Apple&#39;s backup settings.</p>
+      <h2 id="sync">Syncing (optional)</h2>
+      <p>Sync is off until you choose a sync service in Settings. Only one is active at a time.</p>
+      <ul>
+        <li><strong>iCloud:</strong> your library is stored in your private iCloud database, under your Apple Account. Only you can read it; the developer cannot. iCloud stores and syncs it under <a href="https://www.apple.com/legal/privacy/">Apple&#39;s privacy policy</a>.</li>
+        <li><strong>Joplin Server:</strong> Notes MDx connects to the server address you enter and sends it your email address and password to sign in, then your notes and attachments. That server is run by you or a provider you choose, not by the developer, and handles your data under its own terms. Your password and session are kept in the Keychain on your device. On iPhone and iPad, iOS asks before Notes MDx can reach a server on your local network.</li>
+      </ul>
+      <h2 id="web-content">Images and links from the web</h2>
+      <p>If a note includes an image from a website, Notes MDx doesn&#39;t load it unless you choose to, for one note or with <strong>Load Remote Images</strong> in Settings. Loading it connects to that website, which can see your IP address. Links you open go to your browser. Scripts in notes never run.</p>
+      <h2 id="sharing-into-notes-mdx">Saving from other apps</h2>
+      <p>When you share a web page, text, a PDF or an image to Notes MDx, the share extension prepares it on your device, holds it in Notes MDx&#39;s private storage until the app saves it, and adds it to the note or notebook you choose. Sharing a web page link fetches that page and its images from the website. Nothing is sent to the developer.</p>
+      <h2 id="photos-sketches-handwriting">Photos, sketches and handwriting</h2>
+      <p>When you insert a photo, you choose it in the system photo picker; Notes MDx only receives the photos you pick and has no access to the rest of your library. Sketches are drawn and stored with Apple&#39;s PencilKit, and handwriting is converted to text on your device. None of this is sent to the developer.</p>
+      <h2 id="backups-and-exports">Backups, exports and printing</h2>
+      <p>Library backups, Markdown exports and printouts go only where you choose, such as Files, iCloud Drive or a printer. A backup contains your whole library. You can protect a backup with a password, which encrypts it on your device; without one, anyone who has the file can read it. Notes MDx cannot recover a forgotten backup password.</p>
+      <h2 id="deleting-your-data">Deleting your data</h2>
+      <p>Delete notes and notebooks in the app at any time, and empty the Trash to remove them. <strong>Purge Note History</strong> and <strong>Unused Attachments</strong> in Settings remove old versions and files. Deleting the app removes its library from that device, so make a backup first if you want to keep it. Notes in iCloud or on a Joplin Server remain there until you delete them in Notes MDx while sync is on, or with that service. Backups and exports you saved elsewhere remain until you delete them.</p>
+      <h2 id="testflight-and-crash-reports">TestFlight and crash reports</h2>
+      <p>If you test a beta through TestFlight, Apple may share your feedback, screenshots you send and crash information with the developer under <a href="https://www.apple.com/legal/internet-services/itunes/testflight/">Apple&#39;s TestFlight terms</a>. If you choose to share analytics with app developers in your device settings, Apple may also share crash reports. These are used only to fix problems.</p>
+      <h2 id="contacting-support">Contacting support</h2>
+      <p>If you email support, the developer and the email service used to receive support messages process your email address and anything you choose to send in order to respond. Please don&#39;t send private notes or passwords unless they are needed to explain the issue. Support correspondence is kept only as long as needed to resolve your request, then deleted. To request deletion of a support message, contact <a href="mailto:appsupport@app.sdmail.net">appsupport@app.sdmail.net</a>.</p>
+      <h2 id="website">Visiting this website</h2>
+      <p>These pages are hosted on Cloudflare and GitHub Pages. The host that delivers a page processes your IP address, including for security purposes. This applies when you open this policy from the app or the App Store. See <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare&#39;s privacy policy</a> and <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub&#39;s hosting data-collection information</a>.</p>
+      <h2 id="children-and-changes">Children and policy changes</h2>
+      <p>Notes MDx does not require personal information to use its features and does not knowingly collect information from children. If a child has sent personal information by email, contact support and it will be deleted. This policy will be updated, with a new date above, if the app&#39;s data practices change. For privacy questions, contact <a href="mailto:appsupport@app.sdmail.net">appsupport@app.sdmail.net</a>.</p>
+    </main>
+  </div>
+</body>
+</html>
