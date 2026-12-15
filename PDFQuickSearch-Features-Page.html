@@ -152,7 +152,7 @@
     .big .caption strong { color: var(--text); }
 
     /* Feature grid */
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 16px; }
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 22px; transition: transform 0.25s, box-shadow 0.25s; }
     .card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
     @media (prefers-reduced-motion: reduce) { .card:hover { transform: none; } }
@@ -229,7 +229,10 @@
     .device.iphone img { border-radius: 40px; }
     .device.duo { border-radius: 26px; }
     .device.duo::after { content: ""; position: absolute; top: 12px; bottom: 12px; left: 50%; width: 1px; background: rgba(0,0,0,.08); }
-    .hero .device.iphone { transform: none; }
+    .hero .device.iphone, .hero .device.mac { transform: none; }
+    .device.mac { background: none; padding: 0; box-shadow: none; }
+    .device.mac img { border-radius: 0; }
+    .panel .shot.window { border: 0; box-shadow: none; border-radius: 0; background: none; }
     @media (max-width: 900px) { .hero .device { transform: none; } }
     @media (prefers-reduced-motion: reduce) { .device, .device img, .hero .device, .hero .device:hover { transition: none; transform: none; } }
     .family { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
@@ -260,7 +263,7 @@
 <div>
 <span class="eyebrow"><span class="live" aria-hidden="true"></span>Beta on TestFlight</span>
 <h1>Every word in every PDF, <span class="accent">found in an instant.</span></h1>
-<p class="lede">PDFQuickSearch indexes the full text of the PDFs in the folders you choose, scanned ones included, and finds any word or phrase across all of them as you type. Tap a result to open the PDF at the matching page.</p>
+<p class="lede">PDFQuickSearch indexes the full text of the PDFs in the folders you choose, scanned ones included, and finds any word or phrase across all of them as you type. Choose a result to open the PDF at the matching page.</p>
 <div class="cta">
 <a class="button primary" href="#beta">Join the beta</a>
 <a class="button secondary" href="#features">See the features</a>
@@ -269,11 +272,12 @@
 <div class="device-switch" role="radiogroup" aria-label="Show screenshots for">
 <button type="button" role="radio" data-device="ipad" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/></svg>iPad</button>
 <button type="button" role="radio" data-device="iphone" aria-checked="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/></svg>iPhone</button>
+<button type="button" role="radio" data-device="mac" aria-checked="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M1.5 19h21"/></svg>Mac</button>
 </div>
 </div>
 <div class="device-wrap">
 <div class="device ipad" data-frame>
-<img data-shot="hero" src="pdfquicksearch/images/ipad/search.jpg" width="1600" height="1200" alt="PDFQuickSearch on iPad with search results for “indemnity” beside the matching page of a PDF">
+<img data-shot="hero" src="pdfquicksearch/images/ipad/search.jpg" width="1600" height="1200" alt="PDFQuickSearch with search results for “indemnity” beside the matching page of a PDF">
 </div>
 </div>
 </div>
@@ -288,11 +292,12 @@
 <div class="grid">
 <div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></div><h3>Every word, in every PDF</h3><p>Type a word and see every page that contains it, across all your PDFs at once, ranked by relevance, as you type.</p></div>
 <div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h4v4H7zM7 11c0 3-1 5-3 6M15 7h4v4h-4zM15 11c0 3-1 5-3 6"/></svg></div><h3>Exact phrases</h3><p>Put words in quotes to find an exact phrase. Matches are highlighted in a snippet of the page, so you can tell at a glance which one you want.</p></div>
-<div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></div><h3>Straight to the page</h3><p>Tap a result and the PDF opens at the matching page with the words highlighted. Step through every match with Next and Previous.</p></div>
+<div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></div><h3>Straight to the page</h3><p>Choose a result and the PDF opens at the matching page with the words highlighted. Step through every match with Next and Previous.</p></div>
 <div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 9h8M8 12h8M8 15h5"/></svg></div><h3>Scanned PDFs too</h3><p>Turn on <strong>Recognize Text in Scans</strong> and pages that are only images are read on your device, so scanned letters and receipts can be searched as well.</p></div>
 <div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div><h3>Your folders, kept up to date</h3><p>Add folders from Files, iCloud Drive or your Mac. PDFs in them and their subfolders are indexed automatically, and Check for Changes picks up anything new.</p></div>
 <div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 18a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.5 3.5 0 0 0 6 18z"/><path d="M12 11v6M9 14l3 3 3-3"/></svg></div><h3>iCloud Drive, downloaded as needed</h3><p>PDFs that aren’t on your device yet are downloaded so they can be indexed. On iPhone and iPad, indexing carries on in the background.</p></div>
 <div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M4 17l3 3 3-3M17 20V4M14 7l3-3 3 3"/></svg></div><h3>Narrow it down</h3><p>List results by relevance or grouped by PDF, and limit a search to the folders you choose.</p></div>
+<div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h3>A real Mac app</h3><p>Folders in the sidebar, search in the toolbar, menus and keyboard shortcuts such as ⌘F to search. Drag folders or PDFs onto the window to add them, and double-click a result to open it in Preview.</p></div>
 <div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Private by design</h3><p>No account and no server. The index and thumbnails stay on your device, and the app never connects to the internet.</p></div>
 </div>
 </div>
@@ -306,6 +311,7 @@
 <div class="device-switch" role="radiogroup" aria-label="Show screenshots for">
 <button type="button" role="radio" data-device="ipad" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/></svg>iPad</button>
 <button type="button" role="radio" data-device="iphone" aria-checked="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/></svg>iPhone</button>
+<button type="button" role="radio" data-device="mac" aria-checked="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M1.5 19h21"/></svg>Mac</button>
 </div>
 </div>
 <div class="showcase">
@@ -330,7 +336,7 @@
 <h3>Find it in a moment</h3>
 <ul>
 <li>See results by relevance, or grouped by PDF, with a thumbnail of each matching page.</li>
-<li>Touch and hold a cover to see it larger.</li>
+<li>Touch and hold a cover, or on Mac rest the pointer on it, to see it larger.</li>
 <li>Results update as you type.</li>
 </ul>
 </div>
@@ -340,7 +346,7 @@
 <ul>
 <li>Every match on the page is highlighted.</li>
 <li>Move to the next or previous result without going back to the list.</li>
-<li>On iPad and Mac, results and the PDF sit side by side.</li>
+<li>On iPad and Mac, results and the PDF sit side by side. On Mac, press ⌘↑ and ⌘↓ to step through results.</li>
 </ul>
 </div>
 <div class="panel" role="tabpanel" id="panel-library" aria-labelledby="tab-library" hidden>
@@ -350,6 +356,7 @@
 <li>Add folders from Files, iCloud Drive or another storage provider, or import PDFs into the app’s own folder.</li>
 <li>Turn on text recognition for scanned PDFs.</li>
 <li>Check for changes, or rebuild the index from scratch.</li>
+<li>On Mac, pick folders in the sidebar to search only them, drag folders or PDFs onto the window, and find these options in PDFQuickSearch › Settings.</li>
 </ul>
 </div>
 </div>
@@ -363,7 +370,7 @@
 <div>
 <h2>PDFQuickSearch is in beta</h2>
 <p>PDFQuickSearch 1.0 is being tested through Apple’s <strong>TestFlight</strong> app before it comes to the App Store.</p>
-<p>It only ever reads your PDFs, never changes them. To try it without your own files, tap <strong>Add Sample PDFs</strong> in the Library. Your feedback, sent straight from TestFlight with a screenshot, decides what gets fixed next.</p>
+<p>It only ever reads your PDFs, never changes them. To try it without your own files, tap <strong>Add Sample PDFs</strong> in the Library, or on Mac choose <strong>Index › Add Sample PDFs</strong>. Your feedback, sent straight from TestFlight with a screenshot, decides what gets fixed next.</p>
 <div class="cta" style="margin-top: 20px">
 <a class="button light" href="https://testflight.apple.com/join/XvDzruPF">Join the beta on TestFlight</a>
 <a class="button secondary" href="https://apps.apple.com/app/testflight/id899247664" style="background: transparent; color: #fff; border-color: rgba(255,255,255,.4)">Get TestFlight</a>
@@ -429,16 +436,17 @@
     });
 
     // Device switcher: one choice drives the hero and every feature screenshot.
-    const SIZES = { ipad: [1600, 1200], iphone: [660, 1434] };
+    const SIZES = { ipad: [1600, 1200], iphone: [660, 1434], mac: [1600, 1063], 'mac/settings.png': [1000, 918] };
   const SHOTS = {
-    hero:    { ipad: 'ipad/search.jpg', iphone: 'iphone/search.jpg' },
-    search:  { ipad: 'ipad/search.jpg', iphone: 'iphone/search.jpg' },
-    viewer:  { ipad: 'ipad/search.jpg', iphone: 'iphone/viewer.jpg' },
-    library: { ipad: 'ipad/library.jpg', iphone: 'iphone/library.jpg' }
+    hero:    { ipad: 'ipad/search.jpg', iphone: 'iphone/search.jpg', mac: 'mac/search.png' },
+    search:  { ipad: 'ipad/search.jpg', iphone: 'iphone/search.jpg', mac: 'mac/search.png' },
+    viewer:  { ipad: 'ipad/search.jpg', iphone: 'iphone/viewer.jpg', mac: 'mac/viewer.png' },
+    library: { ipad: 'ipad/library.jpg', iphone: 'iphone/library.jpg', mac: 'mac/settings.png' }
   };
   // A word under a screenshot where it needs one.
   const NOTES = {
-    viewer: { ipad: 'On iPad and Mac, the PDF opens beside the results.' }
+    viewer: { ipad: 'On iPad and Mac, the PDF opens beside the results.' },
+    library: { mac: 'On Mac, folders are in the sidebar and these options are in PDFQuickSearch › Settings (⌘,).' }
   };
   function setDevice(device, animate) {
       document.querySelectorAll('.device-switch [role="radio"]').forEach(b => {
@@ -449,11 +457,11 @@
       document.querySelectorAll('img[data-shot]').forEach(img => {
         const key = img.dataset.shot;
         const path = SHOTS[key][device];
-        const [w, h] = SIZES[path.replace('.jpg', '')] || SIZES[path.split('/')[0]];
+        const [w, h] = SIZES[path] || SIZES[path.split('/')[0]];
         const apply = () => {
           img.src = 'pdfquicksearch/images/' + path;
           img.width = w; img.height = h;
-          if (img.classList.contains('shot')) img.classList.toggle('phone', h > w);
+          if (img.classList.contains('shot')) { img.classList.toggle('phone', h > w); img.classList.toggle('window', device === 'mac'); }
           img.classList.remove('fading');
         };
         if (animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -484,7 +492,8 @@
     let saved = null;
     try { saved = localStorage.getItem('pdfquicksearch-device'); } catch (e) {}
     const asked = new URLSearchParams(location.search).get('device');
-    const guess = /iPhone/.test(navigator.userAgent) ? 'iphone' : 'ipad';
+    const guess = /Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1 ? 'ipad'
+      : /iPhone/.test(navigator.userAgent) ? 'iphone' : /Macintosh/.test(navigator.userAgent) ? 'mac' : 'ipad';
     setDevice(SHOTS.search[asked] ? asked : SHOTS.search[saved] ? saved : guess, false);
 
     // Lightbox: click a screenshot to see it full size.
