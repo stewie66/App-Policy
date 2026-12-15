@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>document.documentElement.classList.add('js')</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDFQuickSearch — find any word in all your PDFs, on iPhone, iPad and Mac (beta on TestFlight)</title>
+  <meta name="description" content="PDFQuickSearch indexes the full text of the PDFs in the folders you choose, including scanned PDFs, and finds any word or phrase across all of them in an instant. For iPhone, iPad and Mac. Now in beta on TestFlight.">
+  <meta property="og:title" content="PDFQuickSearch — every word in every PDF, found in an instant">
+  <meta property="og:description" content="Search the text of all your PDFs at once, including scans, and jump straight to the matching page. Now in beta on TestFlight.">
+  <meta property="og:image" content="https://apps.sdmail.net/pdfquicksearch/images/icon.png">
+  <link rel="icon" href="pdfquicksearch/images/icon.png">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --background: #f4f6fb;
+      --surface: #ffffff;
+      --text: #1b1f2a;
+      --secondary: #5d6478;
+      --accent: #0a63c9;
+      --accent-2: #3d8ae6;
+      --accent-soft: rgba(10, 99, 201, 0.12);
+      --warm: #c76b3a;
+      --violet: #7356c0;
+      --border: #dde2ee;
+      --shadow: 0 24px 60px -24px rgba(16, 36, 24, 0.38);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #121521; --surface: #1d2130; --text: #eef1f8; --secondary: #b4bccf;
+        --accent: #6cb2ff; --accent-2: #4f9cf5; --accent-soft: rgba(108, 178, 255, 0.14);
+        --border: #363c52; --shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.75);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body { margin: 0; background: var(--background); color: var(--text); }
+    a { color: var(--accent); text-underline-offset: 0.18em; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+    img { max-width: 100%; height: auto; display: block; }
+    .skip-link { position: absolute; top: 8px; left: 8px; transform: translateY(-200%); padding: 8px 16px; background: var(--surface); z-index: 10; }
+    .skip-link:focus { transform: none; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+    /* Beta ribbon */
+    .ribbon { background: linear-gradient(90deg, #0a63c9, #2a7ad6); color: #eef5fd; font-size: 0.92rem; text-align: center; padding: 8px 16px; }
+    .ribbon a { color: #fff; font-weight: 600; }
+
+    /* Header */
+    .site-header { position: sticky; top: 0; z-index: 5; backdrop-filter: saturate(180%) blur(16px); -webkit-backdrop-filter: saturate(180%) blur(16px);
+      background: color-mix(in srgb, var(--background) 78%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent); }
+    .site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-top: 12px; padding-bottom: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 1.15rem; font-weight: 700; letter-spacing: -0.03em; color: var(--text); text-decoration: none; }
+    .brand img { width: 30px; height: 30px; border-radius: 8px; }
+    .beta-pill { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+    nav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+    nav a { padding: 6px 0; text-decoration: none; font-weight: 500; }
+    nav a[aria-current="page"] { font-weight: 700; color: var(--text); }
+
+    /* Hero */
+    .hero { padding: 64px 0 40px; overflow: hidden; }
+    .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: 0.85rem; margin-bottom: 16px; }
+    .countries { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+    .countries .label { font-size: 0.85rem; font-weight: 600; color: var(--secondary); margin-right: 2px; }
+    .countries li.country { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: 0.85rem; }
+    .countries .flag { font-size: 1.05rem; line-height: 1; }
+    .eyebrow .live { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 0 0 rgba(91,127,224,.6); animation: pulse 2s infinite; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(91,127,224,.55); } 70% { box-shadow: 0 0 0 9px rgba(91,127,224,0); } 100% { box-shadow: 0 0 0 0 rgba(91,127,224,0); } }
+    @media (prefers-reduced-motion: reduce) { .eyebrow .live { animation: none; } }
+    h1 { margin: 0 0 18px; font-size: clamp(2.3rem, 5.5vw, 3.7rem); line-height: 1.04; letter-spacing: -0.045em; }
+    h1 .accent { background: linear-gradient(100deg, var(--accent), var(--accent-2) 55%, var(--warm)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lede { font-size: 1.2rem; color: var(--secondary); margin: 0 0 28px; max-width: 34ch; }
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .button { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; font-weight: 600; text-decoration: none; border: 1px solid transparent; }
+    .button svg { width: 18px; height: 18px; }
+    .button.primary { background: var(--accent); color: #fff; }
+    @media (prefers-color-scheme: dark) { .button.primary { color: #0a1a33; } }
+    .button.secondary { border-color: var(--border); color: var(--text); background: var(--surface); }
+    .platforms { margin-top: 22px; color: var(--secondary); font-size: 0.92rem; }
+
+    .phone { position: relative; width: min(330px, 100%); margin: 0 auto; border-radius: 48px; padding: 11px; background: linear-gradient(160deg, #34383a, #0e0f10); box-shadow: var(--shadow); }
+    .phone img { border-radius: 38px; }
+    .hero .phone { transform: perspective(1600px) rotateY(-10deg) rotateX(3deg); transition: transform 0.6s cubic-bezier(.2,.8,.2,1); }
+    .hero .phone:hover { transform: perspective(1600px) rotateY(-3deg) rotateX(1deg); }
+    @media (prefers-reduced-motion: reduce) { .hero .phone, .hero .phone:hover { transform: none; } }
+    .floating-chip { position: absolute; padding: 9px 14px; border-radius: 14px; background: var(--surface); color: var(--text); box-shadow: var(--shadow); font-size: 0.85rem; font-weight: 600; display: flex; gap: 8px; align-items: center; white-space: nowrap; }
+    .floating-chip .amt { color: var(--secondary); font-weight: 500; }
+    .floating-chip svg { width: 16px; height: 16px; }
+    .chip-a { left: -4px; top: 16%; }
+    .chip-b { right: -8px; top: 48%; }
+    .chip-c { left: 8px; bottom: 10%; }
+    .chip-a svg { color: #e2a400; } .chip-b svg { color: var(--violet); } .chip-c svg { color: var(--accent-2); }
+
+    /* Stats strip */
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 8px; }
+    .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 18px 20px; }
+    .stat strong { display: block; font-size: 1.6rem; letter-spacing: -0.03em; }
+    .stat span { color: var(--secondary); font-size: 0.92rem; }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    .section-head { max-width: 720px; margin-bottom: 32px; }
+    h2 { margin: 0 0 10px; font-size: clamp(1.7rem, 3.6vw, 2.4rem); line-height: 1.15; letter-spacing: -0.035em; }
+    .section-head p { margin: 0; color: var(--secondary); font-size: 1.08rem; }
+
+    /* Feature showcase (tabs) */
+    .showcase { display: grid; grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.65fr); gap: 32px; align-items: start; }
+    .showcase > *, .hero .wrap > *, .band > *, .big > * { min-width: 0; }
+    .tablist { display: flex; flex-direction: column; gap: 6px; }
+    .tab { text-align: left; width: 100%; font: inherit; color: var(--text); background: transparent; border: 1px solid transparent; border-radius: 16px; padding: 14px 16px; cursor: pointer; display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: start; transition: background 0.2s, border-color 0.2s; }
+    .tab:hover { background: var(--surface); }
+    .tab[aria-selected="true"] { background: var(--surface); border-color: var(--border); box-shadow: 0 10px 30px -18px rgba(0,0,0,.4); }
+    .tab .icon { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+    .tab .icon svg { width: 20px; height: 20px; }
+    .tab strong { display: block; font-size: 1rem; }
+    .tab span.sub { display: block; color: var(--secondary); font-size: 0.88rem; line-height: 1.4; margin-top: 2px; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 20px; box-shadow: var(--shadow); }
+    .panel[hidden] { display: none; }
+    .panel figure { margin: 0; }
+    .panel .shot { border-radius: 14px; border: 1px solid var(--border); cursor: zoom-in; animation: fade 0.45s ease; transition: opacity 0.25s ease; }
+    .panel .shot.phone { max-height: 620px; width: auto; margin: 0 auto; border-radius: 28px; }
+    .panel h3 { margin: 18px 4px 6px; font-size: 1.3rem; letter-spacing: -0.02em; }
+    .panel ul { margin: 0 4px; padding-left: 20px; color: var(--secondary); }
+    .panel li + li { margin-top: 6px; }
+    .panel li strong { color: var(--text); }
+    .fading { opacity: 0 !important; }
+    .shot-note { margin: 10px 4px 0; color: var(--secondary); font-size: 0.85rem; text-align: center; }
+    @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .panel .shot { animation: none; transition: none; } }
+
+    /* Device switcher */
+    .device-switch { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; margin-top: 20px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); }
+    .device-switch button { font: inherit; font-size: 0.9rem; font-weight: 600; color: var(--secondary); background: transparent; border: 0; border-radius: 999px; padding: 7px 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: background 0.2s, color 0.2s; }
+    .device-switch button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+    .device-switch button:hover { color: var(--text); }
+    .device-switch button[aria-checked="true"] { background: var(--accent); color: #fff; }
+    @media (prefers-color-scheme: dark) { .device-switch button[aria-checked="true"] { color: #0a1a33; } }
+
+    /* Big screens */
+    .big { display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px; align-items: end; }
+    .big button { all: unset; cursor: zoom-in; display: block; }
+    .big button:focus-visible { outline: 3px solid var(--accent); outline-offset: 6px; border-radius: 24px; }
+    .tablet { border-radius: 30px; padding: 14px; background: linear-gradient(160deg, #34383a, #0e0f10); box-shadow: var(--shadow); transition: transform 0.35s; }
+    .tablet img { border-radius: 18px; }
+    .big button:hover .tablet { transform: translateY(-4px); }
+    .big .caption { margin-top: 14px; text-align: center; color: var(--secondary); font-size: 0.95rem; }
+    .big .caption strong { color: var(--text); }
+
+    /* Feature grid */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 16px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 22px; transition: transform 0.25s, box-shadow 0.25s; }
+    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    @media (prefers-reduced-motion: reduce) { .card:hover { transform: none; } }
+    .card h3 { margin: 12px 0 6px; font-size: 1.08rem; letter-spacing: -0.01em; }
+    .card p { margin: 0; color: var(--secondary); font-size: 0.95rem; }
+    .card .icon { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+    .card .icon svg { width: 22px; height: 22px; }
+    .formats { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .formats span { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.03em; padding: 2px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); }
+
+    /* Gallery */
+    .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: 18px; }
+    .gallery button { all: unset; cursor: zoom-in; display: block; border-radius: 22px; overflow: hidden; background: var(--surface); border: 1px solid var(--border); transition: transform 0.25s, box-shadow 0.25s; }
+    .gallery button:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .gallery button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .gallery img { aspect-ratio: 9 / 15; object-fit: cover; object-position: top; width: 100%; }
+    .gallery .caption { padding: 10px 14px 12px; font-weight: 600; font-size: 0.92rem; }
+    .gallery .caption span { display: block; font-weight: 400; color: var(--secondary); font-size: 0.82rem; }
+
+    /* Beta + privacy bands */
+    .band { background: linear-gradient(135deg, #0a63c9, #0850a3 60%, #063b7a); color: #eef5fd; border-radius: 28px; padding: 40px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: center; }
+    .band h2 { color: #fff; }
+    .band p { color: #d8e7fa; margin: 0 0 14px; }
+    .band p:last-child { margin-bottom: 0; }
+    .band ul { margin: 0; padding-left: 20px; color: #e1eefc; }
+    .band li + li { margin-top: 8px; }
+    .band a { color: #fff; }
+    .band .button.light { background: #fff; color: #0850a3; }
+    .steps { list-style: none; padding: 0 !important; counter-reset: step; }
+    .steps li { counter-increment: step; display: grid; grid-template-columns: 32px 1fr; gap: 12px; align-items: start; }
+    .steps li::before { content: counter(step); width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,.18); color: #fff; font-weight: 700; display: grid; place-items: center; font-size: 0.9rem; }
+    .band.privacy { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .band.privacy h2 { color: var(--text); }
+    .band.privacy p, .band.privacy ul { color: var(--secondary); }
+    .band.privacy a { color: var(--accent); }
+
+    footer { padding: 40px 0 56px; color: var(--secondary); font-size: 0.9rem; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; border-top: 1px solid var(--border); padding-top: 24px; }
+
+    /* Lightbox */
+    dialog.lightbox { border: 0; padding: 0; background: transparent; max-width: min(96vw, 1600px); max-height: 94vh; }
+    dialog.lightbox::backdrop { background: rgba(8, 12, 10, 0.84); backdrop-filter: blur(4px); }
+    dialog.lightbox img { max-height: 86vh; width: auto; margin: 0 auto; border-radius: 16px; }
+    dialog.lightbox p { color: #e6eee9; text-align: center; margin: 12px 0 0; }
+    dialog.lightbox .close { position: fixed; top: 16px; right: 20px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,.16); color: #fff; font-size: 1.4rem; cursor: pointer; }
+
+    /* Reveal on scroll */
+    .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .js .reveal.visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } }
+
+    @media (max-width: 900px) {
+      .hero .wrap, .showcase, .band, .big { grid-template-columns: 1fr; }
+      .hero { padding-top: 36px; }
+      .hero .phone { transform: none; }
+      .chip-a, .chip-b, .chip-c { display: none; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .tablist { flex-direction: row; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+      .tab { min-width: 220px; scroll-snap-align: start; }
+      .panel { padding: 14px; }
+      .panel .shot.phone { max-height: 520px; }
+      .band { padding: 28px; }
+      .wrap { padding: 0 16px; }
+      section { padding: 44px 0; }
+      nav { gap: 4px 14px; font-size: 0.95rem; }
+    }
+  
+    .hero .device-wrap { position: relative; display: flex; justify-content: center; }
+    .device { position: relative; width: 100%; border-radius: 28px; padding: 12px; background: linear-gradient(160deg, #34383a, #0e0f10); box-shadow: var(--shadow); transition: max-width 0.4s ease, border-radius 0.4s ease, padding 0.4s ease; }
+    .device img { border-radius: 18px; transition: opacity 0.25s ease; }
+    .hero .device { transform: perspective(1600px) rotateY(-9deg) rotateX(3deg); transition: transform 0.6s cubic-bezier(.2,.8,.2,1), max-width 0.4s ease; }
+    .hero .device:hover { transform: perspective(1600px) rotateY(-3deg) rotateX(1deg); }
+    .device.iphone { max-width: 300px; border-radius: 48px; padding: 10px; }
+    .device.iphone img { border-radius: 40px; }
+    .device.duo { border-radius: 26px; }
+    .device.duo::after { content: ""; position: absolute; top: 12px; bottom: 12px; left: 50%; width: 1px; background: rgba(0,0,0,.08); }
+    .hero .device.iphone { transform: none; }
+    @media (max-width: 900px) { .hero .device { transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .device, .device img, .hero .device, .hero .device:hover { transition: none; transform: none; } }
+    .family { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .family .card { display: flex; gap: 14px; align-items: center; }
+    .family img { width: 56px; height: 56px; border-radius: 23%; flex: none; }
+    .family h3 { margin: 0 0 2px; }
+    @media (max-width: 900px) { .family { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="ribbon">PDFQuickSearch 1.0 is in beta. <a href="https://testflight.apple.com/join/XvDzruPF">Join the TestFlight beta</a> and help shape it.</div>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="#top"><img src="pdfquicksearch/images/icon.png" width="30" height="30" alt="">PDFQuickSearch <span class="beta-pill">Beta</span></a>
+<nav aria-label="PDFQuickSearch pages">
+<a href="index.html"><span aria-hidden="true">‹ </span>All apps</a>
+<a href="PDFQuickSearch-Features-Page.html" aria-current="page">Features</a>
+<a href="PDFQuickSearch-Support-Page.html">Support</a>
+<a href="PDFQuickSearch-Privacy-Page.html">Privacy policy</a>
+</nav>
+</div>
+</header>
+
+<main id="content">
+<section class="hero" id="top">
+<div class="wrap">
+<div>
+<span class="eyebrow"><span class="live" aria-hidden="true"></span>Beta on TestFlight</span>
+<h1>Every word in every PDF, <span class="accent">found in an instant.</span></h1>
+<p class="lede">PDFQuickSearch indexes the full text of the PDFs in the folders you choose, scanned ones included, and finds any word or phrase across all of them as you type. Tap a result to open the PDF at the matching page.</p>
+<div class="cta">
+<a class="button primary" href="#beta">Join the beta</a>
+<a class="button secondary" href="#features">See the features</a>
+</div>
+<p class="platforms">For iPhone, iPad and Mac. PDFQuickSearch is in testing through TestFlight and isn’t on the App Store yet.</p>
+<div class="device-switch" role="radiogroup" aria-label="Show screenshots for">
+<button type="button" role="radio" data-device="ipad" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/></svg>iPad</button>
+<button type="button" role="radio" data-device="iphone" aria-checked="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/></svg>iPhone</button>
+</div>
+</div>
+<div class="device-wrap">
+<div class="device ipad" data-frame>
+<img data-shot="hero" src="pdfquicksearch/images/ipad/search.jpg" width="1600" height="1200" alt="PDFQuickSearch on iPad with search results for “indemnity” beside the matching page of a PDF">
+</div>
+</div>
+</div>
+</section>
+
+<section id="features">
+<div class="wrap">
+<div class="section-head">
+<h2>Search like you meant to file it</h2>
+<p>Point it at your folders once, then find anything in seconds.</p>
+</div>
+<div class="grid">
+<div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></div><h3>Every word, in every PDF</h3><p>Type a word and see every page that contains it, across all your PDFs at once, ranked by relevance, as you type.</p></div>
+<div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h4v4H7zM7 11c0 3-1 5-3 6M15 7h4v4h-4zM15 11c0 3-1 5-3 6"/></svg></div><h3>Exact phrases</h3><p>Put words in quotes to find an exact phrase. Matches are highlighted in a snippet of the page, so you can tell at a glance which one you want.</p></div>
+<div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></div><h3>Straight to the page</h3><p>Tap a result and the PDF opens at the matching page with the words highlighted. Step through every match with Next and Previous.</p></div>
+<div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 9h8M8 12h8M8 15h5"/></svg></div><h3>Scanned PDFs too</h3><p>Turn on <strong>Recognize Text in Scans</strong> and pages that are only images are read on your device, so scanned letters and receipts can be searched as well.</p></div>
+<div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div><h3>Your folders, kept up to date</h3><p>Add folders from Files, iCloud Drive or your Mac. PDFs in them and their subfolders are indexed automatically, and Check for Changes picks up anything new.</p></div>
+<div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 18a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.5 3.5 0 0 0 6 18z"/><path d="M12 11v6M9 14l3 3 3-3"/></svg></div><h3>iCloud Drive, downloaded as needed</h3><p>PDFs that aren’t on your device yet are downloaded so they can be indexed. On iPhone and iPad, indexing carries on in the background.</p></div>
+<div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M4 17l3 3 3-3M17 20V4M14 7l3-3 3 3"/></svg></div><h3>Narrow it down</h3><p>List results by relevance or grouped by PDF, and limit a search to the folders you choose.</p></div>
+<div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Private by design</h3><p>No account and no server. The index and thumbnails stay on your device, and the app never connects to the internet.</p></div>
+</div>
+</div>
+</section>
+
+<section id="gallery" style="padding-top: 0">
+<div class="wrap">
+<div class="section-head">
+<h2>Take a closer look</h2>
+<p>Screenshots from the beta, with its sample PDFs. Choose a feature to see it, and a device to see it on.</p>
+<div class="device-switch" role="radiogroup" aria-label="Show screenshots for">
+<button type="button" role="radio" data-device="ipad" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/></svg>iPad</button>
+<button type="button" role="radio" data-device="iphone" aria-checked="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/></svg>iPhone</button>
+</div>
+</div>
+<div class="showcase">
+<div class="tablist" role="tablist" aria-label="Features" aria-orientation="vertical">
+<button class="tab" role="tab" id="tab-search" aria-controls="panel-search" aria-selected="true">
+<span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span>
+<span><strong>Search</strong><span class="sub">Results from every PDF at once</span></span>
+</button>
+<button class="tab" role="tab" id="tab-viewer" aria-controls="panel-viewer" aria-selected="false" tabindex="-1">
+<span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
+<span><strong>Viewer</strong><span class="sub">The PDF, open at the match</span></span>
+</button>
+<button class="tab" role="tab" id="tab-library" aria-controls="panel-library" aria-selected="false" tabindex="-1">
+<span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4v16H5zM10 4h4v16h-4z"/><path d="M15.5 5l3.8-1 2.7 15.5-3.8 1z"/></svg></span>
+<span><strong>Library</strong><span class="sub">Folders, scans and the index</span></span>
+</button>
+</div>
+
+<div>
+<div class="panel" role="tabpanel" id="panel-search" aria-labelledby="tab-search">
+<figure><img class="shot" data-shot="search" src="pdfquicksearch/images/ipad/search.jpg" width="1600" height="1200" loading="lazy" alt="Search results for “indemnity” across two PDFs, with the first match open at page 2 of a home insurance policy."><figcaption class="shot-note" hidden></figcaption></figure>
+<h3>Find it in a moment</h3>
+<ul>
+<li>See results by relevance, or grouped by PDF, with a thumbnail of each matching page.</li>
+<li>Touch and hold a cover to see it larger.</li>
+<li>Results update as you type.</li>
+</ul>
+</div>
+<div class="panel" role="tabpanel" id="panel-viewer" aria-labelledby="tab-viewer" hidden>
+<figure><img class="shot" data-shot="viewer" src="pdfquicksearch/images/ipad/search.jpg" width="1600" height="1200" loading="lazy" alt="A lease agreement open at page 3, with the word indemnity highlighted, and buttons to move between results."><figcaption class="shot-note" hidden></figcaption></figure>
+<h3>See it in context</h3>
+<ul>
+<li>Every match on the page is highlighted.</li>
+<li>Move to the next or previous result without going back to the list.</li>
+<li>On iPad and Mac, results and the PDF sit side by side.</li>
+</ul>
+</div>
+<div class="panel" role="tabpanel" id="panel-library" aria-labelledby="tab-library" hidden>
+<figure><img class="shot" data-shot="library" src="pdfquicksearch/images/ipad/library.jpg" width="1600" height="1200" loading="lazy" alt="The Library, showing three PDFs and nine pages indexed, the folders being searched, and the Recognize Text in Scans setting."><figcaption class="shot-note" hidden></figcaption></figure>
+<h3>You choose what’s searched</h3>
+<ul>
+<li>Add folders from Files, iCloud Drive or another storage provider, or import PDFs into the app’s own folder.</li>
+<li>Turn on text recognition for scanned PDFs.</li>
+<li>Check for changes, or rebuild the index from scratch.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="beta">
+<div class="wrap">
+<div class="band">
+<div>
+<h2>PDFQuickSearch is in beta</h2>
+<p>PDFQuickSearch 1.0 is being tested through Apple’s <strong>TestFlight</strong> app before it comes to the App Store.</p>
+<p>It only ever reads your PDFs, never changes them. To try it without your own files, tap <strong>Add Sample PDFs</strong> in the Library. Your feedback, sent straight from TestFlight with a screenshot, decides what gets fixed next.</p>
+<div class="cta" style="margin-top: 20px">
+<a class="button light" href="https://testflight.apple.com/join/XvDzruPF">Join the beta on TestFlight</a>
+<a class="button secondary" href="https://apps.apple.com/app/testflight/id899247664" style="background: transparent; color: #fff; border-color: rgba(255,255,255,.4)">Get TestFlight</a>
+</div>
+</div>
+<ol class="steps">
+<li>Install TestFlight on your iPhone, iPad or Mac.</li>
+<li>Open the beta link on that device and tap Accept.</li>
+<li>Tap Install to add PDFQuickSearch. TestFlight lets you know when a new build is ready.</li>
+</ol>
+</div>
+</div>
+</section>
+
+<section style="padding-top: 0">
+<div class="wrap">
+<div class="band privacy">
+<div>
+<h2>Your PDFs stay yours</h2>
+<p>PDFQuickSearch has no account and no server. It reads your PDFs where they are, and keeps its index on your device.</p>
+</div>
+<ul>
+<li>No sign-up, no ads, no analytics, no tracking</li>
+<li>Scanned pages are read on your device, never uploaded</li>
+<li><a href="PDFQuickSearch-Privacy-Page.html">Read the privacy policy</a></li>
+<li><a href="PDFQuickSearch-Support-Page.html">Get help and support</a></li>
+</ul>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<span>© 2026 Stewart Dunn · PDFQuickSearch 1.0 beta · <a href="index.html">More apps</a></span>
+<span><a href="PDFQuickSearch-Support-Page.html">Support</a> · <a href="PDFQuickSearch-Privacy-Page.html">Privacy policy</a></span>
+</div>
+</footer>
+<dialog class="lightbox" aria-label="Screenshot"><button class="close" type="button" aria-label="Close">×</button><img alt=""><p></p></dialog>
+
+  <script>
+    // Feature tabs: arrow keys move between them, as in a tab list.
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+    function select(tab, focus) {
+      tabs.forEach(t => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', on);
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) tab.focus();
+    }
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(tab, false));
+      tab.addEventListener('keydown', e => {
+        const keys = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+        let next = null;
+        if (e.key in keys) next = tabs[(i + keys[e.key] + tabs.length) % tabs.length];
+        if (e.key === 'Home') next = tabs[0];
+        if (e.key === 'End') next = tabs[tabs.length - 1];
+        if (next) { e.preventDefault(); select(next, true); }
+      });
+    });
+
+    // Device switcher: one choice drives the hero and every feature screenshot.
+    const SIZES = { ipad: [1600, 1200], iphone: [660, 1434] };
+  const SHOTS = {
+    hero:    { ipad: 'ipad/search.jpg', iphone: 'iphone/search.jpg' },
+    search:  { ipad: 'ipad/search.jpg', iphone: 'iphone/search.jpg' },
+    viewer:  { ipad: 'ipad/search.jpg', iphone: 'iphone/viewer.jpg' },
+    library: { ipad: 'ipad/library.jpg', iphone: 'iphone/library.jpg' }
+  };
+  // A word under a screenshot where it needs one.
+  const NOTES = {
+    viewer: { ipad: 'On iPad and Mac, the PDF opens beside the results.' }
+  };
+  function setDevice(device, animate) {
+      document.querySelectorAll('.device-switch [role="radio"]').forEach(b => {
+        const on = b.dataset.device === device;
+        b.setAttribute('aria-checked', on);
+        b.tabIndex = on ? 0 : -1;
+      });
+      document.querySelectorAll('img[data-shot]').forEach(img => {
+        const key = img.dataset.shot;
+        const path = SHOTS[key][device];
+        const [w, h] = SIZES[path.replace('.jpg', '')] || SIZES[path.split('/')[0]];
+        const apply = () => {
+          img.src = 'pdfquicksearch/images/' + path;
+          img.width = w; img.height = h;
+          if (img.classList.contains('shot')) img.classList.toggle('phone', h > w);
+          img.classList.remove('fading');
+        };
+        if (animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          img.classList.add('fading'); setTimeout(apply, 180);
+        } else apply();
+        const note = img.closest('figure')?.querySelector('.shot-note');
+        if (note) {
+          const text = NOTES[key]?.[device];
+          note.hidden = !text; note.textContent = text || '';
+        }
+      });
+      document.querySelector('[data-frame]').className = 'device ' + device;
+      try { localStorage.setItem('pdfquicksearch-device', device); } catch (e) {}
+    }
+    document.querySelectorAll('.device-switch').forEach(group => {
+      const radios = [...group.querySelectorAll('[role="radio"]')];
+      radios.forEach((radio, i) => {
+        radio.addEventListener('click', () => setDevice(radio.dataset.device, true));
+        radio.addEventListener('keydown', e => {
+          const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+          if (!step) return;
+          e.preventDefault();
+          const next = radios[(i + step + radios.length) % radios.length];
+          setDevice(next.dataset.device, true); next.focus();
+        });
+      });
+    });
+    let saved = null;
+    try { saved = localStorage.getItem('pdfquicksearch-device'); } catch (e) {}
+    const asked = new URLSearchParams(location.search).get('device');
+    const guess = /iPhone/.test(navigator.userAgent) ? 'iphone' : 'ipad';
+    setDevice(SHOTS.search[asked] ? asked : SHOTS.search[saved] ? saved : guess, false);
+
+    // Lightbox: click a screenshot to see it full size.
+    const box = document.querySelector('dialog.lightbox');
+    const boxImg = box.querySelector('img');
+    const boxCaption = box.querySelector('p');
+    document.querySelectorAll('.panel .shot').forEach(img => img.addEventListener('click', () => {
+      boxImg.src = img.src; boxImg.alt = img.alt;
+      boxCaption.textContent = img.closest('.panel').querySelector('h3').textContent;
+      box.showModal();
+    }));
+    box.querySelector('.close').addEventListener('click', () => box.close());
+    box.addEventListener('click', e => { if (e.target === box) box.close(); });
+  </script>
+</body>
+</html>

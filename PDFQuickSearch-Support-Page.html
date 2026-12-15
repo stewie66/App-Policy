@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDFQuickSearch support</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --background: #f5f5fa;
+      --surface: #ffffff;
+      --text: #20202a;
+      --secondary: #626273;
+      --accent: #0a63c9;
+      --border: #dedee9;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--background); color: var(--text); }
+    .page { max-width: 820px; margin: 0 auto; padding: 32px 24px 48px; }
+    .site-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      margin-bottom: 24px;
+    }
+    .brand { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.03em; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+    nav a { display: inline-block; padding: 8px 0; }
+    nav a[aria-current="page"] { font-weight: 700; }
+    main {
+      padding: clamp(24px, 5vw, 48px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+    }
+    h1 { margin: 0 0 24px; font-size: clamp(1.8rem, 5vw, 2.4rem); line-height: 1.2; letter-spacing: -0.04em; }
+    h2 { margin: 36px 0 12px; font-size: 1.25rem; line-height: 1.35; letter-spacing: -0.02em; }
+    p { margin: 0 0 18px; }
+    ul, ol { margin: 0 0 18px; padding-left: 24px; }
+    li + li { margin-top: 8px; }
+    a { color: var(--accent); text-underline-offset: 0.18em; overflow-wrap: anywhere; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+    .draft-note { color: var(--secondary); padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+    .skip-link { position: absolute; top: 8px; left: 8px; transform: translateY(-200%); padding: 8px 16px; background: var(--surface); z-index: 1; }
+    .skip-link:focus { transform: none; }
+    main > :last-child { margin-bottom: 0; }
+    @media (prefers-color-scheme: dark) {
+      :root { --background: #17171c; --surface: #22222a; --text: #f0f0f5; --secondary: #bbbbca; --accent: #6cb2ff; --border: #41414d; }
+    }
+    @media (max-width: 480px) {
+      .page { padding: 24px 16px 32px; }
+      main { border-radius: 20px; }
+    }
+    @media print {
+      :root { color-scheme: light; --surface: #fff; --text: #000; --secondary: #333; --accent: #000; }
+      body { background: #fff; }
+      .page { max-width: none; padding: 0; }
+      .site-header, .skip-link { display: none; }
+      main { border: 0; padding: 0; }
+      h2 { break-after: avoid; }
+      p, li { orphans: 3; widows: 3; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div class="page">
+    <header class="site-header">
+      <span class="brand">PDFQuickSearch</span>
+      <nav aria-label="Support and privacy">
+        <a href="index.html"><span aria-hidden="true">‹ </span>All apps</a>
+        <a href="PDFQuickSearch-Features-Page.html">Features</a>
+        <a href="PDFQuickSearch-Support-Page.html" aria-current="page">Support</a>
+        <a href="PDFQuickSearch-Privacy-Page.html">Privacy policy</a>
+      </nav>
+    </header>
+    <main id="content" tabindex="-1">
+      <h1>PDFQuickSearch support</h1>
+      <p><strong>PDFQuickSearch</strong><br>
+Full-text PDF search for iPhone, iPad and Mac</p>
+      <p>PDFQuickSearch indexes the text of the PDFs in the folders you choose, including scanned PDFs, so you can find any word or phrase across all of them and open the PDF at the matching page.</p>
+      <h2 id="getting-started">Getting started</h2>
+      <ol>
+      <li>Open the <strong>Library</strong> and tap <strong>Add Folder…</strong> to choose a folder of PDFs in Files, iCloud Drive or another storage provider, or on your Mac. You can also tap <strong>+</strong> to import PDFs into the app’s own folder.</li>
+      <li>Wait a moment while the PDFs are indexed. The Library shows how many PDFs and pages are ready.</li>
+      <li>Go to <strong>Search</strong> and type a word. Put words in quotes to find an exact phrase. Tap a result to open the PDF at that page.</li>
+      </ol>
+      <p>To try it without your own files, tap <strong>Add Sample PDFs</strong> in the Library.</p>
+      <h2 id="common-questions">Common questions</h2>
+      <ul>
+      <li><strong>A PDF I know is there doesn’t appear in results.</strong> If it’s a scan, turn on <strong>Recognize Text in Scans</strong> in the Library; scanned pages have no text until they’re read. Otherwise tap <strong>Check for Changes</strong>, and check the PDF is inside one of your folders.</li>
+      <li><strong>A folder says it’s unavailable.</strong> The folder was moved, renamed or deleted, or its storage provider signed out. Remove it from the Library and add it again.</li>
+      <li><strong>Indexing iCloud Drive takes a while.</strong> PDFs that aren’t on your device yet are downloaded first. On iPhone and iPad, indexing carries on in the background, and you can search what’s already indexed in the meantime.</li>
+      <li><strong>Reading scans is slow.</strong> Text recognition takes a second or two per page, and only happens once per PDF.</li>
+      <li><strong>Results look out of date.</strong> Tap <strong>Check for Changes</strong>, or <strong>Rebuild Index…</strong> to index everything again from scratch. Rebuilding never changes your PDFs.</li>
+      <li><strong>Does PDFQuickSearch change or move my PDFs?</strong> No. It only reads them where they are. Removing a folder only removes it from the index.</li>
+      </ul>
+      <h2 id="beta">Testing the beta</h2>
+      <p>PDFQuickSearch is in beta on TestFlight. <a href="https://testflight.apple.com/join/XvDzruPF">Join the TestFlight beta</a>, and send feedback from the TestFlight app with a screenshot.</p>
+      <h2 id="requirements">Requirements</h2>
+      <ul>
+      <li>iPhone or iPad: iOS or iPadOS 26 or later.</li>
+      <li>Mac: macOS 26 or later.</li>
+      </ul>
+      <h2 id="contact-and-privacy">Contact and privacy</h2>
+      <p>Email <a href="mailto:appsupport@app.sdmail.net">appsupport@app.sdmail.net</a> for help. Include your device model, operating-system version, the app version and build, where your PDFs are stored, and what happened. Please don’t send private documents; a description of the PDF, or a made-up one that shows the problem, is just as useful.</p>
+      <p>Read the <a href="PDFQuickSearch-Privacy-Page.html">PDFQuickSearch privacy policy</a>.</p>
+    </main>
+  </div>
+</body>
+</html>
