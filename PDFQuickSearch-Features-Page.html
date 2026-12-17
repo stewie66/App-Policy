@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <script>document.documentElement.classList.add('js')</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PDFQuickSearch — find any word in all your PDFs, on iPhone, iPad and Mac (beta on TestFlight)</title>
-  <meta name="description" content="PDFQuickSearch indexes the full text of the PDFs in the folders you choose, including scanned PDFs, and finds any word or phrase across all of them in an instant. For iPhone, iPad and Mac. Now in beta on TestFlight.">
+  <title>PDFQuickSearch — find any word in all your PDFs, on iPhone, iPad and Mac</title>
+  <meta name="description" content="PDFQuickSearch indexes the full text of the PDFs in the folders you choose, including scanned PDFs, and finds any word or phrase across all of them in an instant. Free on the App Store for iPhone and iPad, with the Mac version coming soon.">
   <meta property="og:title" content="PDFQuickSearch — every word in every PDF, found in an instant">
-  <meta property="og:description" content="Search the text of all your PDFs at once, including scans, and jump straight to the matching page. Now in beta on TestFlight.">
+  <meta property="og:description" content="Search the text of all your PDFs at once, including scans, and jump straight to the matching page. Free on the App Store for iPhone and iPad.">
   <meta property="og:image" content="https://apps.sdmail.net/pdfquicksearch/images/icon.png">
   <link rel="icon" href="pdfquicksearch/images/icon.png">
   <style>
@@ -46,7 +46,7 @@
     .skip-link:focus { transform: none; }
     .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
 
-    /* Beta ribbon */
+    /* Ribbon */
     .ribbon { background: linear-gradient(90deg, #0a63c9, #2a7ad6); color: #eef5fd; font-size: 0.92rem; text-align: center; padding: 8px 16px; }
     .ribbon a { color: #fff; font-weight: 600; }
 
@@ -56,7 +56,8 @@
     .site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-top: 12px; padding-bottom: 12px; }
     .brand { display: flex; align-items: center; gap: 10px; font-size: 1.15rem; font-weight: 700; letter-spacing: -0.03em; color: var(--text); text-decoration: none; }
     .brand img { width: 30px; height: 30px; border-radius: 8px; }
-    .beta-pill { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+    .store-badge { display: inline-flex; align-items: center; border-radius: 10px; }
+    .store-badge img { height: 50px; width: auto; }
     nav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
     nav a { padding: 6px 0; text-decoration: none; font-weight: 500; }
     nav a[aria-current="page"] { font-weight: 700; color: var(--text); }
@@ -172,7 +173,7 @@
     .gallery .caption { padding: 10px 14px 12px; font-weight: 600; font-size: 0.92rem; }
     .gallery .caption span { display: block; font-weight: 400; color: var(--secondary); font-size: 0.82rem; }
 
-    /* Beta + privacy bands */
+    /* Get + privacy bands */
     .band { background: linear-gradient(135deg, #0a63c9, #0850a3 60%, #063b7a); color: #eef5fd; border-radius: 28px; padding: 40px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: center; }
     .band h2 { color: #fff; }
     .band p { color: #d8e7fa; margin: 0 0 14px; }
@@ -244,10 +245,10 @@
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
-<div class="ribbon">PDFQuickSearch 1.0 is in beta. <a href="https://testflight.apple.com/join/XvDzruPF">Join the TestFlight beta</a> and help shape it.</div>
+<div class="ribbon">PDFQuickSearch 1.0 is out now for iPhone and iPad. <a href="https://apps.apple.com/app/id6847804992">Get it free on the App Store</a>. The Mac version is coming soon.</div>
 <header class="site-header">
 <div class="wrap">
-<a class="brand" href="#top"><img src="pdfquicksearch/images/icon.png" width="30" height="30" alt="">PDFQuickSearch <span class="beta-pill">Beta</span></a>
+<a class="brand" href="#top"><img src="pdfquicksearch/images/icon.png" width="30" height="30" alt="">PDFQuickSearch</a>
 <nav aria-label="PDFQuickSearch pages">
 <a href="index.html"><span aria-hidden="true">‹ </span>All apps</a>
 <a href="PDFQuickSearch-Features-Page.html" aria-current="page">Features</a>
@@ -261,14 +262,14 @@
 <section class="hero" id="top">
 <div class="wrap">
 <div>
-<span class="eyebrow"><span class="live" aria-hidden="true"></span>Beta on TestFlight</span>
+<span class="eyebrow"><span class="live" aria-hidden="true"></span>Now on the App Store</span>
 <h1>Every word in every PDF, <span class="accent">found in an instant.</span></h1>
 <p class="lede">PDFQuickSearch indexes the full text of the PDFs in the folders you choose, scanned ones included, and finds any word or phrase across all of them as you type. Choose a result to open the PDF at the matching page.</p>
 <div class="cta">
-<a class="button primary" href="#beta">Join the beta</a>
+<a class="store-badge" href="https://apps.apple.com/app/id6847804992"><img src="pdfquicksearch/badges/app-store-black.svg" width="150" height="50" alt="Download PDFQuickSearch on the App Store"></a>
 <a class="button secondary" href="#features">See the features</a>
 </div>
-<p class="platforms">For iPhone, iPad and Mac. PDFQuickSearch is in testing through TestFlight and isn’t on the App Store yet.</p>
+<p class="platforms">Free on the App Store for iPhone and iPad. The Mac version is with App Review and coming soon.</p>
 <div class="device-switch" role="radiogroup" aria-label="Show screenshots for">
 <button type="button" role="radio" data-device="ipad" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/></svg>iPad</button>
 <button type="button" role="radio" data-device="iphone" aria-checked="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/></svg>iPhone</button>
@@ -307,7 +308,7 @@
 <div class="wrap">
 <div class="section-head">
 <h2>Take a closer look</h2>
-<p>Screenshots from the beta, with its sample PDFs. Choose a feature to see it, and a device to see it on.</p>
+<p>Screenshots with the app’s sample PDFs. Choose a feature to see it, and a device to see it on.</p>
 <div class="device-switch" role="radiogroup" aria-label="Show screenshots for">
 <button type="button" role="radio" data-device="ipad" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/></svg>iPad</button>
 <button type="button" role="radio" data-device="iphone" aria-checked="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/></svg>iPhone</button>
@@ -364,22 +365,22 @@
 </div>
 </section>
 
-<section id="beta">
+<section id="get">
 <div class="wrap">
 <div class="band">
 <div>
-<h2>PDFQuickSearch is in beta</h2>
-<p>PDFQuickSearch 1.0 is being tested through Apple’s <strong>TestFlight</strong> app before it comes to the App Store.</p>
-<p>It only ever reads your PDFs, never changes them. To try it without your own files, tap <strong>Add Sample PDFs</strong> in the Library, or on Mac choose <strong>Index › Add Sample PDFs</strong>. Your feedback, sent straight from TestFlight with a screenshot, decides what gets fixed next.</p>
+<h2>Get PDFQuickSearch</h2>
+<p>PDFQuickSearch 1.0 is free on the App Store for iPhone and iPad, with no ads, no account and no in-app purchases. The Mac version is with App Review and is coming soon.</p>
+<p>It only ever reads your PDFs, never changes them. To try it without your own files, tap <strong>Add Sample PDFs</strong> in the Library, or on Mac choose <strong>Index › Add Sample PDFs</strong>. Questions or ideas? <a href="PDFQuickSearch-Support-Page.html">Get in touch through Support</a>.</p>
 <div class="cta" style="margin-top: 20px">
-<a class="button light" href="https://testflight.apple.com/join/XvDzruPF">Join the beta on TestFlight</a>
-<a class="button secondary" href="https://apps.apple.com/app/testflight/id899247664" style="background: transparent; color: #fff; border-color: rgba(255,255,255,.4)">Get TestFlight</a>
+<a class="store-badge" href="https://apps.apple.com/app/id6847804992"><img src="pdfquicksearch/badges/app-store-black.svg" width="150" height="50" alt="Download PDFQuickSearch on the App Store"></a>
+<a class="button secondary" href="https://testflight.apple.com/join/XvDzruPF" style="background: transparent; color: #fff; border-color: rgba(255,255,255,.4)">Try the Mac version on TestFlight</a>
 </div>
 </div>
 <ol class="steps">
-<li>Install TestFlight on your iPhone, iPad or Mac.</li>
-<li>Open the beta link on that device and tap Accept.</li>
-<li>Tap Install to add PDFQuickSearch. TestFlight lets you know when a new build is ready.</li>
+<li>On iPhone or iPad, tap the App Store badge and then Get.</li>
+<li>Open PDFQuickSearch, add a folder of PDFs, or tap Add Sample PDFs in the Library.</li>
+<li>On Mac, until the App Store version is out, install TestFlight, open the beta link and tap Install.</li>
 </ol>
 </div>
 </div>
@@ -405,7 +406,7 @@
 
 <footer>
 <div class="wrap">
-<span>© 2026 Stewart Dunn · PDFQuickSearch 1.0 beta · <a href="index.html">More apps</a></span>
+<span>© 2026 Stewart Dunn · PDFQuickSearch 1.0 · <a href="index.html">More apps</a></span>
 <span><a href="PDFQuickSearch-Support-Page.html">Support</a> · <a href="PDFQuickSearch-Privacy-Page.html">Privacy policy</a></span>
 </div>
 </footer>
