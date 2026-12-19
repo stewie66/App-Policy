@@ -50,7 +50,7 @@
     .launcher-groups { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px clamp(28px, 6vw, 72px); }
     .launcher { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px clamp(14px, 3vw, 36px); padding: 0; margin: 0; list-style: none; }
     .launcher li { flex: none; width: clamp(80px, 11vw, 112px); }
-    .launcher a { display: flex; flex-direction: column; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; white-space: nowrap; font-size: clamp(.82rem, 1.6vw, 1rem); }
+    .launcher a { display: flex; flex-direction: column; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; text-align: center; line-height: 1.25; font-size: clamp(.82rem, 1.6vw, 1rem); }
     .launcher img { width: clamp(64px, 9vw, 104px); flex: none; border-radius: 23%; box-shadow: 0 18px 34px -14px rgba(15,20,40,.55); transition: transform .25s; }
     .launcher a:hover img, .launcher a:focus-visible img { transform: translateY(-6px); }
 
@@ -140,9 +140,17 @@
       .soon-grid { grid-template-columns: minmax(0, 1fr); }
       .soon-grid .card { padding: 28px 22px; }
     }
-    @media (max-width: 480px) {
-      .launcher { column-gap: 10px; }
-      .launcher li { width: 76px; }
+    @media (max-width: 600px) {
+      /* One row of app links that scrolls sideways, so the pinned header stays short */
+      .site-header .wrap { padding-top: 10px; padding-bottom: 6px; }
+      nav { flex: 1 1 100%; min-width: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+      nav::-webkit-scrollbar { display: none; }
+      nav a { flex: none; }
+      .app { scroll-margin-top: 96px; }
+      /* Wider icon columns, with names that wrap rather than overlap */
+      .launcher { gap: 22px 8px; }
+      .launcher li { width: 84px; }
+      .launcher a { font-size: .82rem; }
       .launcher img { width: 62px; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .launcher img { transition: none; } }
@@ -173,7 +181,7 @@
             <li><a href="#fintrack"><img src="fintrack/images/icon.png" width="256" height="256" alt="">Fintrack</a></li>
             <li><a href="#zero-hour"><img src="zero-hour/images/icon.png" width="256" height="256" alt="">Zero Hour</a></li>
             <li><a href="#notesmdx"><img src="notesmdx/images/icon.png" width="256" height="256" alt="">Notes MDx</a></li>
-            <li><a href="#pdfquicksearch"><img src="pdfquicksearch/images/icon.png" width="256" height="256" alt="">PDFQuickSearch</a></li>
+            <li><a href="#pdfquicksearch"><img src="pdfquicksearch/images/icon.png" width="256" height="256" alt="">PDFQuick<wbr>Search</a></li>
             <li><a href="#threadkeeper"><img src="threadkeeper/images/icon.png" width="256" height="256" alt="">Threadkeeper</a></li>
           </ul>
         </div>
