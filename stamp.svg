@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Round stamp: made with good vibes, one prompt at a time">
+  <style>
+    .l{fill:none;stroke:#4b5b3d}.f{fill:#4b5b3d}
+    text{fill:#4b5b3d;font:700 15.500px ui-monospace,Menlo,Consolas,monospace}
+    @media (prefers-color-scheme:dark){.l{stroke:#c3d49a}.f,text{fill:#c3d49a}}
+  </style>
+  <defs><path id="a" d="M27 100a73 73 0 0 1 146 0"/><path id="b" d="M16.500 100a83.500 83.500 0 0 0 167 0"/></defs>
+  <circle class="l" cx="100" cy="100" r="96" stroke-width="4"/>
+  <circle class="l" cx="100" cy="100" r="61" stroke-width="2"/>
+  <text textLength="196" lengthAdjust="spacing"><textPath href="#a" xlink:href="#a" startOffset="50%" text-anchor="middle">MADE WITH GOOD VIBES</textPath></text>
+  <text textLength="208" lengthAdjust="spacing"><textPath href="#b" xlink:href="#b" startOffset="50%" text-anchor="middle">ONE PROMPT AT A TIME</textPath></text>
+  <path class="l" d="M66 84l22 19-22 19" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="l" d="M98 124h32" stroke-width="10" stroke-linecap="round"/>
+  <path class="f" d="M122 62q3.500 17.500 21 21q-17.500 3.500-21 21q-3.500-17.500-21-21q17.500-3.500 21-21z"/>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="36 36 128 128" width="36" height="36" role="img" aria-label="Made with good vibes, one prompt at a time">
+  <style>.l{fill:none;stroke:#4b5b3d}.f{fill:#4b5b3d}@media (prefers-color-scheme:dark){.l{stroke:#c3d49a}.f{fill:#c3d49a}}</style>
+  <circle class="l" cx="100" cy="100" r="60" stroke-width="6"/>
+  <path class="l" d="M66 84l22 19-22 19" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="l" d="M98 124h32" stroke-width="11" stroke-linecap="round"/>
+  <path class="f" d="M122 62q3.500 17.500 21 21q-17.500 3.500-21 21q-3.500-17.500-21-21q17.500-3.500 21-21z"/>
+</svg>

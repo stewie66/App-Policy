@@ -158,11 +158,19 @@
       .launcher img { width: 62px; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .launcher img { transition: none; } }
+    .hero { position: relative; }
+    .stamp { position: absolute; top: 20px; right: 24px; width: 112px; height: 112px; transform: rotate(12deg); }
+    .stamp-small { display: none; }
+    @media (max-width: 960px) {
+      .stamp { display: none; }
+      .stamp-small { display: block; position: absolute; top: 8px; right: 16px; width: 36px; height: 36px; transform: rotate(12deg); }
+    }
   </style>
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header">
+    <img class="stamp-small" src="stamp-small.svg" alt="Made with good vibes, one prompt at a time">
     <div class="wrap">
       <a class="brand" href="#content">Apps by Stewart Dunn</a>
       <nav aria-label="Apps"><a href="#agendex">Agendex</a><a href="#pdawrite">PDAWrite</a><a href="#pdasheet">PDASheet</a><a href="#pdadata">PDAData</a><a href="#fintrack">Fintrack</a><a href="#zero-hour">Zero Hour</a><a href="#notesmdx">Notes MDx</a><a href="#pdfquicksearch">PDFQuickSearch</a><a href="#threadkeeper">Threadkeeper</a><a href="#hardware-herald">Hardware Herald</a></nav>
@@ -171,6 +179,7 @@
 
   <main id="content">
     <section class="hero">
+      <img class="stamp" src="stamp.svg" alt="Made with good vibes, one prompt at a time">
       <div class="wrap">
         <h1>Apps for everyday life</h1>
         <p class="lede">A paper-style diary and a word processor, spreadsheet and card-file database inspired by Psion, plus a Markdown notes app, a spending tracker, a countdown app, full-text PDF search, an archive for your iPhone conversations and hardware notifications for your Mac, made for Apple devices.</p>
