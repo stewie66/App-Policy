@@ -1,6 +1,17 @@
 {
   "name": "app-policy",
   "compatibility_date": "2026-11-30",
-  "assets": { "directory": "." },
+  "main": "worker.js",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    // Only these downloads go through worker.js, which counts them.
+    "run_worker_first": [
+      "/threadkeeper/Threadkeeper.dmg",
+      "/hardware-herald/HardwareHerald.dmg"
+    ]
+  },
+  // No database_id: Cloudflare creates the database on the first deploy and keeps it linked.
+  "d1_databases": [{ "binding": "DB", "database_name": "app-downloads" }],
   "routes": [{ "pattern": "apps.sdmail.net", "custom_domain": true }]
 }
