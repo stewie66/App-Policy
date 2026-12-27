@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <title>PDAEmu</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <!-- Nothing here can talk to any other server, so files stay on this device. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="A Psion Series 7 emulator that works offline from your Home Screen.">
+  <!-- Not linked from anywhere yet. Remove this line when it is, so search engines can list it. -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#171717">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="PDAEmu">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main id="loading" class="page"><p class="secondary">Starting…</p></main>
+
+  <main id="install" class="page" hidden>
+    <img class="app-icon" src="icons/icon-180.png" alt="">
+    <h1>Add PDAEmu to Your Home Screen</h1>
+    <p class="secondary">It then opens full screen and works without the internet.</p>
+    <ol>
+      <li>Tap <strong>Share</strong>. If you can’t see it, tap <strong>⋯</strong> first.</li>
+      <li>Choose <strong>Add to Home Screen</strong>, which may be under <strong>View More</strong>, and leave <strong>Open as Web App</strong> on.</li>
+      <li>Tap <strong>Add</strong>, then open PDAEmu from its new icon while you’re still online.</li>
+    </ol>
+    <button id="skip-install" type="button" class="plain">Use It Here Instead</button>
+    <p class="secondary credit">A modified version of <a href="https://joehaines.com/psion" target="_blank" rel="noopener">Psion Web Emulator by Joe Haines</a></p>
+  </main>
+
+  <main id="needs-rom" class="page" hidden>
+    <img class="app-icon" src="icons/icon-180.png" alt="">
+    <h1>Add Your Series 7 ROM</h1>
+    <p class="secondary">This app needs the 16 MB ROM file from a Psion Series 7. It isn’t included because it’s copyrighted. Your copy stays on this device.</p>
+    <button id="choose-rom" type="button" class="prominent">Choose File…</button>
+    <p class="secondary offline-status" role="status"></p>
+    <p class="secondary credit">A modified version of <a href="https://joehaines.com/psion" target="_blank" rel="noopener">Psion Web Emulator by Joe Haines</a></p>
+  </main>
+
+  <main id="emulator" hidden>
+    <header>
+      <button id="escape" type="button" aria-label="Escape"></button>
+      <button id="files" type="button" aria-label="Add Files"></button>
+      <button id="keyboard-toggle" type="button" aria-label="Keyboard" aria-pressed="false"></button>
+      <button id="settings-button" type="button" aria-label="Settings"></button>
+    </header>
+    <section id="panel-area">
+      <div id="panel">
+        <div id="left-strip" class="strip"></div>
+        <canvas id="screen" width="640" height="480" role="img" aria-label="Psion screen"></canvas>
+        <div id="right-strip" class="strip"></div>
+        <p id="starting" role="status">Starting EPOC…</p>
+      </div>
+    </section>
+    <section id="keyboard-area" aria-label="Psion keyboard" hidden><div id="keyboard"></div></section>
+    <section id="extra-keys" aria-label="More Psion keys" hidden></section>
+    <!-- The first receives hardware keys without bringing up iOS's keyboard. The second brings it up. -->
+    <textarea id="typing" aria-label="Type on the Psion" tabindex="-1" inputmode="none" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"></textarea>
+    <textarea id="phone-typing" aria-label="Type on the Psion" tabindex="-1" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"></textarea>
+  </main>
+
+  <input id="rom-input" type="file" hidden>
+  <input id="files-input" type="file" multiple hidden>
+  <p id="notice" role="status" hidden></p>
+
+  <dialog id="settings" aria-labelledby="settings-title">
+    <div class="title-bar"><h2 id="settings-title" tabindex="-1" autofocus>Settings</h2><button type="button" class="done">Done</button></div>
+    <h3>Performance</h3>
+    <dl>
+      <div><dt>Speed</dt><dd id="speed">–</dd></div>
+      <div><dt>Processor Use</dt><dd id="load">–</dd></div>
+    </dl>
+    <p class="footer">100% speed matches a real Series 7. Processor use over 100% means this device can’t keep up.</p>
+    <h3>This Device</h3>
+    <dl>
+      <div><dt>Offline</dt><dd class="offline-status">–</dd></div>
+      <div><dt>Last Saved</dt><dd id="last-saved">–</dd></div>
+      <div><dt>Storage</dt><dd id="storage">–</dd></div>
+    </dl>
+    <button id="update" type="button" class="row" hidden>Update and Restart…</button>
+    <p class="footer">The Psion’s files are saved as you work and when you leave. If iOS closes the app, the Psion restarts next time, so close what you’re working on first with Ctrl+E, which saves it. Removing the app from your Home Screen deletes everything in it.</p>
+    <h3>Files</h3>
+    <button id="add-files" type="button" class="row">Add Files to Disk E…</button>
+    <p class="footer">Files you add go on the Psion’s memory card. To see it, go to the System screen and press Ctrl+Q, or tap Menu and choose Disk, then Current disk. If the card is already open, change to another disk and back to see new files.</p>
+    <h3>Psion</h3>
+    <dl><div><dt>ROM</dt><dd id="rom-version">–</dd></div></dl>
+    <button id="replace-rom" type="button" class="row">Replace ROM…</button>
+    <button id="restart" type="button" class="row">Restart Psion…</button>
+    <button id="erase" type="button" class="row destructive">Erase Psion…</button>
+    <h3>Keyboard</h3>
+    <dl>
+      <div><dt>Menu</dt><dd>Option</dd></div>
+      <div><dt>Fn</dt><dd>Command</dd></div>
+      <div><dt>Esc</dt><dd>Esc or `</dd></div>
+    </dl>
+    <p class="footer">Those are for a hardware keyboard. On iPhone, the keys its own keyboard hasn’t got are just above it. For Ctrl+E, tap Ctrl, then E.</p>
+    <h3>Acknowledgements</h3>
+    <a class="row" href="https://joehaines.com/psion" target="_blank" rel="noopener">Psion Web Emulator by Joe Haines</a>
+    <a class="row" href="https://github.com/joehaines/psionEmulators/tree/774e230e8f9e9c4cf188b164910f6bb8d54609c6" target="_blank" rel="noopener">Emulator Source Code</a>
+    <button type="button" class="row licence" data-file="psion-web-emulator.txt">Psion Web Emulator Licence</button>
+    <button type="button" class="row licence" data-file="third-party-notices.txt">Third-Party Notices</button>
+    <button type="button" class="row licence" data-file="mpl-2.0.txt">Mozilla Public License 2.0</button>
+    <button type="button" class="row licence" data-file="more-licences.txt">More Licences</button>
+    <p class="footer">The emulator is a modified version of Psion Web Emulator. This app isn’t connected with Psion.<br><br>© 2026 Stewart Dunn</p>
+  </dialog>
+
+  <dialog id="licence" aria-labelledby="licence-title">
+    <div class="title-bar"><h2 id="licence-title" tabindex="-1" autofocus></h2><button type="button" class="done">Done</button></div>
+    <pre id="licence-text"></pre>
+  </dialog>
+
+  <dialog id="alert" class="alert" role="alertdialog" aria-labelledby="alert-title" aria-describedby="alert-message">
+    <h2 id="alert-title"></h2>
+    <p id="alert-message"></p>
+    <div class="buttons"><button id="alert-cancel" type="button">Cancel</button><button id="alert-confirm" type="button">OK</button></div>
+  </dialog>
+</body>
+</html>
