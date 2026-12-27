@@ -109,6 +109,8 @@ export class TouchKeys {
   #modifiers = new Map();
   #others = new Set();
 
+  get hasModifier() { return this.#modifiers.size > 0; }
+
   isDown(key) { return this.#modifiers.has(key) || this.#others.has(key); }
 
   touch(key) {

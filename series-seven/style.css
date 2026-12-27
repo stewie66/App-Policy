@@ -70,6 +70,18 @@ header button[aria-pressed=true] { background: var(--tint); }
 .num-lock.word, .fn.word { right: auto; left: 50%; translate: -50% 0; font-size: 10px; }
 .key.down .fn { color: #fff; }
 
+/* The keys above a phone's own keyboard */
+#extra-keys { flex: none; position: relative; width: calc(100% - 8px); max-width: 560px; height: 49px; margin: 0 auto 3px; }
+#extra-keys .legend.word { font-size: 13px; }
+#extra-keys .legend:has(+ .fn) { left: 50%; top: 38%; translate: -50% -50%; }
+/* The phone's keyboard already covers the home indicator. */
+.covered #emulator { position: relative; padding-bottom: 0; }
+@media (orientation: landscape) {
+  /* There's room beside the screen, but hardly any above it. */
+  .covered header { position: absolute; top: env(safe-area-inset-top); right: env(safe-area-inset-right); z-index: 1; }
+  .covered #panel-area { margin-top: 4px; }
+}
+
 #typing { position: fixed; top: 0; left: 0; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; font-size: 16px; resize: none; pointer-events: none; }
 #notice {
   position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); translate: -50% 0; margin: 0; z-index: 1;

@@ -2,9 +2,6 @@
 import { TouchKeys } from './input.js';
 import { Key, strokeTyping } from './keys.js';
 
-const ROW_WIDTH = 13.5;
-const ROWS = 5;
-
 const named = (legend, key, name, details = {}) => ({ legend, key, name, width: 1, height: 1, ...details });
 
 /** A key for each character. A space in the other legends means that key hasn't got one. */
@@ -17,7 +14,7 @@ function characters(text, { shifted = '', numLock = '', fn = '', width = 1 } = {
 
 // Labels for what does nothing here, such as Off, are left out.
 // Enter is two rows tall, so the third row stops short of it.
-const layout = [
+export const fullKeyboard = [
   [
     named('Esc', Key.escape, 'Escape'),
     ...characters('1234567890-', { shifted: '!"£$%^&*()_', numLock: '      789÷', fn: '   €`´{}[]#' }),
@@ -49,6 +46,18 @@ const layout = [
   ],
 ];
 
+/** What a phone's own keyboard hasn't got, to go above it. */
+export const extraKeys = [[
+  named('Ctrl', Key.control, 'Control'),
+  named('Menu', Key.menu, 'Menu'),
+  named('Fn', Key.function, 'Function'),
+  named('Tab', Key.tab, 'Tab', { fn: 'Caps' }),
+  named('◀', Key.left, 'Left', { fn: 'Home' }),
+  named('▲', Key.up, 'Up', { fn: 'Pg Up' }),
+  named('▼', Key.down, 'Down', { fn: 'Pg Dn' }),
+  named('▶', Key.right, 'Right', { fn: 'End' }),
+]];
+
 const element = (tag, className, text) => {
   const result = document.createElement(tag);
   result.className = className;
@@ -65,8 +74,9 @@ function keyCap({ legend, shifted, numLock, fn }) {
   return cap;
 }
 
-/** Fills `container` with keys that call `send(key, isDown)`. Returns a function that lets go of all. */
-export function buildKeyboard(container, send) {
+/** Fills `container` with the keys in `layout`, which call `send(key, isDown)`. */
+export function buildKeyboard(container, layout, send) {
+  const rowWidth = layout[0].reduce((total, { width }) => total + width, 0);
   const keys = new TouchKeys();
   const buttons = [];
 
@@ -88,10 +98,10 @@ export function buildKeyboard(container, send) {
       button.type = 'button';
       button.tabIndex = -1;
       button.setAttribute('aria-label', name);
-      button.style.left = `${(x / ROW_WIDTH) * 100}%`;
-      button.style.top = `${(y / ROWS) * 100}%`;
-      button.style.width = `${(width / ROW_WIDTH) * 100}%`;
-      button.style.height = `${(height / ROWS) * 100}%`;
+      button.style.left = `${(x / rowWidth) * 100}%`;
+      button.style.top = `${(y / layout.length) * 100}%`;
+      button.style.width = `${(width / rowWidth) * 100}%`;
+      button.style.height = `${(height / layout.length) * 100}%`;
       button.append(keyCap(details));
       x += width;
 
@@ -118,5 +128,15 @@ export function buildKeyboard(container, send) {
       buttons.push({ button, key });
     }
   });
-  return () => apply(keys.releaseAll());
+  return {
+    releaseAll() { apply(keys.releaseAll()); },
+    get hasModifier() { return keys.hasModifier; },
+    /** Types a stroke from another keyboard with the modifiers that are down on this one. */
+    type({ key, modifier }) {
+      const isAdded = modifier !== null && !keys.isDown(modifier);
+      if (isAdded) send(modifier, true);
+      apply([...keys.touch(key), ...keys.lift(key)]);
+      if (isAdded) send(modifier, false);
+    },
+  };
 }

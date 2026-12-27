@@ -1,10 +1,10 @@
 // Keeps the whole app on this device, so it opens without the internet.
 // build.mjs fills these in: a version, and each file with a hash of what's in it.
-const VERSION = '1d030c0ef7a9';
+const VERSION = '9ca36d8295db';
 const FILES = [
   [
     "app.js",
-    "sha384-ei13TIldH5jzSC3uF4bkd4DBxnTUz4xdjEN7iwZxIy0TqulJqgpN9o36jFeE91y5"
+    "sha384-XRUnJzyvECltJFRHZS24N1s2qH82mrHiSM5Og85//Vwt386TO++T1LVffi84U1ty"
   ],
   [
     "card.js",
@@ -36,15 +36,15 @@ const FILES = [
   ],
   [
     "./",
-    "sha384-t4vsZdg4N9tcvPjQBKRucrK9Rzgn8m1tZdq6TJVqaAB2q5AqdM4T+8LcP7XPodNR"
+    "sha384-iRLlmU5qJxW0+6zqDZZmRmvO+9OcOMVBjgGDsRfCrB6T2ATaXSo/oG4l6Pq3LPuN"
   ],
   [
     "input.js",
-    "sha384-4wzs8PK2kTqa+HdRcd2IyMh3KnalQJgBFFIKbQndDG8LHLIkRbsh9i7qLuEcUoxR"
+    "sha384-FjKRl+Sf+TUlshzFJ06+BSTnxZTE6VoBdeF0Zo5HPcvvbKb5SxJIHgzqfHrr6Ptj"
   ],
   [
     "keyboard.js",
-    "sha384-0qlyc4mzxjHYMpHW17AoHpIFsqteayu+nKeKjm0qs/DnJPauEkqg6mMumkmBxXMU"
+    "sha384-UYMLNCitmKU7zAvUu2jcpa/RHJl6mHCxDNU9ugTp4Xy7Yn1uj0xAo+9PSn8BCd98"
   ],
   [
     "keys.js",
@@ -84,7 +84,7 @@ const FILES = [
   ],
   [
     "style.css",
-    "sha384-2VcA1uo1X4nK+WxwroVg/eDets926SBArP07aUbucUie4n68N3IAXxHMTzDsQHps"
+    "sha384-O8DW2XtBDVI7Sdg2PPlyiuqywnsXfsd+woEw3GQ0JvC3GTo25nqxlwcsRr5kSmPZ"
   ],
   [
     "worker.js",

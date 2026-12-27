@@ -1,7 +1,7 @@
 // The page: shows the Psion that worker.js runs, and passes on touches and typing.
 import { icon } from './icons.js';
-import { buildKeyboard } from './keyboard.js';
-import { hardwareKey, Key, stroke, strokeTyping } from './keys.js';
+import { buildKeyboard, extraKeys, fullKeyboard } from './keyboard.js';
+import { hardwareKey, isModifier, Key, stroke, strokeTyping } from './keys.js';
 
 const $ = (id) => document.getElementById(id);
 const SCREEN_WIDTH = 640;
@@ -157,6 +157,17 @@ for (const [id, icons] of Object.entries(strips)) {
 
 // Typing on a hardware keyboard
 
+const sendKey = (key, isDown) => send('key', { key, isDown });
+const psionKeyboard = buildKeyboard($('keyboard'), fullKeyboard, sendKey);
+/** Ctrl, Menu and so on, above the phone's own keyboard. */
+const phoneExtras = buildKeyboard($('extra-keys'), extraKeys, sendKey);
+
+/** Types a stroke, with Ctrl or Fn if that was tapped above the phone's keyboard. */
+function typeStroke(typed) {
+  if (phoneExtras.hasModifier) phoneExtras.type(typed);
+  else send('type', { stroke: typed });
+}
+
 const heldKeys = new Map();
 const isTypingToPsion = () => !$('emulator').hidden && !document.querySelector('dialog[open]');
 
@@ -168,8 +179,8 @@ addEventListener('keydown', (event) => {
   if (!input) return;
   event.preventDefault();
   if (event.repeat) return;
-  if (input.type) {
-    send('type', { stroke: input.type });
+  if (input.type || (phoneExtras.hasModifier && !isModifier(input.hold))) {
+    typeStroke(input.type ?? stroke(input.hold));
   } else if (event.metaKey && input.hold !== Key.function) {
     // Browsers don't say when a key comes up while Command is held.
     send('key', { key: input.hold, isDown: true });
@@ -197,11 +208,11 @@ const resetTyping = () => {
 const typeText = (text) => {
   for (const character of text) {
     const found = strokeTyping(character);
-    if (found) send('type', { stroke: found });
+    if (found) typeStroke(found);
   }
 };
 typing.addEventListener('beforeinput', (event) => {
-  if (event.inputType.startsWith('delete')) send('type', { stroke: stroke(Key.backspace) });
+  if (event.inputType.startsWith('delete')) typeStroke(stroke(Key.backspace));
   else if (event.inputType === 'insertLineBreak' || event.inputType === 'insertParagraph') typeText('\n');
   else if (event.inputType !== 'insertCompositionText') {
     typeText(event.data ?? event.dataTransfer?.getData('text/plain') ?? '');
@@ -216,21 +227,31 @@ typing.addEventListener('blur', () => {
   if (typing.inputMode === 'none') return;
   typing.inputMode = 'none';
   showsKeyboard = false;
-  $('keyboard-toggle').setAttribute('aria-pressed', false);
+  releaseKeyboard();
+  updateKeyboard();
 });
 
 // The keyboard button: the Psion's keyboard where there's room, or else the phone's own
 
-const releaseKeyboard = buildKeyboard($('keyboard'), (key, isDown) => send('key', { key, isDown }));
 const hasRoomForKeyboard = () => Math.min(innerWidth, screen.height, screen.width) >= 600;
 let showsKeyboard = false;
+
+function releaseKeyboard() {
+  psionKeyboard.releaseAll();
+  phoneExtras.releaseAll();
+}
+
+function updateKeyboard() {
+  $('keyboard-area').hidden = !showsKeyboard || !hasRoomForKeyboard();
+  $('extra-keys').hidden = !showsKeyboard || hasRoomForKeyboard();
+  $('keyboard-toggle').setAttribute('aria-pressed', showsKeyboard);
+}
 
 function showKeyboard(shows) {
   showsKeyboard = shows;
   releaseKeyboard();
+  updateKeyboard();
   const isPsions = hasRoomForKeyboard();
-  $('keyboard-area').hidden = !shows || !isPsions;
-  $('keyboard-toggle').setAttribute('aria-pressed', shows);
   if (isPsions) localStorage.setItem('showsKeyboard', shows);
   focusTyping(shows && !isPsions);
 }
@@ -264,14 +285,13 @@ $('keyboard-toggle').onclick = () => showKeyboard(!showsKeyboard);
 function fitVisibleArea() {
   const viewport = window.visualViewport;
   const isCovered = viewport && innerHeight - viewport.height > 100;
+  document.body.classList.toggle('covered', Boolean(isCovered));
   if (isCovered) document.body.style.setProperty('--visible-height', `${viewport.height}px`);
   else document.body.style.removeProperty('--visible-height');
   scrollTo(0, 0);
 }
 window.visualViewport?.addEventListener('resize', fitVisibleArea);
-addEventListener('resize', () => {
-  $('keyboard-area').hidden = !showsKeyboard || !hasRoomForKeyboard();
-});
+addEventListener('resize', updateKeyboard);
 
 function releaseEverything() {
   heldKeys.clear();
