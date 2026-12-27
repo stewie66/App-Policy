@@ -64,6 +64,8 @@ export class PenQueue {
   #changedAt = -1000;
   #movedAt = -1000;
 
+  get isEmpty() { return this.#samples.length === 0; }
+
   move(x, y) {
     const sample = { x, y, isDown: true };
     // Keep the point where the pen went down; later points only matter if they're the latest.

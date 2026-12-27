@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
   <!-- Nothing here can talk to any other server, so files stay on this device. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
-  <meta name="description" content="A Psion Series 7 emulator that works offline from your Home Screen.">
+  <meta name="description" content="An emulator of the Psion Series 7, netBook and Series 5mx that works offline from your Home Screen.">
   <!-- Not linked from anywhere yet. Remove this line when it is, so search engines can list it. -->
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#171717">
@@ -37,8 +37,8 @@
 
   <main id="needs-rom" class="page" hidden>
     <img class="app-icon" src="icons/icon-180.png" alt="">
-    <h1>Add Your Series 7 ROM</h1>
-    <p class="secondary">This app needs the 16 MB ROM file from a Psion Series 7. It isn’t included because it’s copyrighted. Your copy stays on this device.</p>
+    <h1>Add Your Psion ROM</h1>
+    <p class="secondary">This app needs the ROM file from a Psion Series 7 or Series 5mx, or the OS.IMG file from a netBook. It isn’t included because it’s copyrighted. Your copy stays on this device.</p>
     <button id="choose-rom" type="button" class="prominent">Choose File…</button>
     <p class="secondary offline-status" role="status"></p>
     <p class="secondary credit">A modified version of <a href="https://joehaines.com/psion" target="_blank" rel="noopener">Psion Web Emulator by Joe Haines</a></p>
@@ -46,19 +46,46 @@
 
   <main id="emulator" hidden>
     <header>
-      <button id="escape" type="button" aria-label="Escape"></button>
-      <button id="files" type="button" aria-label="Add Files"></button>
       <button id="keyboard-toggle" type="button" aria-label="Keyboard" aria-pressed="false"></button>
+      <button id="escape" type="button" aria-label="Escape"></button>
+      <button id="paste" type="button" aria-label="Paste"></button>
+      <button id="files" type="button" aria-label="Add Files"></button>
+      <button id="psiwin-toggle" type="button" aria-label="PsiWin" aria-pressed="false"></button>
       <button id="settings-button" type="button" aria-label="Settings"></button>
     </header>
+    <div id="workspace">
     <section id="panel-area">
       <div id="panel">
         <div id="left-strip" class="strip"></div>
         <canvas id="screen" width="640" height="480" role="img" aria-label="Psion screen"></canvas>
         <div id="right-strip" class="strip"></div>
+        <div id="bottom-strip" class="strip" hidden></div>
         <p id="starting" role="status">Starting EPOC…</p>
       </div>
     </section>
+    <section id="psiwin" aria-label="PsiWin" hidden>
+      <label class="row">
+        <span class="stacked"><strong>PsiWin Link</strong><span id="psiwin-status" role="status">Off</span></span>
+        <input id="psiwin-switch" type="checkbox" role="switch">
+      </label>
+      <button id="psiwin-retry" type="button" class="row" hidden>Try Again</button>
+      <p id="psiwin-hint" class="footer"></p>
+      <div id="psiwin-connected" hidden>
+        <div id="psiwin-transfer" class="row" hidden>
+          <span class="stacked"><span id="transfer-name"></span><progress id="transfer-progress" aria-label="Progress"></progress></span>
+          <button id="transfer-cancel" type="button" class="small">Cancel</button>
+        </div>
+        <div id="psiwin-installation" class="row" hidden>
+          <span class="stacked"><strong id="installation-name"></strong><span id="installation-status" role="status"></span></span>
+          <button id="installation-hide" type="button" class="small">Hide</button>
+        </div>
+        <button id="psiwin-copy" type="button" class="row">Copy to Psion…</button>
+        <button id="psiwin-install" type="button" class="row">Install App…</button>
+        <div class="folder-bar"><select id="psiwin-folder" aria-label="Folder"></select><span id="psiwin-count" class="secondary"></span></div>
+        <ul id="psiwin-files"></ul>
+      </div>
+    </section>
+    </div>
     <section id="keyboard-area" aria-label="Psion keyboard" hidden><div id="keyboard"></div></section>
     <section id="extra-keys" aria-label="More Psion keys" hidden></section>
     <!-- The first receives hardware keys without bringing up iOS's keyboard. The second brings it up. -->
@@ -68,16 +95,25 @@
 
   <input id="rom-input" type="file" hidden>
   <input id="files-input" type="file" multiple hidden>
+  <input id="psiwin-copy-input" type="file" hidden>
+  <input id="psiwin-install-input" type="file" hidden>
   <p id="notice" role="status" hidden></p>
 
   <dialog id="settings" aria-labelledby="settings-title">
     <div class="title-bar"><h2 id="settings-title" tabindex="-1" autofocus>Settings</h2><button type="button" class="done">Done</button></div>
+    <h3>Machine</h3>
+    <div id="machines"></div>
+    <button id="replace-rom" type="button" class="row">Add or Replace ROM…</button>
+    <p class="footer">With their ROMs, this app can be a Series 7, a netBook and a Series 5mx. Each has its own memory and files, and carries on where it was when you go back to it.</p>
     <h3>Performance</h3>
     <dl>
       <div><dt>Speed</dt><dd id="speed">–</dd></div>
       <div><dt>Processor Use</dt><dd id="load">–</dd></div>
     </dl>
-    <p class="footer">100% speed matches a real Series 7. Processor use over 100% means this device can’t keep up.</p>
+    <p class="footer">100% speed matches a real <span class="machine-name">Series 7</span>. Processor use over 100% means this device can’t keep up.</p>
+    <h3>Sound</h3>
+    <label class="row">Play Sound<input id="plays-sound" type="checkbox" role="switch"></label>
+    <label class="row">Key and Pen Clicks<input id="plays-clicks" type="checkbox" role="switch"></label>
     <h3>This Device</h3>
     <dl>
       <div><dt>Offline</dt><dd class="offline-status">–</dd></div>
@@ -85,13 +121,12 @@
       <div><dt>Storage</dt><dd id="storage">–</dd></div>
     </dl>
     <button id="update" type="button" class="row" hidden>Update and Restart…</button>
-    <p class="footer">The Psion’s files are saved as you work and when you leave. If iOS closes the app, the Psion restarts next time, so close what you’re working on first with Ctrl+E, which saves it. Removing the app from your Home Screen deletes everything in it.</p>
+    <p class="footer">The Psion is saved as you work and when you leave, and carries on where it was next time, even if iOS closed the app. Now and then an update can restart it, which keeps your files but not unsaved changes, so it’s still worth saving with Ctrl+S. Removing the app from your Home Screen deletes everything in it.</p>
     <h3>Files</h3>
-    <button id="add-files" type="button" class="row">Add Files to Disk E…</button>
-    <p class="footer">Files you add go on the Psion’s memory card. To see it, go to the System screen and press Ctrl+Q, or tap Menu and choose Disk, then Current disk. If the card is already open, change to another disk and back to see new files.</p>
-    <h3>Psion</h3>
+    <button id="add-files" type="button" class="row">Add Files to Disk <span class="card-disk">E</span>…</button>
+    <p class="footer">Files you add go on the Psion’s memory card. To see it, go to the System screen and press Ctrl+Q, or tap Menu and choose Disk, then Current disk. If the card is already open, change to another disk and back to see new files. To copy files back to this device, use PsiWin.</p>
+    <h3 class="machine-name">Series 7</h3>
     <dl><div><dt>ROM</dt><dd id="rom-version">–</dd></div></dl>
-    <button id="replace-rom" type="button" class="row">Replace ROM…</button>
     <button id="restart" type="button" class="row">Restart Psion…</button>
     <button id="erase" type="button" class="row destructive">Erase Psion…</button>
     <h3>Keyboard</h3>
@@ -101,14 +136,33 @@
       <div><dt>Esc</dt><dd>Esc or `</dd></div>
     </dl>
     <p class="footer">Those are for a hardware keyboard. On iPhone, the keys its own keyboard hasn’t got are just above it. For Ctrl+E, tap Ctrl, then E.</p>
+    <h3>About</h3>
+    <dl><div><dt>Version</dt><dd>1.0 (2)</dd></div></dl>
     <h3>Acknowledgements</h3>
     <a class="row" href="https://joehaines.com/psion" target="_blank" rel="noopener">Psion Web Emulator by Joe Haines</a>
     <a class="row" href="https://github.com/joehaines/psionEmulators/tree/774e230e8f9e9c4cf188b164910f6bb8d54609c6" target="_blank" rel="noopener">Emulator Source Code</a>
+    <a class="row" href="source/" target="_blank" rel="noopener">Changed Source Files</a>
     <button type="button" class="row licence" data-file="psion-web-emulator.txt">Psion Web Emulator Licence</button>
     <button type="button" class="row licence" data-file="third-party-notices.txt">Third-Party Notices</button>
     <button type="button" class="row licence" data-file="mpl-2.0.txt">Mozilla Public License 2.0</button>
     <button type="button" class="row licence" data-file="more-licences.txt">More Licences</button>
     <p class="footer">The emulator is a modified version of Psion Web Emulator. This app isn’t connected with Psion.<br><br>© 2026 Stewart Dunn</p>
+  </dialog>
+
+  <dialog id="copy" aria-labelledby="copy-title">
+    <form id="copy-form">
+      <div class="title-bar"><button type="button" class="done plain-done">Cancel</button><h2 id="copy-title" tabindex="-1" autofocus>Copy to Psion</h2><button type="submit" class="tinted">Copy</button></div>
+      <dl><div><dt>From</dt><dd id="copy-from"></dd></div></dl>
+      <label class="row">Name<input id="copy-name" type="text" required autocomplete="off" autocorrect="off" spellcheck="false"></label>
+      <label class="row">Copy To<select id="copy-to"></select></label>
+      <label id="copy-opens-row" class="row">Open on the Psion<input id="copy-opens" type="checkbox" role="switch"></label>
+      <p id="copy-hint" class="footer"></p>
+    </form>
+  </dialog>
+
+  <dialog id="file-actions" aria-labelledby="file-title">
+    <div class="title-bar"><div><h2 id="file-title" tabindex="-1" autofocus></h2><p id="file-details" class="secondary"></p></div><button type="button" class="done">Done</button></div>
+    <div id="file-list-actions"></div>
   </dialog>
 
   <dialog id="licence" aria-labelledby="licence-title">

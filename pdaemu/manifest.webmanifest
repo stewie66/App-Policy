@@ -1,7 +1,7 @@
 {
   "name": "PDAEmu",
   "short_name": "PDAEmu",
-  "description": "A Psion Series 7 emulator that works offline.",
+  "description": "An emulator of the Psion Series 7, netBook and Series 5mx that works offline.",
   "id": "./",
   "start_url": "./",
   "scope": "./",

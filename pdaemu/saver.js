@@ -5,14 +5,14 @@ import * as storage from './storage.js';
 let last = Promise.resolve();
 self.onmessage = ({ data }) => { last = last.then(() => save(data)); };
 
-async function save({ id, items }) {
+/** `bytes` are compressed, and saved together with `values`. */
+async function save({ id, bytes, values }) {
   try {
     const compressed = await Promise.all(
-      Object.entries(items).map(async ([key, bytes]) => [key, await storage.compress(bytes)]));
-    await storage.save(Object.fromEntries(compressed));
+      Object.entries(bytes).map(async ([key, item]) => [key, await storage.compress(item)]));
+    await storage.save({ ...Object.fromEntries(compressed), ...values });
     self.postMessage({ id });
   } catch (error) {
     self.postMessage({ id, problem: error?.message ?? String(error) });
   }
-
 }

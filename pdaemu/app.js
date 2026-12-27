@@ -1,11 +1,14 @@
 // The page: shows the Psion that worker.js runs, and passes on touches and typing.
+import { prepareAudio, setPlaysSound, setRecording, setSoundNeeded } from './audio.js';
 import { icon } from './icons.js';
-import { buildKeyboard, extraKeys, fullKeyboard } from './keyboard.js';
-import { hardwareKey, isModifier, Key, stroke, strokeTyping } from './keys.js';
+import { buildKeyboard, extraKeysOf, keysOf } from './keyboard.js';
+import { hardwareKey, isModifier, Key, stroke, strokesTyping, strokeTyping } from './keys.js';
+import { LARGEST_ROM, models, NOT_A_ROM } from './models.js';
+import { createPsiWin } from './psiwin.js';
 
 const $ = (id) => document.getElementById(id);
-const SCREEN_WIDTH = 640;
-const SCREEN_HEIGHT = 480;
+/** The Psion that's running, or the last one that was. */
+let model = models[localStorage.getItem('machine')] ?? models.series7;
 const CARD_BYTES = 32 * 1024 * 1024;
 
 const worker = new Worker('worker.js', { type: 'module' });
@@ -18,11 +21,21 @@ function showPage(id) {
 }
 
 let noticeTimer;
-function notify(text) {
+/** What to go back to after a notice, while something takes a while. */
+let lastingNotice = '';
+function showNotice(text) {
   $('notice').textContent = text;
-  $('notice').hidden = false;
+  $('notice').hidden = !text;
+}
+function notify(text) {
+  showNotice(text);
   clearTimeout(noticeTimer);
-  noticeTimer = setTimeout(() => { $('notice').hidden = true; }, 4000);
+  noticeTimer = setTimeout(() => showNotice(lastingNotice), 4000);
+}
+function notifyUntilDone(text) {
+  lastingNotice = text;
+  clearTimeout(noticeTimer);
+  showNotice(text);
 }
 
 let answer = null;
@@ -56,17 +69,27 @@ const context = canvas.getContext('2d', { alpha: false });
 
 const events = {
   needsROM() { showPage('needs-rom'); },
-  started({ version }) {
+  started({ model: id, version, available }) {
+    model = models[id];
+    localStorage.setItem('machine', id);
     showPage('emulator');
+    showModel(available);
     $('rom-version').textContent = version ?? 'Not recognised';
+    for (const id of ['speed', 'load', 'last-saved']) $(id).textContent = '–';
     $('starting').hidden = false;
-    context.fillRect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT);
+    setBusy(false);
+    notifyUntilDone('Starting EPOC…');
+    context.fillRect(0, 0, canvas.width, canvas.height);
     navigator.storage?.persist?.().then(showStorage, () => {});
+    psiWin.start(model);
   },
+  ready() { notifyUntilDone(''); },
   screen({ buffer }) {
-    $('starting').hidden = true;
-    context.putImageData(
-      new ImageData(new Uint8ClampedArray(buffer), SCREEN_WIDTH, SCREEN_HEIGHT), 0, 0);
+    if (buffer.byteLength === canvas.width * canvas.height * 4) {
+      $('starting').hidden = true;
+      context.putImageData(
+        new ImageData(new Uint8ClampedArray(buffer), canvas.width, canvas.height), 0, 0);
+    }
     send('buffer', { buffer }, [buffer]);
   },
   performance({ speed, load }) {
@@ -77,6 +100,10 @@ const events = {
   saved() {
     $('last-saved').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   },
+  sound({ isOn }) { setSoundNeeded(isOn); },
+  recording({ isOn }) { setRecording(isOn); },
+  linkAnswer(answer) { psiWin.answer(answer); },
+  linkProgress({ progress }) { psiWin.showProgress(progress); },
   files({ added, withoutRoom, isUnreadable }) {
     if (isUnreadable) {
       ask('Couldn’t Add the Files', 'The Psion’s memory card can’t be read. EPOC may be formatting it.');
@@ -84,11 +111,15 @@ const events = {
       ask('Not Enough Room', `The Psion’s memory card holds 32 MB. These files aren’t on it: ${withoutRoom.join(', ')}`);
     }
     if (added.length > 0) {
-      notify(added.length === 1 ? `“${added[0]}” is on disk E.` : `${added.length} files are on disk E.`);
+      notify(added.length === 1 ? `“${added[0]}” is on disk ${model.cardDisk}.` : `${added.length} files are on disk ${model.cardDisk}.`);
     }
   },
-  problem({ message }) { ask('Something Went Wrong', message); },
+  problem({ message }) {
+    setBusy(false);
+    ask('Something Went Wrong', message);
+  },
   async failed({ message }) {
+    setBusy(false);
     if (!$('needs-rom').hidden) return ask('Something Went Wrong', message);
     await ask('The Psion Couldn’t Start', message);
     showPage('needs-rom');
@@ -98,6 +129,7 @@ const events = {
     location.reload();
   },
 };
+const psiWin = createPsiWin({ send, ask, notify });
 worker.onmessage = ({ data }) => events[data.type](data);
 worker.onerror = () => {
   $('loading').firstElementChild.textContent =
@@ -109,8 +141,8 @@ function movePen(event) {
   const bounds = canvas.getBoundingClientRect();
   const clamp = (value, limit) => Math.min(Math.max(Math.floor(value), 0), limit - 1);
   send('pen', {
-    x: clamp(((event.clientX - bounds.left) / bounds.width) * SCREEN_WIDTH, SCREEN_WIDTH),
-    y: clamp(((event.clientY - bounds.top) / bounds.height) * SCREEN_HEIGHT, SCREEN_HEIGHT),
+    x: clamp(((event.clientX - bounds.left) / bounds.width) * canvas.width, canvas.width),
+    y: clamp(((event.clientY - bounds.top) / bounds.height) * canvas.height, canvas.height),
   });
 }
 canvas.addEventListener('pointerdown', (event) => {
@@ -128,44 +160,76 @@ for (const type of ['pointerup', 'pointercancel']) {
   });
 }
 
-/** The icons printed either side of the screen, which are part of its touch panel. */
-const strips = {
-  'left-strip': [
-    ['menu', 'Menu', 30], ['clipboard', 'Clipboard', 90], ['zoomIn', 'Zoom In', 150],
-    ['zoomOut', 'Zoom Out', 210], ['system', 'System', 450],
-  ],
-  'right-strip': [
-    ['email', 'Email', 30], ['web', 'Web', 90], ['sheet', 'Sheet', 150], ['contacts', 'Contacts', 210],
-    ['agenda', 'Agenda', 270], ['time', 'Time', 330], ['jotter', 'Jotter', 390], ['extras', 'Extras', 450],
-  ],
-};
-for (const [id, icons] of Object.entries(strips)) {
-  for (const [name, title, y] of icons) {
-    const button = document.createElement('button');
-    const label = document.createElement('span');
-    label.textContent = title;
-    button.type = 'button';
-    button.setAttribute('aria-label', title);
-    button.append(icon(name), label);
-    button.onclick = () => {
-      send('pen', { x: id === 'left-strip' ? -35 : 675, y });
-      send('liftPen');
-    };
-    $(id).append(button);
+/** Lays out the page for the machine: its screen, the icons printed around it, and its keyboard. */
+function showModel(available) {
+  const { icons, screenWidth, screenHeight, sideStripWidth, bottomStripHeight } = model;
+  canvas.width = screenWidth;
+  canvas.height = screenHeight;
+  const sides = icons.right.length > 0 ? 2 : 1;
+  const width = screenWidth + sides * sideStripWidth;
+  const height = screenHeight + bottomStripHeight;
+  $('workspace').style.setProperty('--panel-width', width);
+  $('workspace').style.setProperty('--panel-height', height);
+  const track = (size) => `minmax(0, ${size}fr)`;
+  $('panel').style.gridTemplateColumns =
+    [sideStripWidth, screenWidth, ...(sides === 2 ? [sideStripWidth] : [])].map(track).join(' ');
+  $('panel').style.gridTemplateRows =
+    [screenHeight, ...(bottomStripHeight ? [bottomStripHeight] : [])].map(track).join(' ');
+  for (const [side, strip] of Object.entries(icons)) {
+    $(`${side}-strip`).hidden = strip.length === 0;
+    $(`${side}-strip`).replaceChildren(...strip.map(([name, title, x, y]) => {
+      const button = document.createElement('button');
+      const label = document.createElement('span');
+      label.textContent = title;
+      button.type = 'button';
+      button.setAttribute('aria-label', title);
+      button.append(icon(name), label);
+      button.onclick = () => {
+        send('pen', { x, y });
+        send('liftPen');
+      };
+      return button;
+    }));
   }
+  psionKeyboard = buildKeyboard($('keyboard'), keysOf(model.id), sendKey);
+  phoneExtras = buildKeyboard($('extra-keys'), extraKeysOf(model.id), sendKey);
+
+  for (const name of document.querySelectorAll('.machine-name')) name.textContent = model.name;
+  for (const disk of document.querySelectorAll('.card-disk')) disk.textContent = model.cardDisk;
+  $('machines').replaceChildren(...available.map((id) => {
+    const label = document.createElement('label');
+    label.className = 'row choice';
+    const choice = document.createElement('input');
+    choice.type = 'radio';
+    choice.name = 'machine';
+    choice.checked = id === model.id;
+    choice.onchange = () => {
+      $('settings').close();
+      setBusy(true, `Changing to ${models[id].name}…`);
+      send('change', { model: id });
+    };
+    label.append(models[id].name, choice);
+    return label;
+  }));
+}
+
+/** While one Psion takes another's place. */
+function setBusy(isBusy, text) {
+  $('machines').inert = isBusy;
+  if (isBusy) notifyUntilDone(text); else notifyUntilDone('');
 }
 
 // Typing on a hardware keyboard
 
 const sendKey = (key, isDown) => send('key', { key, isDown });
-const psionKeyboard = buildKeyboard($('keyboard'), fullKeyboard, sendKey);
-/** Ctrl, Menu and so on, above the phone's own keyboard. */
-const phoneExtras = buildKeyboard($('extra-keys'), extraKeys, sendKey);
+let psionKeyboard = buildKeyboard($('keyboard'), keysOf(model.id), sendKey);
+/** Shift, Ctrl and so on, above the phone's own keyboard. */
+let phoneExtras = buildKeyboard($('extra-keys'), extraKeysOf(model.id), sendKey);
 
 /** Types a stroke, with Ctrl or Fn if that was tapped above the phone's keyboard. */
 function typeStroke(typed) {
   if (phoneExtras.hasModifier) phoneExtras.type(typed);
-  else send('type', { stroke: typed });
+  else send('type', { strokes: [typed] });
 }
 
 const heldKeys = new Map();
@@ -175,7 +239,7 @@ addEventListener('keydown', (event) => {
   if (!isTypingToPsion() || event.isComposing) return;
   // The phone's own keyboard doesn't say which key it is, and arrives as text below.
   if (event.key === 'Unidentified' || event.key === 'Process') return;
-  const input = hardwareKey(event, [...heldKeys.values()].includes(Key.shift));
+  const input = hardwareKey(event, [...heldKeys.values()].includes(Key.shift), model.id);
   if (!input) return;
   event.preventDefault();
   if (event.repeat) return;
@@ -210,11 +274,27 @@ const resetTyping = (box) => {
 };
 const typeText = (text) => {
   for (const character of text) {
-    const found = strokeTyping(character);
+    const found = strokeTyping(character, model.id);
     if (found) typeStroke(found);
   }
 };
+/**
+ * Types text copied on this device, which works even where EPOC has no Paste, as in its password
+ * boxes. Nothing is typed if some of it can't be, as the rest of a password would be no use.
+ */
+function paste(text) {
+  const { strokes, missing } = strokesTyping(text, model.id);
+  if (missing.length > 0) {
+    ask('Something Went Wrong', `Nothing was pasted, because the Psion’s keyboard can’t type these characters: ${missing.join(', ')}`);
+  } else if (strokes.length > 0) {
+    send('type', { strokes });
+  }
+}
 for (const box of [typing, phoneTyping]) {
+  box.addEventListener('paste', (event) => {
+    event.preventDefault();
+    paste(event.clipboardData.getData('text/plain'));
+  });
   box.addEventListener('beforeinput', (event) => {
     if (event.inputType.startsWith('delete')) typeStroke(stroke(Key.backspace));
     else if (event.inputType === 'insertLineBreak' || event.inputType === 'insertParagraph') typeText('\n');
@@ -239,6 +319,7 @@ phoneTyping.addEventListener('blur', () => {
 // Not from `screen`: on an unfolded iPhone Duo that's still the size of its outer display.
 const hasRoomForKeyboard = () => innerWidth >= 600 && innerHeight >= 500;
 let showsKeyboard = false;
+let showsPsiWin = false;
 
 function releaseKeyboard() {
   psionKeyboard.releaseAll();
@@ -246,6 +327,9 @@ function releaseKeyboard() {
 }
 
 function updateKeyboard() {
+  $('psiwin').hidden = !showsPsiWin;
+  document.body.classList.toggle('psiwin', showsPsiWin);
+  $('psiwin-toggle').setAttribute('aria-pressed', showsPsiWin);
   $('keyboard-area').hidden = !showsKeyboard || !hasRoomForKeyboard();
   $('extra-keys').hidden = !showsKeyboard || hasRoomForKeyboard();
   $('keyboard-toggle').setAttribute('aria-pressed', showsKeyboard);
@@ -253,11 +337,21 @@ function updateKeyboard() {
 
 function showKeyboard(shows) {
   showsKeyboard = shows;
+  // There's room for one of them beside the Psion's screen.
+  if (shows && showsPsiWin) showPsiWin(false);
   releaseKeyboard();
   updateKeyboard();
   const isPsions = hasRoomForKeyboard();
   if (isPsions) localStorage.setItem('showsKeyboard', shows);
   focusTyping(shows && !isPsions);
+}
+
+function showPsiWin(shows) {
+  showsPsiWin = shows;
+  localStorage.setItem('showsPsiWin', shows);
+  if (shows && showsKeyboard) showKeyboard(false);
+  updateKeyboard();
+  psiWin.setShown(shows);
 }
 
 /**
@@ -269,16 +363,21 @@ function focusTyping(showsPhoneKeyboard) {
 }
 /** iPadOS ignores focus that isn't from a tap, though the page can't tell, and may drop it later. */
 let isFocusFromTap = false;
-document.addEventListener('click', () => {
+document.addEventListener('click', (event) => {
   if (!isTypingToPsion() || document.activeElement === phoneTyping) return;
+  if (event.target.closest('#psiwin')) return;
   if (isFocusFromTap && document.activeElement === typing) return;
   typing.blur();
   focusTyping(false);
   isFocusFromTap = true;
 });
 // Taking focus from the typing box would close the phone's keyboard.
-$('emulator').addEventListener('mousedown', (event) => event.preventDefault());
+$('emulator').addEventListener('mousedown', (event) => {
+  // PsiWin's menu and switch need it to open.
+  if (!event.target.closest('#psiwin')) event.preventDefault();
+});
 $('keyboard-toggle').onclick = () => showKeyboard(!showsKeyboard);
+$('psiwin-toggle').onclick = () => showPsiWin(!showsPsiWin);
 
 function fitVisibleArea() {
   const viewport = window.visualViewport;
@@ -321,8 +420,8 @@ async function chosenFiles(input) {
 $('rom-input').onchange = async ({ target }) => {
   const [file] = await chosenFiles(target);
   if (!file) return;
-  if (file.size !== 16 * 1024 * 1024) {
-    ask('Something Went Wrong', 'This isn’t a Series 7 ROM. Choose a 16 MB Series 7 ROM file.');
+  if (file.size > LARGEST_ROM) {
+    ask('Something Went Wrong', NOT_A_ROM);
     return;
   }
   try {
@@ -346,7 +445,7 @@ $('files-input').onchange = async ({ target }) => {
     return;
   }
   if (files.length > 0) {
-    notify('Copying to disk E…');
+    notify(`Copying to disk ${model.cardDisk}…`);
     send('addFiles', { files }, files.map((file) => file.data));
   }
   if (tooBig.length > 0) events.files({ added: [], withoutRoom: tooBig });
@@ -354,9 +453,23 @@ $('files-input').onchange = async ({ target }) => {
 
 // Buttons
 
-const symbols = { escape: 'escape', files: 'files', 'keyboard-toggle': 'keyboard', 'settings-button': 'settings' };
+const symbols = {
+  escape: 'escape', paste: 'paste', files: 'files', 'psiwin-toggle': 'psiwin', 'keyboard-toggle': 'keyboard',
+  'settings-button': 'settings',
+};
 for (const [id, name] of Object.entries(symbols)) $(id).append(icon(name));
-$('escape').onclick = () => send('type', { stroke: stroke(Key.escape) });
+$('escape').onclick = () => send('type', { strokes: [stroke(Key.escape)] });
+$('paste').onclick = async () => {
+  let text;
+  try {
+    text = await navigator.clipboard.readText();
+  } catch {
+    // The user didn't agree, or the browser doesn't allow it.
+    notify('Nothing was pasted.');
+    return;
+  }
+  if (text) paste(text); else notify('There’s no text to paste.');
+};
 $('files').onclick = () => $('files-input').click();
 $('add-files').onclick = () => {
   $('settings').close();
@@ -396,6 +509,28 @@ for (const button of document.querySelectorAll('.licence')) {
   };
 }
 
+// Sound
+
+const playsSound = $('plays-sound');
+const playsClicks = $('plays-clicks');
+playsSound.checked = localStorage.getItem('playsSound') !== 'false';
+playsClicks.checked = localStorage.getItem('playsClicks') === 'true';
+function updateSound() {
+  localStorage.setItem('playsSound', playsSound.checked);
+  localStorage.setItem('playsClicks', playsClicks.checked);
+  playsClicks.disabled = !playsSound.checked;
+  setPlaysSound(playsSound.checked);
+  send('clicks', { isOn: playsSound.checked && playsClicks.checked });
+}
+playsSound.onchange = updateSound;
+playsClicks.onchange = updateSound;
+prepareAudio({
+  connect: (port) => send('speaker', { port }, [port]),
+  onNoMicrophone: () => ask('Microphone Not Available',
+    'The Psion is recording silence. To record sound, let this app use the microphone.'),
+});
+updateSound();
+
 async function showStorage() {
   const isKept = await navigator.storage?.persisted?.();
   $('storage').textContent = isKept ? 'Protected' : 'iOS may clear it if space runs out';
@@ -431,7 +566,7 @@ async function prepareOffline() {
     // Safari's copy is separate from the one on the Home Screen, which gets its own.
     if (!wasReady && $('install').hidden) notify('Ready to use offline');
     $('update').onclick = async () => {
-      if (!(await ask('Update PDAEmu?', 'The Psion restarts. Changes you haven’t saved in open documents will be lost.', 'Update'))) return;
+      if (!(await ask('Update PDAEmu?', 'The Psion carries on where it was if it can. Now and then an update can restart it, so save what’s open first with Ctrl+S.', 'Update', { isDestructive: false }))) return;
       container.addEventListener('controllerchange', () => location.reload(), { once: true });
       events.readyToUpdate = () => registration.waiting?.postMessage('activate');
       send('prepareToUpdate');
@@ -450,7 +585,8 @@ const isPhoneOrTablet = 'standalone' in navigator && navigator.maxTouchPoints > 
 function start() {
   showPage('loading');
   if (localStorage.getItem('showsKeyboard') === 'true' && hasRoomForKeyboard()) showKeyboard(true);
-  send('load');
+  if (localStorage.getItem('showsPsiWin') === 'true' && !showsKeyboard) showPsiWin(true);
+  send('load', { model: model.id });
 }
 $('skip-install').onclick = start;
 if (isPhoneOrTablet && !isOnHomeScreen) showPage('install'); else start();

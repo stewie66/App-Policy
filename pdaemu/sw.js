@@ -1,10 +1,14 @@
 // Keeps the whole app on this device, so it opens without the internet.
 // build.mjs fills these in: a version, and each file with a hash of what's in it.
-const VERSION = 'fa176a03f21a';
+const VERSION = '6b619cf58c4f';
 const FILES = [
   [
     "app.js",
-    "sha384-oqy72lRMm27gk/6INBF6VJ0V5jg4YX7OMdBDhUiI/F3UxkLRGx3qLlFOrWxBekBx"
+    "sha384-bnVhE4ZPmtQumho5hNtXQaNxkOCliZ+oBSxtUFCFLNAc+oA13ePAzBPLuP5YYeCL"
+  ],
+  [
+    "audio.js",
+    "sha384-zwlaR7IU1mh71YMvOZCOvVbGEC21V/cHDf1Z8Mw8+Opt0tvAkpCBNePdPEMGRKeO"
   ],
   [
     "card.js",
@@ -12,15 +16,19 @@ const FILES = [
   ],
   [
     "engine/psion.js",
-    "sha384-ioi2GYV2N5aQ94KIQL4Xy2px7GDnSgkBh+E+0cHTZRNMiZAorfMPsXR+ybu8RAE/"
+    "sha384-tB1oRK2iJziYR2GXn8t7hSAM2txml8PJkn6H2bwKmfnU7MgWsTYAQFcvN5EcG8RH"
   ],
   [
     "engine/psion.wasm",
-    "sha384-94JkOA2pEzOxmfl7Nk5DaWZLNHsAsdhLtuZ1+DxGj3nRtDu8Yf2F7cpyE+xfLRIC"
+    "sha384-qnOdreFQC2Niz4KYvimkIkU9zOzo11FXNVRFczowDrQJumo/PBHqCkvcXbzyQNRz"
+  ],
+  [
+    "files.js",
+    "sha384-RTxsw2X+ISaF+eF7SPM8aU3dXUIhINeWJ3Dd0ZgKsQslxDaYip9CJcqDG4VxD8vO"
   ],
   [
     "icons.js",
-    "sha384-y7IZ2yOxaoxLWl8c+b2ANtz8jSfrmg4rwoZJmq7OZvnhnssdWze+H1H/y3PyH1Nt"
+    "sha384-5JsWlPOq2FqIzfojqV0ZevuUeSWxvvzCY0Las0aovTv613USncOuXrAXZ5BVJ6dW"
   ],
   [
     "icons/icon-180.png",
@@ -36,19 +44,19 @@ const FILES = [
   ],
   [
     "./",
-    "sha384-DNpNpvC5zroutP27+xY/FfAM5J5KDHutolt/mYExYwakIxPiGUpJi9Z+zR6rJFKt"
+    "sha384-TIzNgg0GGy3R5yDZ9Ax37rNoBCaK5uGGBzl6ZC/VTW9EADo/8HXy2jWhLfl80/jz"
   ],
   [
     "input.js",
-    "sha384-FjKRl+Sf+TUlshzFJ06+BSTnxZTE6VoBdeF0Zo5HPcvvbKb5SxJIHgzqfHrr6Ptj"
+    "sha384-5TJkO6A79E+Mo8T0oy9ApSGwIDmznSWOwBTliOH/5C54g0/bxjyiZiPnXuA2N9v1"
   ],
   [
     "keyboard.js",
-    "sha384-UYMLNCitmKU7zAvUu2jcpa/RHJl6mHCxDNU9ugTp4Xy7Yn1uj0xAo+9PSn8BCd98"
+    "sha384-BjD1IK/s2PYhPTmVCO0NAsvq2qbq5TEdSxeb/Wr/hXidqhA1b1OcZGd3m6tAAZtu"
   ],
   [
     "keys.js",
-    "sha384-70As9LnjlZQtTJdyV6wvwH0lTMtE/t4cZxovXCetY0cR/iHC/O+U2Mzt5BmdOAlU"
+    "sha384-68exXUapQ8KiDCAXW8SDMVZGCg8P2mPefWfR8GwYiOWjfAvVj99K1lX83eRhLsdC"
   ],
   [
     "licences/more-licences.txt",
@@ -67,28 +75,52 @@ const FILES = [
     "sha384-hyr0tNz7gMOgjUAuKYVNlsFjvPJeho1PNBSsHC/T+UP7hLbcauJXvJgVYFOsH5JO"
   ],
   [
+    "link.js",
+    "sha384-fkwWzPWH79lncP8CsHKU1Okpe/NPtjpB03IiBJp45ranlcy5Q7YtTl4DXDRpeIAZ"
+  ],
+  [
     "machine.js",
-    "sha384-H+7Yq+GXzhPkre/ndfd+CZMZgakNd0z/VaOBJ+Z5kxix0T+71JxBFnIBI4F0oAIz"
+    "sha384-6TZC2Tx3gZ7aEiv9NuxmZUb4i/GqdmWHM1TTbyVvDk68AvEebZN3S7zuC9HjyMTU"
   ],
   [
     "manifest.webmanifest",
-    "sha384-eVL99MONaTLg9PEizaPHqy6ctFJDw4qGWEHGLTnmSg/EA04IQg8dUr1Lw+rCKXyV"
+    "sha384-vLP8FGi+p4shWY9D/CroN61Ih2VGoTv0pzMBfo8dJa34JfNa24wyuOGXbk0dT/ZW"
+  ],
+  [
+    "models.js",
+    "sha384-+G4olFqrA8dpPzGrtVh15Y/cZPHj4DxKwWYsK4mmhx/HYwYAr/CWxNHhZdoXBzEY"
+  ],
+  [
+    "plp.js",
+    "sha384-Fk2rojyhgBpOFMaPAWzL/4PcyL5YZB3Aq0fAZ0pOqaWqaA+qm7O7BB7pxY5vcwAw"
+  ],
+  [
+    "psiwin.js",
+    "sha384-AaMrubjOYbhPvP71wBcbFmcylXVdPudswV3GFTMiPBHfxc0F75h3S+EhYkuowGr8"
   ],
   [
     "saver.js",
-    "sha384-oDBNYRmbhbRI6KoSfhOI7wy9B0tz6CitGYRgDfGAoqdL2NA55oUDUXBNAJr7++8t"
+    "sha384-HpJqN7kIfimbM00Wp+kpp9ZsB1mk4y7/aC1UN5mdwZj5If6HRtP6kPVmV6O9PuxI"
+  ],
+  [
+    "sound.js",
+    "sha384-1f9krfB+c9lgL69t3ikKjUbsJFN56B+W5RWnKcBW7J3JJ49PQHNJ7LtRNCvMot1r"
+  ],
+  [
+    "speaker.js",
+    "sha384-5I0h9L2dYsEOHiLGULjnu8ZyslKdvsJoSuNH64Ow+iAG5TC0/u2nXUQp6gnVxmXp"
   ],
   [
     "storage.js",
-    "sha384-qKJe8r8stQuMAL6ycTMaYsBuXC5vxx2fapWJC24r/4aHLoOXcMjIu5nq+J2GdRrS"
+    "sha384-55RXv9jBcAi3Dew2wLeLYdarlZ9jfbdOTuGS+YTu/DOI/X/8sTT6lv7du1ZAyFSM"
   ],
   [
     "style.css",
-    "sha384-mWlu3Z2toTvMbC5ms73tAdc7bJbrPLrP4jT7aJiBe80lbQhIeJXljiSbxcyQBlxN"
+    "sha384-BYupECElUj1JG5ncJOTaNmpPTvTbAdef8kVyhPpSZbd+T9SCnrUJ6kvujmUJpvy4"
   ],
   [
     "worker.js",
-    "sha384-iZ+bOKXn/bsEU/6fe58U22SJdJufpQc1dkbqiudTVlPVhBREYwq5xBv3o41hMF4D"
+    "sha384-PYDWwsZhOdf3HvdBnMGLdj0GjsaFUdPO/+OUpx4STwESM2PxAPWtjBDSvmm1NHfj"
   ]
 ];
 

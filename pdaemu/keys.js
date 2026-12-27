@@ -1,4 +1,4 @@
-// The Series 7's keys by EPOC scan code, and the strokes that type each character on a UK machine.
+// The Psion's keys by EPOC scan code, and the strokes that type each character on a UK machine.
 
 export const Key = {
   backspace: 1, tab: 2, enter: 3, escape: 4, space: 5,
@@ -34,14 +34,54 @@ const withFunction = {
   '€': ascii('4'),
 };
 
-/** The stroke that types a character, or null if a Series 7 can't. */
-export function strokeTyping(character) {
+const series7 = { plain, shifted, withFunction };
+
+/** A Series 5mx has fewer keys. Checked by typing every key into Word on ROM 1.05(260). */
+const series5mx = {
+  plain: {
+    ' ': Key.space, '\n': Key.enter, '\r': Key.enter, '\t': Key.tab, "'": Key.quote, ',': Key.comma,
+    '.': Key.fullStop, '‘': Key.quote, '’': Key.quote,
+  },
+  shifted: {
+    '!': ascii('1'), '"': ascii('2'), '£': ascii('3'), $: ascii('4'), '%': ascii('5'),
+    '^': ascii('6'), '&': ascii('7'), '*': ascii('8'), '(': ascii('9'), ')': ascii('0'),
+    '~': Key.quote, '?': Key.fullStop, '/': Key.comma, '“': ascii('2'), '”': ascii('2'),
+  },
+  withFunction: {
+    _: ascii('1'), '#': ascii('2'), '\\': ascii('3'), '@': ascii('4'), '<': ascii('5'),
+    '>': ascii('6'), '[': ascii('7'), ']': ascii('8'), '{': ascii('9'), '}': ascii('0'),
+    '€': ascii('E'), '×': ascii('Y'), '÷': ascii('U'), '+': ascii('I'), '-': ascii('O'),
+    '=': ascii('P'), ';': ascii('L'), ':': Key.quote, '–': ascii('O'), '—': ascii('O'),
+  },
+};
+
+/** The stroke that types a character, or null if that machine's keyboard can't. */
+export function strokeTyping(character, model = 'series7') {
   if (/^[a-z0-9]$/.test(character)) return stroke(ascii(character));
   if (/^[A-Z]$/.test(character)) return stroke(ascii(character), Key.shift);
-  if (Object.hasOwn(plain, character)) return stroke(plain[character]);
-  if (Object.hasOwn(shifted, character)) return stroke(shifted[character], Key.shift);
-  if (Object.hasOwn(withFunction, character)) return stroke(withFunction[character], Key.function);
+  const symbols = model === 'series5mx' ? series5mx : series7;
+  if (Object.hasOwn(symbols.plain, character)) return stroke(symbols.plain[character]);
+  if (Object.hasOwn(symbols.shifted, character)) return stroke(symbols.shifted[character], Key.shift);
+  if (Object.hasOwn(symbols.withFunction, character)) return stroke(symbols.withFunction[character], Key.function);
   return null;
+}
+
+/**
+ * The strokes that type `text`, and the characters in it that the machine's keyboard can't type.
+ *
+ * Line breaks at the end are left out, because they often come along with copied text, and Enter
+ * would close the dialog it's for.
+ */
+export function strokesTyping(text, model) {
+  const strokes = [];
+  const missing = new Set();
+  const tidy = text.normalize('NFC').replace(/\r\n/g, '\n').replace(/[\r\n]+$/, '')
+    .replaceAll('\u00a0', ' ').replaceAll('…', '...');
+  for (const character of tidy) {
+    const found = strokeTyping(character, model);
+    if (found) strokes.push(found); else missing.add(character);
+  }
+  return { strokes, missing: [...missing] };
 }
 
 const held = {
@@ -59,7 +99,7 @@ const typed = {
  * What a key on the user's keyboard does on the Psion: `{ hold: key }` goes down and up with it,
  * `{ type: stroke }` is for characters that are elsewhere on a Psion. Null leaves it to the browser.
  */
-export function hardwareKey({ key, code = '', ctrlKey, altKey, metaKey }, isShiftHeld) {
+export function hardwareKey({ key, code = '', ctrlKey, altKey, metaKey }, isShiftHeld, model) {
   if (Object.hasOwn(held, key)) return { hold: held[key] };
   if (Object.hasOwn(typed, key)) return { type: typed[key] };
   // Some iPad keyboards have no Escape key, and a Psion can't type `.
@@ -80,7 +120,7 @@ export function hardwareKey({ key, code = '', ctrlKey, altKey, metaKey }, isShif
     if (isCapital && !isShiftHeld && !isShortcut) return { type: stroke(letter.key, Key.shift) };
     return { hold: letter.key };
   }
-  const found = strokeTyping(character);
+  const found = strokeTyping(character, model);
   if (!found) return null;
   return isShortcut ? { hold: found.key } : { type: found };
 }

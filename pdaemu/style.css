@@ -42,20 +42,25 @@ header { display: flex; justify-content: flex-end; gap: 8px; padding: 8px 12px 0
 header button { width: 44px; height: 44px; border-radius: 50%; background: var(--raised); display: grid; place-items: center; }
 header button:active { background: #48484a; }
 header button[aria-pressed=true] { background: var(--tint); }
-#panel-area { flex: 1; min-height: 0; container-type: size; display: grid; place-items: center; }
-#panel { position: relative; width: min(100cqw, 100cqh * 782 / 480); aspect-ratio: 782 / 480; display: flex; container-type: size; }
-#screen { width: calc(100% * 640 / 782); height: 100%; background: #000; touch-action: none; }
-.strip { width: calc(100% * 71 / 782); display: flex; flex-direction: column; }
+#workspace { --panel-width: 782; --panel-height: 480; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+#panel-area { flex: 1; min-width: 0; min-height: 0; container-type: size; display: grid; place-items: center; }
+#panel { position: relative; width: min(100cqw, 100cqh * var(--panel-width) / var(--panel-height)); aspect-ratio: var(--panel-width) / var(--panel-height); display: grid; container-type: size; }
+#screen { width: 100%; height: 100%; min-height: 0; background: #000; touch-action: none; }
+.strip { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+#bottom-strip { grid-column: 1 / -1; flex-direction: row; }
+#bottom-strip button { min-width: 0; }
 .strip button { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: var(--secondary); }
 .strip button:active { color: #fff; background: rgb(255 255 255 / 0.15); }
 .strip .icon { width: min(24px, 5.4cqw); height: min(24px, 5.4cqw); }
 .strip span { font-size: 11px; line-height: 1.1; }
 @container (max-width: 700px) { .strip span { display: none; } }
+/* The Series 5mx's strips are narrower, and the one along the bottom is short. */
+@container (max-width: 1000px) { #panel:has(#bottom-strip:not([hidden])) .strip span { display: none; } }
 #starting { position: absolute; inset: 0; margin: auto; height: 1.5em; text-align: center; color: var(--secondary); pointer-events: none; }
 
 /* Its keyboard */
 #keyboard-area { flex: none; padding: 0 8px 8px; }
-#keyboard { position: relative; margin: auto; width: min(100%, 1026px); height: min(42dvh, (min(100vw - 16px, 1026px)) / 13.5 * 5.5); }
+#keyboard { position: relative; margin: auto; width: min(100%, var(--row-width) * 76px); height: min(42dvh, (min(100vw - 16px, var(--row-width) * 76px)) / var(--row-width) * 5.5); }
 .key { position: absolute; padding: 2.5px; touch-action: none; }
 .cap { position: relative; display: block; height: 100%; border-radius: 7px; background: #333; }
 .key.down .cap { background: var(--tint); }
@@ -82,12 +87,81 @@ header button[aria-pressed=true] { background: var(--tint); }
   .covered #panel-area { margin-top: 4px; }
 }
 
+@media (orientation: landscape) and (max-width: 830px) {
+  /* On a small phone the buttons would cover a screen in the middle. */
+  .covered #panel-area { margin-right: 312px; }
+}
+
 /* Unfolded iPhone Duo on its side: the buttons go beside the screen, which leaves more height for it. */
 @media (orientation: landscape) and (min-width: 600px) and (min-height: 500px) and (max-height: 700px) {
   #emulator { position: relative; }
-  header { position: absolute; top: env(safe-area-inset-top); right: env(safe-area-inset-right); z-index: 1; flex-direction: column; padding: 8px 8px 0; }
-  #panel-area { margin: 8px 60px 0 0; }
+  header { position: absolute; top: env(safe-area-inset-top); right: env(safe-area-inset-right); z-index: 1; flex-direction: column; gap: 4px; padding: 6px 8px 0; }
+  #workspace { margin: 8px 60px 0 0; }
 }
+
+/* PsiWin, beside the Psion where there's width, or below it */
+#psiwin { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 8px 12px; }
+.psiwin #panel-area { flex: none; height: min(100vw * var(--panel-height) / var(--panel-width), 50%); }
+@media (orientation: landscape) {
+  .psiwin #workspace { flex-direction: row; }
+  .psiwin #panel-area { flex: 1; height: auto; }
+  #psiwin { flex: none; width: min(330px, 38%); }
+}
+.stacked { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; overflow-wrap: anywhere; }
+#psiwin .row { align-items: center; font-size: 16px; }
+label.row, div.row { color: #fff; }
+#psiwin-status, #installation-status { font-size: 14px; color: var(--secondary); }
+#psiwin-status[data-phase=connected] { color: #32d74b; }
+#psiwin-status[data-phase=failed] { color: #ff9f0a; }
+.small { color: var(--tint); min-height: 44px; min-width: 44px; margin: -8px 0; }
+progress { width: 100%; height: 6px; accent-color: var(--tint); }
+.row:disabled, .file-row:disabled { opacity: 0.4; }
+.folder-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 6px 6px; font-size: 15px; }
+#psiwin-count { white-space: nowrap; }
+select { font: inherit; font-size: 16px; color: var(--tint); background: transparent; border: 0; padding: 6px; min-width: 0; max-width: 100%; min-height: 36px; text-overflow: ellipsis; }
+option { color: CanvasText; background: Canvas; }
+#psiwin-files { list-style: none; margin: 0; padding: 0; border-radius: 10px; overflow: hidden; background: var(--raised); }
+#psiwin-files li + li { border-top: 1px solid #3a3a3c; }
+.file-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 50px; padding: 6px 14px; text-align: start; }
+.file-row:active { background: #48484a; }
+.file-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.file-name { overflow-wrap: anywhere; font-size: 16px; }
+.file-kind { font-size: 12px; color: var(--secondary); }
+.more { color: var(--secondary); }
+.empty { padding: 14px; color: var(--secondary); }
+.badge { flex: none; width: 16px; height: 20px; border-radius: 3px; background: #8e8e93; }
+.badge[data-kind=folder] { width: 20px; height: 15px; background: #64d2ff; }
+.badge[data-kind=installer] { background: #ac8e68; }
+.badge[data-kind=word] { background: #0a84ff; }
+.badge[data-kind=sheet] { background: #30d158; }
+.badge[data-kind=data] { background: #ff9f0a; }
+.badge[data-kind=agenda] { background: #ff453a; }
+.badge[data-kind=sketch] { background: #bf5af2; }
+.badge[data-kind=jotter] { background: #ffd60a; }
+.badge[data-kind=record] { background: #ff375f; }
+.badge[data-kind=program] { background: #5e5ce6; }
+
+/* Switches and choices */
+input, select { -webkit-user-select: auto; user-select: auto; }
+label.row { align-items: center; }
+input[type=checkbox] {
+  appearance: none; -webkit-appearance: none; flex: none; position: relative; margin: -3px 0; width: 51px; height: 31px;
+  border-radius: 16px; background: #48484a; transition: background 0.2s;
+}
+input[type=checkbox]::after {
+  content: ""; position: absolute; left: 2px; top: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; transition: translate 0.2s;
+}
+input[type=checkbox]:checked { background: #30d158; }
+input[type=checkbox]:checked::after { translate: 20px 0; }
+input[type=checkbox]:disabled { opacity: 0.4; }
+input[type=radio] { appearance: none; -webkit-appearance: none; margin: 0; width: 20px; height: 20px; border-radius: 50%; }
+input[type=radio]:checked::after { content: "✓"; color: var(--tint); font-weight: 700; }
+input[type=text] { flex: 1; min-width: 0; font: inherit; color: var(--secondary); text-align: end; background: transparent; border: 0; padding: 0; }
+.tinted { color: var(--tint); font-weight: 600; min-height: 44px; min-width: 44px; }
+.plain-done { font-weight: 400; }
+#file-details { margin: 2px 0 0; font-size: 13px; }
+#file-list-actions { margin-top: 8px; }
+.title-bar h2 { overflow-wrap: anywhere; }
 
 #typing, #phone-typing { position: fixed; top: 0; left: 0; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; font-size: 16px; resize: none; pointer-events: none; }
 #notice {

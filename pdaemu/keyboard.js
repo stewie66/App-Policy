@@ -1,20 +1,22 @@
-// The Series 7's own keyboard, on screen: all 58 keys of a UK machine, where they are on it.
+// The Psion's own keyboard, on screen: the keys of a UK machine, where they are on it.
 import { TouchKeys } from './input.js';
 import { Key, strokeTyping } from './keys.js';
 
-const named = (legend, key, name, details = {}) => ({ legend, key, name, width: 1, height: 1, ...details });
+/** `leadingSpace` is an empty space before it. Sizes are in number keys. */
+const named = (legend, key, name, details = {}) =>
+  ({ legend, key, name, width: 1, height: 1, leadingSpace: 0, ...details });
 
 /** A key for each character. A space in the other legends means that key hasn't got one. */
-function characters(text, { shifted = '', numLock = '', fn = '', width = 1 } = {}) {
+function characters(text, { shifted = '', numLock = '', fn = '', width = 1, leadingSpace = 0 } = {}) {
   const legend = (legends, index) => (legends[index] ?? ' ').trim() || undefined;
   return Array.from(text, (character, index) => named(
     character.toUpperCase(), strokeTyping(character).key, character,
-    { shifted: legend(shifted, index), numLock: legend(numLock, index), fn: legend(fn, index), width }));
+    { shifted: legend(shifted, index), numLock: legend(numLock, index), fn: legend(fn, index), width, leadingSpace }));
 }
 
 // Labels for what does nothing here, such as Off, are left out.
 // Enter is two rows tall, so the third row stops short of it.
-export const fullKeyboard = [
+const series7 = [
   [
     named('Esc', Key.escape, 'Escape'),
     ...characters('1234567890-', { shifted: '!"£$%^&*()_', numLock: '      789÷', fn: '   €`´{}[]#' }),
@@ -46,17 +48,49 @@ export const fullKeyboard = [
   ],
 ];
 
-/** What a phone's own keyboard hasn't got, to go above it. */
-export const extraKeys = [[
-  named('Ctrl', Key.control, 'Control'),
-  named('Menu', Key.menu, 'Menu'),
-  named('Fn', Key.function, 'Function'),
-  named('Tab', Key.tab, 'Tab', { fn: 'Caps' }),
-  named('◀', Key.left, 'Left', { fn: 'Home' }),
-  named('▲', Key.up, 'Up', { fn: 'Pg Up' }),
-  named('▼', Key.down, 'Down', { fn: 'Pg Dn' }),
-  named('▶', Key.right, 'Right', { fn: 'End' }),
-]];
+const series5mx = [
+  [
+    named('Esc', Key.escape, 'Escape'),
+    ...characters('1234567890', { shifted: '!"£$%^&*()', fn: '_#\\@<>[]{}' }),
+    named('Del', Key.backspace, 'Delete'),
+  ], [
+    ...characters('q', { width: 1.05, leadingSpace: 0.4 }),
+    ...characters('wertyuiop', { fn: ' €  ×÷+−=', width: 1.05 }),
+    named('Enter', Key.enter, 'Enter', { width: 1.1, height: 2 }),
+  ], [
+    named('Tab', Key.tab, 'Tab', { fn: 'Caps', width: 0.9 }),
+    ...characters('asdfghjkl', { fn: '        ;' }),
+    ...characters("'", { shifted: '~', fn: ':' }),
+  ], [
+    named('Shift', Key.shift, 'Shift', { width: 1.2 }),
+    ...characters('zxcvbnm', { width: 1.05 }),
+    ...characters('.', { shifted: '?', width: 1.1 }),
+    named('▲', Key.up, 'Up', { fn: 'Pg Up', width: 1.15 }),
+    named('Shift', Key.shift, 'Right Shift', { width: 1.2 }),
+  ], [
+    named('Ctrl', Key.control, 'Control', { width: 1.1 }),
+    named('Fn', Key.function, 'Function', { width: 1.1 }),
+    named('Menu', Key.menu, 'Menu', { width: 1.1 }),
+    named('', Key.space, 'Space', { width: 4.15 }),
+    named(',', Key.comma, ',', { shifted: '/', fn: 'Help', width: 1.1 }),
+    named('◀', Key.left, 'Left', { fn: 'Home', width: 1.1 }),
+    named('▼', Key.down, 'Down', { fn: 'Pg Dn', width: 1.15 }),
+    named('▶', Key.right, 'Right', { fn: 'End', width: 1.2 }),
+  ],
+];
+
+/** The Series 7 and netBook have the same keys. */
+export const keysOf = (model) => (model === 'series5mx' ? series5mx : series7);
+
+/**
+ * What a phone's own keyboard hasn't got, to go above it. Shift is for selecting with the arrows.
+ * As they're printed on the machine, but all the same size and without Num Lock.
+ */
+export function extraKeysOf(model) {
+  const all = keysOf(model).flat();
+  return [[Key.tab, Key.shift, Key.control, Key.function, Key.menu, Key.left, Key.up, Key.down, Key.right]
+    .map((key) => ({ ...all.find((one) => one.key === key), width: 1, height: 1, numLock: undefined }))];
+}
 
 const element = (tag, className, text) => {
   const result = document.createElement(tag);
@@ -74,11 +108,13 @@ function keyCap({ legend, shifted, numLock, fn }) {
   return cap;
 }
 
-/** Fills `container` with the keys in `layout`, which call `send(key, isDown)`. */
+/** Fills `container` with the keys in `layout`, which call `send(key, isDown)`, in place of any others. */
 export function buildKeyboard(container, layout, send) {
   const rowWidth = layout[0].reduce((total, { width }) => total + width, 0);
   const keys = new TouchKeys();
   const buttons = [];
+  container.replaceChildren();
+  container.style.setProperty('--row-width', rowWidth);
 
   const apply = (changes) => {
     for (const { key, isDown } of changes) send(key, isDown);
@@ -94,6 +130,7 @@ export function buildKeyboard(container, layout, send) {
     let x = 0;
     for (const details of row) {
       const { key, name, width, height } = details;
+      x += details.leadingSpace;
       const button = element('button', 'key');
       button.type = 'button';
       button.tabIndex = -1;
