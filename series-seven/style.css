@@ -82,7 +82,7 @@ header button[aria-pressed=true] { background: var(--tint); }
   .covered #panel-area { margin-top: 4px; }
 }
 
-#typing { position: fixed; top: 0; left: 0; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; font-size: 16px; resize: none; pointer-events: none; }
+#typing, #phone-typing { position: fixed; top: 0; left: 0; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; font-size: 16px; resize: none; pointer-events: none; }
 #notice {
   position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); translate: -50% 0; margin: 0; z-index: 1;
   width: max-content; max-width: calc(100vw - 32px); padding: 11px 20px; border-radius: 22px; background: #3a3a3c; font-size: 15px; pointer-events: none;

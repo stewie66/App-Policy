@@ -61,8 +61,9 @@
     </section>
     <section id="keyboard-area" aria-label="Psion keyboard" hidden><div id="keyboard"></div></section>
     <section id="extra-keys" aria-label="More Psion keys" hidden></section>
-    <!-- Receives hardware keys on iPad, and brings up the phone's own keyboard when asked. -->
+    <!-- The first receives hardware keys without bringing up iOS's keyboard. The second brings it up. -->
     <textarea id="typing" aria-label="Type on the Psion" tabindex="-1" inputmode="none" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"></textarea>
+    <textarea id="phone-typing" aria-label="Type on the Psion" tabindex="-1" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"></textarea>
   </main>
 
   <input id="rom-input" type="file" hidden>

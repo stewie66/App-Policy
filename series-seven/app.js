@@ -199,11 +199,14 @@ addEventListener('keyup', (event) => {
 
 // Typing on the phone's own keyboard
 
+/** Gets a hardware keyboard's keys. It never brings up the phone's own keyboard. */
 const typing = $('typing');
+/** Brings up the phone's own keyboard. A box of its own, because iOS ignores a change of inputMode. */
+const phoneTyping = $('phone-typing');
 /** Something to delete, or iOS wouldn't report the Delete key. */
-const resetTyping = () => {
-  typing.value = '  ';
-  typing.setSelectionRange(1, 1);
+const resetTyping = (box) => {
+  box.value = '  ';
+  box.setSelectionRange(1, 1);
 };
 const typeText = (text) => {
   for (const character of text) {
@@ -211,21 +214,21 @@ const typeText = (text) => {
     if (found) typeStroke(found);
   }
 };
-typing.addEventListener('beforeinput', (event) => {
-  if (event.inputType.startsWith('delete')) typeStroke(stroke(Key.backspace));
-  else if (event.inputType === 'insertLineBreak' || event.inputType === 'insertParagraph') typeText('\n');
-  else if (event.inputType !== 'insertCompositionText') {
-    typeText(event.data ?? event.dataTransfer?.getData('text/plain') ?? '');
-  }
-  if (event.cancelable) event.preventDefault();
-});
-typing.addEventListener('compositionend', (event) => typeText(event.data));
-typing.addEventListener('input', (event) => { if (!event.isComposing) resetTyping(); });
-typing.addEventListener('focus', resetTyping);
-typing.addEventListener('blur', () => {
+for (const box of [typing, phoneTyping]) {
+  box.addEventListener('beforeinput', (event) => {
+    if (event.inputType.startsWith('delete')) typeStroke(stroke(Key.backspace));
+    else if (event.inputType === 'insertLineBreak' || event.inputType === 'insertParagraph') typeText('\n');
+    else if (event.inputType !== 'insertCompositionText') {
+      typeText(event.data ?? event.dataTransfer?.getData('text/plain') ?? '');
+    }
+    if (event.cancelable) event.preventDefault();
+  });
+  box.addEventListener('compositionend', (event) => typeText(event.data));
+  box.addEventListener('input', (event) => { if (!event.isComposing) resetTyping(box); });
+  box.addEventListener('focus', () => resetTyping(box));
+}
+phoneTyping.addEventListener('blur', () => {
   // The user put the phone's keyboard away.
-  if (typing.inputMode === 'none') return;
-  typing.inputMode = 'none';
   showsKeyboard = false;
   releaseKeyboard();
   updateKeyboard();
@@ -257,22 +260,16 @@ function showKeyboard(shows) {
 }
 
 /**
- * iPadOS only passes on a hardware keyboard's keys while something is focused, so the typing box
+ * iPadOS only passes on a hardware keyboard's keys while something is focused, so a typing box
  * always is. Without `showsPhoneKeyboard` that doesn't bring up the phone's own keyboard.
  */
 function focusTyping(showsPhoneKeyboard) {
-  const mode = showsPhoneKeyboard ? 'text' : 'none';
-  if (typing.inputMode !== mode) {
-    // iOS only looks at the mode when the box gets focus.
-    typing.blur();
-    typing.inputMode = mode;
-  }
-  typing.focus({ preventScroll: true });
+  (showsPhoneKeyboard ? phoneTyping : typing).focus({ preventScroll: true });
 }
 /** iPadOS ignores focus that isn't from a tap, though the page can't tell, and may drop it later. */
 let isFocusFromTap = false;
 document.addEventListener('click', () => {
-  if (!isTypingToPsion() || typing.inputMode !== 'none') return;
+  if (!isTypingToPsion() || document.activeElement === phoneTyping) return;
   if (isFocusFromTap && document.activeElement === typing) return;
   typing.blur();
   focusTyping(false);

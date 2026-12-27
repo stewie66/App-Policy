@@ -1,10 +1,10 @@
 // Keeps the whole app on this device, so it opens without the internet.
 // build.mjs fills these in: a version, and each file with a hash of what's in it.
-const VERSION = '9ca36d8295db';
+const VERSION = 'e77be96676e3';
 const FILES = [
   [
     "app.js",
-    "sha384-XRUnJzyvECltJFRHZS24N1s2qH82mrHiSM5Og85//Vwt386TO++T1LVffi84U1ty"
+    "sha384-AWaiJw1CoiuB08uAOrTGwnwD8kpzdFKtqkijy+YXqqgfMfmX8mCfTxEWIuua7ItK"
   ],
   [
     "card.js",
@@ -36,7 +36,7 @@ const FILES = [
   ],
   [
     "./",
-    "sha384-iRLlmU5qJxW0+6zqDZZmRmvO+9OcOMVBjgGDsRfCrB6T2ATaXSo/oG4l6Pq3LPuN"
+    "sha384-s4UXdtTmz1f3lHAa2FiqqbrA8T5bGyvakgWCY+5pat99+0lcqjM1h4qKyKufJ8wE"
   ],
   [
     "input.js",
@@ -84,7 +84,7 @@ const FILES = [
   ],
   [
     "style.css",
-    "sha384-O8DW2XtBDVI7Sdg2PPlyiuqywnsXfsd+woEw3GQ0JvC3GTo25nqxlwcsRr5kSmPZ"
+    "sha384-MeSyydnWGZjwuMh/b8ZCO8s47ZqnNJGzjElqfQP5xasDygEPQfQdHyVLCyWhu49w"
   ],
   [
     "worker.js",
