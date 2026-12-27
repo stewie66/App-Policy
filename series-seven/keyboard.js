@@ -1,0 +1,122 @@
+// The Series 7's own keyboard, on screen: all 58 keys of a UK machine, where they are on it.
+import { TouchKeys } from './input.js';
+import { Key, strokeTyping } from './keys.js';
+
+const ROW_WIDTH = 13.5;
+const ROWS = 5;
+
+const named = (legend, key, name, details = {}) => ({ legend, key, name, width: 1, height: 1, ...details });
+
+/** A key for each character. A space in the other legends means that key hasn't got one. */
+function characters(text, { shifted = '', numLock = '', fn = '', width = 1 } = {}) {
+  const legend = (legends, index) => (legends[index] ?? ' ').trim() || undefined;
+  return Array.from(text, (character, index) => named(
+    character.toUpperCase(), strokeTyping(character).key, character,
+    { shifted: legend(shifted, index), numLock: legend(numLock, index), fn: legend(fn, index), width }));
+}
+
+// Labels for what does nothing here, such as Off, are left out.
+// Enter is two rows tall, so the third row stops short of it.
+const layout = [
+  [
+    named('Esc', Key.escape, 'Escape'),
+    ...characters('1234567890-', { shifted: '!"£$%^&*()_', numLock: '      789÷', fn: '   €`´{}[]#' }),
+    named('Delete', Key.backspace, 'Delete', { width: 1.5 }),
+  ], [
+    named('Tab', Key.tab, 'Tab', { fn: 'Caps', width: 0.75 }),
+    ...characters('qwertyuiop', { numLock: '      456×', width: 1.07 }),
+    ...characters('=', { shifted: '+', width: 1.05 }),
+    named('Enter', Key.enter, 'Enter', { height: 2 }),
+  ], [
+    ...characters('\\', { shifted: '~', fn: '|', width: 0.95 }),
+    ...characters('asdfghjkl', { numLock: '      123', width: 1.05 }),
+    ...characters(";'", { shifted: ':@', numLock: '−', width: 1.05 }),
+  ], [
+    named('Shift', Key.shift, 'Shift', { width: 1.37 }),
+    ...characters('zxcvbnm', { numLock: '      0', width: 1.07 }),
+    ...characters(',.', { shifted: '<>', numLock: '.+', width: 1.07 }),
+    named('▲', Key.up, 'Up', { fn: 'Pg Up', width: 1.2 }),
+    named('Shift', Key.shift, 'Right Shift', { width: 1.3 }),
+  ], [
+    named('Ctrl', Key.control, 'Control', { width: 1.37 }),
+    named('Menu', Key.menu, 'Menu', { numLock: 'Num Lock', width: 1.07 }),
+    named('Fn', Key.function, 'Function', { width: 1.07 }),
+    named('', Key.space, 'Space', { width: 5.35 }),
+    named('/', Key.slash, '/', { shifted: '?', fn: 'Help', width: 1.07 }),
+    named('◀', Key.left, 'Left', { fn: 'Home', width: 1.07 }),
+    named('▼', Key.down, 'Down', { fn: 'Pg Dn', width: 1.2 }),
+    named('▶', Key.right, 'Right', { fn: 'End', width: 1.3 }),
+  ],
+];
+
+const element = (tag, className, text) => {
+  const result = document.createElement(tag);
+  result.className = className;
+  if (text !== undefined) result.textContent = text;
+  return result;
+};
+
+function keyCap({ legend, shifted, numLock, fn }) {
+  const cap = element('span', 'cap');
+  cap.append(element('span', legend.length > 1 ? 'legend word' : 'legend', legend));
+  if (shifted) cap.append(element('span', 'shifted', shifted));
+  if (numLock) cap.append(element('span', numLock.length > 1 ? 'num-lock word' : 'num-lock', numLock));
+  if (fn) cap.append(element('span', fn.length > 1 ? 'fn word' : 'fn', fn));
+  return cap;
+}
+
+/** Fills `container` with keys that call `send(key, isDown)`. Returns a function that lets go of all. */
+export function buildKeyboard(container, send) {
+  const keys = new TouchKeys();
+  const buttons = [];
+
+  const apply = (changes) => {
+    for (const { key, isDown } of changes) send(key, isDown);
+    for (const { button, key } of buttons) {
+      button.classList.toggle('down', keys.isDown(key));
+      if (key === Key.shift || key === Key.control || key === Key.function) {
+        button.setAttribute('aria-pressed', keys.isDown(key));
+      }
+    }
+  };
+
+  layout.forEach((row, y) => {
+    let x = 0;
+    for (const details of row) {
+      const { key, name, width, height } = details;
+      const button = element('button', 'key');
+      button.type = 'button';
+      button.tabIndex = -1;
+      button.setAttribute('aria-label', name);
+      button.style.left = `${(x / ROW_WIDTH) * 100}%`;
+      button.style.top = `${(y / ROWS) * 100}%`;
+      button.style.width = `${(width / ROW_WIDTH) * 100}%`;
+      button.style.height = `${(height / ROWS) * 100}%`;
+      button.append(keyCap(details));
+      x += width;
+
+      let pointer = null;
+      button.addEventListener('pointerdown', (event) => {
+        event.preventDefault();
+        if (pointer !== null) return;
+        pointer = event.pointerId;
+        button.setPointerCapture(pointer);
+        apply(keys.touch(key));
+      });
+      const lift = (event) => {
+        if (event.pointerId !== pointer) return;
+        pointer = null;
+        apply(keys.lift(key));
+      };
+      button.addEventListener('pointerup', lift);
+      button.addEventListener('pointercancel', lift);
+      // VoiceOver clicks without a pointer.
+      button.addEventListener('click', (event) => {
+        if (event.detail === 0) apply([...keys.touch(key), ...keys.lift(key)]);
+      });
+      container.append(button);
+      buttons.push({ button, key });
+    }
+  });
+  return () => apply(keys.releaseAll());
+}

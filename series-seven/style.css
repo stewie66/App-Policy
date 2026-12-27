@@ -1,0 +1,102 @@
+:root {
+  color-scheme: dark;
+  --background: #171717;
+  --raised: #2c2c2e;
+  --secondary: #a1a1a8;
+  --tint: #0a84ff;
+  --red: #ff6961;
+  font: 17px/1.35 -apple-system, system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; background: var(--background); color: #fff; }
+body { position: fixed; inset: 0; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; touch-action: manipulation; }
+:focus-visible { outline: 2px solid var(--tint); outline-offset: 2px; }
+.secondary { color: var(--secondary); }
+.icon { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Pages before the Psion starts */
+.page {
+  height: 100%; overflow: auto; display: flex; flex-direction: column; align-items: center; justify-content: safe center;
+  gap: 16px; text-align: center;
+  padding: calc(24px + env(safe-area-inset-top)) calc(24px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(24px + env(safe-area-inset-left));
+}
+.page > * { max-width: 440px; margin: 0; }
+.page h1 { font-size: 24px; line-height: 1.2; }
+.page ol { text-align: start; padding-inline-start: 28px; }
+.page li { padding: 6px 0; }
+.app-icon { width: 88px; height: 88px; border-radius: 20px; }
+.prominent { background: var(--tint); border-radius: 999px; padding: 13px 26px; font-weight: 600; }
+.plain { color: var(--tint); padding: 12px; }
+.credit { font-size: 15px; }
+.credit a { color: var(--tint); }
+
+/* The Psion */
+#emulator {
+  height: var(--visible-height, 100%); display: flex; flex-direction: column; gap: 8px;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+header { display: flex; justify-content: flex-end; gap: 8px; padding: 8px 12px 0; flex: none; }
+header button { width: 44px; height: 44px; border-radius: 50%; background: var(--raised); display: grid; place-items: center; }
+header button:active { background: #48484a; }
+header button[aria-pressed=true] { background: var(--tint); }
+#panel-area { flex: 1; min-height: 0; container-type: size; display: grid; place-items: center; }
+#panel { position: relative; width: min(100cqw, 100cqh * 782 / 480); aspect-ratio: 782 / 480; display: flex; container-type: size; }
+#screen { width: calc(100% * 640 / 782); height: 100%; background: #000; touch-action: none; }
+.strip { width: calc(100% * 71 / 782); display: flex; flex-direction: column; }
+.strip button { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: var(--secondary); }
+.strip button:active { color: #fff; background: rgb(255 255 255 / 0.15); }
+.strip .icon { width: min(24px, 5.4cqw); height: min(24px, 5.4cqw); }
+.strip span { font-size: 11px; line-height: 1.1; }
+@container (max-width: 700px) { .strip span { display: none; } }
+#starting { position: absolute; inset: 0; margin: auto; height: 1.5em; text-align: center; color: var(--secondary); pointer-events: none; }
+
+/* Its keyboard */
+#keyboard-area { flex: none; padding: 0 8px 8px; }
+#keyboard { position: relative; margin: auto; width: min(100%, 1026px); height: min(42dvh, (min(100vw - 16px, 1026px)) / 13.5 * 5.5); }
+.key { position: absolute; padding: 2.5px; touch-action: none; }
+.cap { position: relative; display: block; height: 100%; border-radius: 7px; background: #333; }
+.key.down .cap { background: var(--tint); }
+.cap > * { position: absolute; line-height: 1; white-space: nowrap; }
+.legend { left: 14%; top: 50%; translate: 0 -50%; font-size: 18px; }
+.legend.word { left: 50%; translate: -50% -50%; font-size: 14px; }
+.legend:has(+ .shifted) { top: 70%; }
+.shifted { left: 14%; top: 10%; font-size: 14px; }
+.num-lock, .fn { right: 9%; font-size: 12px; }
+.num-lock { top: 10%; color: #ff9f0a; }
+.fn { bottom: 9%; color: #99ccff; }
+.num-lock.word, .fn.word { right: auto; left: 50%; translate: -50% 0; font-size: 10px; }
+.key.down .fn { color: #fff; }
+
+#typing { position: fixed; top: 0; left: 0; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; font-size: 16px; resize: none; pointer-events: none; }
+#notice {
+  position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); translate: -50% 0; margin: 0; z-index: 1;
+  width: max-content; max-width: calc(100vw - 32px); padding: 11px 20px; border-radius: 22px; background: #3a3a3c; font-size: 15px; pointer-events: none;
+}
+
+/* Sheets */
+dialog {
+  border: 0; border-radius: 16px; background: #1c1c1e; color: #fff; width: min(560px, 100vw - 24px); max-height: min(760px, 100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  padding: 0 16px 16px; overflow: auto; overscroll-behavior: contain;
+}
+dialog::backdrop { background: rgb(0 0 0 / 0.55); }
+.title-bar { position: sticky; top: 0; z-index: 1; background: #1c1c1e; display: flex; align-items: center; justify-content: space-between; margin: 0 -16px; padding: 10px 16px; }
+dialog h2 { font-size: 17px; margin: 0; }
+dialog h2:focus-visible { outline: none; }
+dialog h3 { font-size: 15px; font-weight: 600; color: var(--secondary); margin: 20px 12px 7px; }
+.done { color: var(--tint); font-weight: 600; min-height: 44px; min-width: 44px; }
+dl { margin: 0; }
+dl > div, .row { display: flex; justify-content: space-between; gap: 16px; width: 100%; padding: 11px 14px; background: var(--raised); margin-bottom: 2px; border-radius: 8px; text-align: start; }
+.row { color: var(--tint); text-decoration: none; }
+.row:active { background: #48484a; }
+dd { margin: 0; color: var(--secondary); text-align: end; }
+.destructive { color: var(--red); }
+.footer { color: var(--secondary); font-size: 13px; margin: 7px 12px 0; }
+#licence-text { white-space: pre-wrap; font: 13px/1.4 -apple-system, system-ui, sans-serif; -webkit-user-select: text; user-select: text; }
+.alert { width: min(320px, 100vw - 40px); padding: 20px; text-align: center; }
+.alert p { font-size: 15px; margin: 8px 0 18px; overflow-wrap: anywhere; }
+.alert .buttons { display: flex; gap: 10px; }
+.alert button { flex: 1; min-height: 44px; border-radius: 22px; background: var(--raised); font-weight: 600; }
+.alert button.destructive { color: var(--red); }
