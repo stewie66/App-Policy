@@ -236,7 +236,8 @@ phoneTyping.addEventListener('blur', () => {
 
 // The keyboard button: the Psion's keyboard where there's room, or else the phone's own
 
-const hasRoomForKeyboard = () => Math.min(innerWidth, screen.height, screen.width) >= 600;
+// Not from `screen`: on an unfolded iPhone Duo that's still the size of its outer display.
+const hasRoomForKeyboard = () => innerWidth >= 600 && innerHeight >= 500;
 let showsKeyboard = false;
 
 function releaseKeyboard() {
