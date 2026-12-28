@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="pdaemu-page/images/icon.png?v=27">
   <title>PDAEmu privacy policy</title>
-  <meta name="description" content="How PDAEmu handles your ROM, your files and the internet.">
+  <meta name="description" content="How PDAEmu handles your ROM, your files, your contacts and calendar, and the internet.">
   <style>
     :root {
       color-scheme: light dark;
@@ -90,11 +90,20 @@
 <strong>Developer:</strong> Stewart Dunn<br>
 <strong>Privacy contact:</strong> <a href="mailto:appsupport@app.sdmail.net">appsupport@app.sdmail.net</a></p>
       <h2 id="summary">Summary</h2>
-      <p>PDAEmu sends no data to the developer. If you test it through TestFlight, Apple shares some <a href="#testflight">testing information</a>. The app has no account, no advertising, no analytics and no tracking, and there is no PDAEmu server. Your ROM, your files and everything on the Psion stay on your device unless you send them somewhere yourself. PDAEmu uses the internet only when a program on the Psion does, through the virtual modem or virtual network card.</p>
+      <p>PDAEmu sends no data to the developer. If you test it through TestFlight, Apple shares some <a href="#testflight">testing information</a>. The app has no account, no advertising, no analytics and no tracking, and there is no PDAEmu server. Your ROM, your files and everything on the Psion, including any contacts and calendar you copy to it, stay on your device unless you send them somewhere yourself. PDAEmu uses the internet only when a program on the Psion does, through the virtual modem or virtual network card.</p>
       <h2 id="rom">Your ROM</h2>
       <p>PDAEmu keeps a copy of each ROM file you add inside the app on your device. It isn’t uploaded, and it’s left out of device backups.</p>
       <h2 id="psion">What’s on the Psion</h2>
       <p>The Psion’s memory, its files, your saved states and the pictures that go with them are kept in the app’s own storage on your device. Files on the Psion’s memory card are in the PDAEmu folder in the Files app on iPhone and iPad, and in the app’s own storage on a Mac. Your settings are kept on the device too. Your operating system may include all of these, except the ROM, in device backups under Apple’s backup settings; see <a href="https://www.apple.com/legal/privacy/">Apple’s privacy policy</a>.</p>
+      <h2 id="contacts-calendar">Your contacts and calendar</h2>
+      <p>From version 1.0 (29), PDAEmu can copy your contacts and calendar to the Psion’s own Contacts and Agenda. It’s off until you turn it on under <strong>Contacts and Calendar</strong> in PDALink and allow access, and it copies only when you ask it to.</p>
+      <ul>
+      <li><strong>Contacts:</strong> names, companies, job titles, phone numbers, email and postal addresses, web pages and birthdays are copied. Notes and photos aren’t. On iPhone and iPad you can share only some of your contacts.</li>
+      <li><strong>Calendar:</strong> the title, place, date and time of events in the calendars you choose are copied, from the past month to as far as 12 months ahead. PDAEmu also checks whether you declined an event, so that it can leave it out.</li>
+      <li>PDAEmu only reads your contacts and calendar. It never changes them, and it doesn’t send them to the developer or anyone else.</li>
+      <li>The copies are kept in the Psion’s memory with everything else there, and in any states you save afterwards. Programs on the Psion can use them, so they can leave your device if you send them from the Psion, save its files somewhere else, or back up your device.</li>
+      <li>To remove copied entries, delete them on the Psion, or erase the Psion. Saved states made after a copy have them too, so delete those as well. Turning off access stops new copies, but doesn’t remove ones already on the Psion.</li>
+      </ul>
       <h2 id="internet">Using the internet from the Psion</h2>
       <p>The virtual modem and virtual network card let programs on the Psion use your device’s internet connection. When you use them:</p>
       <ul>
@@ -108,10 +117,11 @@
       <ul>
       <li><strong>Microphone:</strong> used only while you record with the Psion’s own Record app. The recording is kept in a file on the Psion.</li>
       <li><strong>Local network:</strong> used only when a program on the Psion connects to a device on your network, such as a web page on your own server.</li>
+      <li><strong>Contacts and calendar:</strong> read only to <a href="#contacts-calendar">copy them to the Psion</a> when you ask. Apple calls the calendar permission “full access”, but PDAEmu only reads.</li>
       <li><strong>Clipboard:</strong> read only when you choose to paste text to the Psion.</li>
       <li><strong>Files:</strong> PDAEmu reads the files you choose, and saves files where you choose.</li>
       </ul>
-      <p>You can turn off the microphone and local network at any time in your device’s settings.</p>
+      <p>You can turn off the microphone, local network, contacts and calendar at any time in your device’s settings.</p>
       <h2 id="deleting-your-data">Deleting your data</h2>
       <p>You can delete saved states and memory card files at any time. <strong>Erase</strong> clears the Psion’s internal disk. On iPhone and iPad, deleting PDAEmu removes its ROMs, files, saved states and settings from the device, so copy out anything you want to keep first. On a Mac, moving PDAEmu to the Trash leaves them behind: to remove them, also delete the <code>com.stewartdunn.pdaemu</code> folder in <code>~/Library/Containers</code>, which Finder may show as PDAEmu. Backups keep their own copies until you delete them.</p>
       <h2 id="contacting-support">Contacting support</h2>
@@ -121,7 +131,7 @@
       <h2 id="website">Visiting this website</h2>
       <p>These pages, and the Mac download, are hosted on Cloudflare and GitHub. The host that delivers a page processes your IP address, including for security purposes. See <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s privacy policy</a> and <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub’s hosting data-collection information</a>.</p>
       <h2 id="children-and-changes">Children and policy changes</h2>
-      <p>PDAEmu does not ask for personal information. If a child has sent personal information by email, contact support. This policy will be updated if the app’s data practices change. For privacy questions, contact <a href="mailto:appsupport@app.sdmail.net">appsupport@app.sdmail.net</a>.</p>
+      <p>PDAEmu does not ask you to give personal information to the developer. If a child has sent personal information by email, contact support. This policy will be updated if the app’s data practices change. For privacy questions, contact <a href="mailto:appsupport@app.sdmail.net">appsupport@app.sdmail.net</a>.</p>
     </main>
   </div>
 </body>
