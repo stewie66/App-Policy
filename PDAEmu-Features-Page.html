@@ -15,7 +15,7 @@
     :root {
       color-scheme: light dark;
       --background: #f5f5fa; --surface: #ffffff; --text: #20202a; --secondary: #626273;
-      --accent: #2d3b96; --accent-soft: rgba(45, 59, 150, 0.11); --sky: #2f8cff; --warm: #34c759;
+      --accent: #0b6470; --accent-soft: rgba(11, 100, 112, 0.11); --sky: #2f8cff; --warm: #34c759;
       --border: #dedee9; --on-accent: #fff;
       --shadow: 0 24px 60px -24px rgba(20, 30, 40, 0.35);
       --window: #ffffff; --sidebar: #ececf1; --bubble-in: #e9e9eb;
@@ -23,7 +23,7 @@
     }
     @media (prefers-color-scheme: dark) {
       :root { --background: #17171c; --surface: #22222a; --text: #f0f0f5; --secondary: #bbbbca;
-        --accent: #ffd052; --accent-soft: rgba(255, 208, 82, 0.14); --border: #41414d; --on-accent: #17171c;
+        --accent: #5fd6c6; --accent-soft: rgba(95, 214, 198, 0.14); --border: #41414d; --on-accent: #17171c;
         --shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.7);
         --window: #1e1e23; --sidebar: #2a2a31; --bubble-in: #35353c; }
     }
@@ -55,8 +55,8 @@
     .hero .wrap > * { min-width: 0; }
     .eyebrow { display: inline-block; padding: 4px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: 0.85rem; margin-bottom: 16px; }
     h1 { margin: 0 0 18px; font-size: clamp(2.3rem, 5.5vw, 3.6rem); line-height: 1.05; letter-spacing: -0.045em; }
-    h1 .accent { background: linear-gradient(100deg, #2d3b96, #4a5cc9 55%, #2d3b96); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    @media (prefers-color-scheme: dark) { h1 .accent { background-image: linear-gradient(100deg, #ffc72c, #ffe08a 55%, #ffc72c); } }
+    h1 .accent { background: linear-gradient(100deg, #0b6470, #148f8a 55%, #0b6470); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    @media (prefers-color-scheme: dark) { h1 .accent { background-image: linear-gradient(100deg, #3cc7b6, #a5ece1 55%, #3cc7b6); } }
     .lede { font-size: 1.2rem; color: var(--secondary); margin: 0 0 28px; max-width: 36ch; }
     .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
     .button { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px; font-weight: 600; text-decoration: none; border: 1px solid transparent; background: var(--accent); color: var(--on-accent); }
@@ -94,11 +94,11 @@
     .split .card li + li { margin-top: 6px; }
 
     /* Privacy band */
-    .band { background: linear-gradient(135deg, #35439f, #1f2a6e 60%, #161d4d); color: #eef0ff; border-radius: 28px; padding: 40px; display: grid; grid-template-columns: 1.5fr 1fr; gap: 32px; align-items: center; }
+    .band { background: linear-gradient(135deg, #0f6e70, #0a5763 60%, #073c47); color: #eafaf8; border-radius: 28px; padding: 40px; display: grid; grid-template-columns: 1.5fr 1fr; gap: 32px; align-items: center; }
     .band > * { min-width: 0; }
     .band h2 { color: #fff; }
-    .band p { color: #d5daf8; margin: 0; }
-    .band ul { margin: 0; padding-left: 20px; color: #eef0ff; }
+    .band p { color: #cdebe8; margin: 0; }
+    .band ul { margin: 0; padding-left: 20px; color: #eafaf8; }
     .band li + li { margin-top: 6px; }
     .band a { color: #fff; }
 
@@ -400,7 +400,7 @@
             <h2>The source</h2>
             <p>The complete emulator core, as changed for PDAEmu, is on GitHub with a list of every change and all the licences. It includes the source of every Mozilla-licensed file in the app.</p>
           </div>
-          <div><a class="button" style="background: #fff; color: #1f2a6e" href="https://github.com/stewie66/PDAEmu-Core">PDAEmu-Core on GitHub</a><p style="margin-top: 12px; font-size: .9rem">For version 1.0 (27), see tag <a href="https://github.com/stewie66/PDAEmu-Core/tree/1.0-27">1.0-27</a>.</p></div>
+          <div><a class="button" style="background: #fff; color: #0a5763" href="https://github.com/stewie66/PDAEmu-Core">PDAEmu-Core on GitHub</a><p style="margin-top: 12px; font-size: .9rem">For version 1.0 (27), see tag <a href="https://github.com/stewie66/PDAEmu-Core/tree/1.0-27">1.0-27</a>.</p></div>
         </div>
       </div>
     </section>

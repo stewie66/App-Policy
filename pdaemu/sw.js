@@ -1,6 +1,6 @@
 // Keeps the whole app on this device, so it opens without the internet.
 // build.mjs fills these in: a version, and each file with a hash of what's in it.
-const VERSION = '694079b2c191';
+const VERSION = '310d0e34ec11';
 const FILES = [
   [
     "app.js",
@@ -36,19 +36,19 @@ const FILES = [
   ],
   [
     "icons/icon-180.png",
-    "sha384-ayC99yQqiT1Vh0me/i3Kw2YKwKxHu6tQnS9PsVRGGVyDqpeev3mB1mznTJy90tNi"
+    "sha384-CV6Uk7SoBTcvlO7gAnTXtUsBIDVa7rPfi2cGDyWpgCVTkCULkFJZaeJ+/9IJusJy"
   ],
   [
     "icons/icon-192.png",
-    "sha384-akV2ip0Ycx56G/jUwMiRJ6NrYk7o3TamlJUQreprE555Xymb9Ja15aCK4FZMrXjG"
+    "sha384-8P0i/FYNBPR58hg4VUxAOHUsGYgoEXDXgZTN8SWL+9YcLiTja5hLjWHPgQ6mBnpU"
   ],
   [
     "icons/icon-512.png",
-    "sha384-y3LsBiQGj9KwWbeRaSQ9ypjNrCnC9vQPaagPP79Z7ssoy1a2SdPqUj1o8Mf0ETpw"
+    "sha384-6sR2QJOjpcAzvbfuJtLZIVNToB310CK4daJCTcH7jgDPWeB+qWPWC11zQqYSUQTc"
   ],
   [
     "./",
-    "sha384-9R81dYSveyGBbsfuccPvBzoP0GN4pL+LYPtm3PKxfphH2YOrNSOXM/A1Sc/M2+27"
+    "sha384-b47UsgpyRU9jsdjX7ZUXdNKs7S2xIg2tiroPFw9/IVrUz34I1dorb//D5QT6/R6y"
   ],
   [
     "input.js",
