@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>PDAEmu privacy policy</title>
+  <meta name="description" content="How PDAEmu handles your ROM, your files and the internet.">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --background: #f5f5fa;
+      --surface: #ffffff;
+      --text: #20202a;
+      --secondary: #626273;
+      --accent: #2d3b96;
+      --border: #dedee9;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--background); color: var(--text); }
+    .page { max-width: 820px; margin: 0 auto; padding: 32px 24px 48px; }
+    .site-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      margin-bottom: 24px;
+    }
+    .brand { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.03em; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+    nav a { display: inline-block; padding: 8px 0; }
+    nav a[aria-current="page"] { font-weight: 700; }
+    main {
+      padding: clamp(24px, 5vw, 48px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+    }
+    h1 { margin: 0 0 24px; font-size: clamp(1.8rem, 5vw, 2.4rem); line-height: 1.2; letter-spacing: -0.04em; }
+    h2 { margin: 36px 0 12px; font-size: 1.25rem; line-height: 1.35; letter-spacing: -0.02em; }
+    h3 { margin: 24px 0 8px; font-size: 1.05rem; line-height: 1.35; }
+    p { margin: 0 0 18px; }
+    ul, ol { margin: 0 0 18px; padding-left: 24px; }
+    li + li { margin-top: 8px; }
+    a { color: var(--accent); text-underline-offset: 0.18em; overflow-wrap: anywhere; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+    .draft-note { color: var(--secondary); padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+    .skip-link { position: absolute; top: 8px; left: 8px; transform: translateY(-200%); padding: 8px 16px; background: var(--surface); z-index: 1; }
+    .skip-link:focus { transform: none; }
+    main > :last-child { margin-bottom: 0; }
+    @media (prefers-color-scheme: dark) {
+      :root { --background: #17171c; --surface: #22222a; --text: #f0f0f5; --secondary: #bbbbca; --accent: #ffd052; --border: #41414d; }
+    }
+    @media (max-width: 480px) {
+      .page { padding: 24px 16px 32px; }
+      main { border-radius: 20px; }
+    }
+    @media print {
+      :root { color-scheme: light; --surface: #fff; --text: #000; --secondary: #333; --accent: #000; }
+      body { background: #fff; }
+      .page { max-width: none; padding: 0; }
+      .site-header, .skip-link { display: none; }
+      main { border: 0; padding: 0; }
+      h2 { break-after: avoid; }
+      p, li { orphans: 3; widows: 3; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div class="page">
+    <header class="site-header">
+      <span class="brand">PDAEmu</span>
+      <nav aria-label="Support and privacy">
+        <a href="PDAEmu-Features-Page.html">Features</a>
+        <a href="PDAEmu-Support-Page.html">Support</a>
+        <a href="PDAEmu-Privacy-Page.html" aria-current="page">Privacy policy</a>
+      </nav>
+    </header>
+    <main id="content" tabindex="-1">
+      <h1>PDAEmu privacy policy</h1>
+      <p><strong>Updated:</strong> 28 December 2026</p>
+      <p><strong>App:</strong> PDAEmu for iPhone, iPad and Mac<br>
+<strong>Developer:</strong> Stewart Dunn<br>
+<strong>Privacy contact:</strong> <a href="mailto:appsupport@app.sdmail.net">appsupport@app.sdmail.net</a></p>
+      <h2 id="summary">Summary</h2>
+      <p>PDAEmu sends no data to the developer. If you test it through TestFlight, Apple shares some <a href="#testflight">testing information</a>. The app has no account, no advertising, no analytics and no tracking, and there is no PDAEmu server. Your ROM, your files and everything on the Psion stay on your device unless you send them somewhere yourself. PDAEmu uses the internet only when a program on the Psion does, through the modem or network card.</p>
+      <h2 id="rom">Your ROM</h2>
+      <p>PDAEmu keeps a copy of each ROM file you add inside the app on your device. It isn’t uploaded, and it’s left out of device backups.</p>
+      <h2 id="psion">What’s on the Psion</h2>
+      <p>The Psion’s memory, its files, your saved states and the pictures that go with them are kept in the app’s own storage on your device. Files on the Psion’s memory card are in the PDAEmu folder in the Files app on iPhone and iPad, and in the app’s own storage on a Mac. Your settings are kept on the device too. Your operating system may include all of these, except the ROM, in device backups under Apple’s backup settings; see <a href="https://www.apple.com/legal/privacy/">Apple’s privacy policy</a>.</p>
+      <h2 id="internet">Using the internet from the Psion</h2>
+      <p>The modem and network card let programs on the Psion use your device’s internet connection. When you use them:</p>
+      <ul>
+      <li>PDAEmu connects from your device to the websites, mail servers and other computers that you or the Psion’s programs choose. As with any browser, they receive your IP address and what you send them, and handle it under their own privacy policies. A web page can also load content from other companies, and run its own scripts.</li>
+      <li>Your device looks up the names of those computers with its usual DNS service.</li>
+      <li>Web pages are fetched and simplified, or turned into pictures, on your device. PDAEmu keeps no cookies or browsing history of its own. The Psion’s browser may keep its own cookies, history and saved pages in the Psion’s memory.</li>
+      <li>The Psion’s own programs don’t use modern encryption. PDAEmu uses a secure connection to websites that need one, but mail and other programs may send everything, including passwords, without encryption. Don’t use the Psion for passwords, payments or anything private.</li>
+      </ul>
+      <p>The developer can’t see any of this.</p>
+      <h2 id="permissions">Permissions</h2>
+      <ul>
+      <li><strong>Microphone:</strong> used only while you record with the Psion’s own Record app. The recording is kept in a file on the Psion.</li>
+      <li><strong>Local network:</strong> used only when a program on the Psion connects to a device on your network, such as a web page on your own server.</li>
+      <li><strong>Clipboard:</strong> read only when you choose to paste text to the Psion.</li>
+      <li><strong>Files:</strong> PDAEmu reads the files you choose, and saves files where you choose.</li>
+      </ul>
+      <p>You can turn off the microphone and local network at any time in your device’s settings.</p>
+      <h2 id="deleting-your-data">Deleting your data</h2>
+      <p>You can delete saved states and memory card files at any time. <strong>Erase</strong> clears the Psion’s internal disk. On iPhone and iPad, deleting PDAEmu removes its ROMs, files, saved states and settings from the device, so copy out anything you want to keep first. On a Mac, moving PDAEmu to the Trash leaves them behind: to remove them, also delete the <code>com.stewartdunn.pdaemu</code> folder in <code>~/Library/Containers</code>, which Finder may show as PDAEmu. Backups keep their own copies until you delete them.</p>
+      <h2 id="contacting-support">Contacting support</h2>
+      <p>If you email support, the developer and the email service used to receive support messages process your email address and anything you choose to send in order to respond. If you attach a file to explain a problem, it is used only for that purpose. Please don’t send ROM files. Support correspondence is kept only as long as needed to resolve your request, then deleted. To request deletion of a support message, contact <a href="mailto:appsupport@app.sdmail.net">appsupport@app.sdmail.net</a>.</p>
+      <h2 id="testflight">TestFlight</h2>
+      <p>If you test PDAEmu through TestFlight, Apple collects crash logs, usage information and any feedback you send, and shares them with the developer. They may include your name and email address. The developer uses them only to fix and improve PDAEmu. See <a href="https://www.apple.com/legal/privacy/data/en/test-flight/">Apple’s TestFlight privacy information</a>.</p>
+      <h2 id="website">Visiting this website</h2>
+      <p>These pages, and the Mac download, are hosted on Cloudflare and GitHub. The host that delivers a page processes your IP address, including for security purposes. See <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s privacy policy</a> and <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub’s hosting data-collection information</a>.</p>
+      <h2 id="children-and-changes">Children and policy changes</h2>
+      <p>PDAEmu does not ask for personal information. If a child has sent personal information by email, contact support. This policy will be updated if the app’s data practices change. For privacy questions, contact <a href="mailto:appsupport@app.sdmail.net">appsupport@app.sdmail.net</a>.</p>
+    </main>
+  </div>
+</body>
+</html>
