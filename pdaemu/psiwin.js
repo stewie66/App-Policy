@@ -1,8 +1,8 @@
 // A small PsiWin: the link's switch, and the Psion's files. A port of PsiWinModel and PsiWinView.
 import { numberedName, usableName } from './card.js';
 import { isInstaller, kindOfContents, kinds } from './files.js';
+import { $, badge, describeSize, element, fileRow, saveToDevice, showActions } from './sheets.js';
 
-const $ = (id) => document.getElementById(id);
 const DOCUMENTS = 'C:\\Documents\\';
 /** Above this, the memory card is much quicker than the cable. */
 const LARGEST_FOR_CABLE = 1_000_000;
@@ -20,22 +20,7 @@ const enclosing = (path) => {
 };
 const isInstallerName = ({ name, isFolder }) => !isFolder && name.toLowerCase().endsWith('.sis');
 const kindName = (file) => (isInstallerName(file) ? 'App installer' : kinds[file.kind]?.name ?? 'File');
-const describeSize = (size) => (size < 1000 ? `${size} bytes`
-  : size < 1_000_000 ? `${Math.round(size / 1000)} KB` : `${(size / 1_000_000).toFixed(1)} MB`);
 const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
-
-const element = (tag, className, text) => {
-  const result = document.createElement(tag);
-  if (className) result.className = className;
-  if (text !== undefined) result.textContent = text;
-  return result;
-};
-const button = (className, text, action) => {
-  const result = element('button', className, text);
-  result.type = 'button';
-  result.onclick = action;
-  return result;
-};
 
 /** `send(type, details, transfer)` goes to the worker, and `ask` shows a message. */
 export function createPsiWin({ send, ask, notify }) {
@@ -76,7 +61,7 @@ export function createPsiWin({ send, ask, notify }) {
   // Connecting
 
   async function connect() {
-    if (!model || phase === 'connecting' || phase === 'connected') return;
+    if (!model?.hasSerialLink || phase === 'connecting' || phase === 'connected') return;
     const mine = ++connection;
     phase = 'connecting';
     show();
@@ -260,49 +245,28 @@ export function createPsiWin({ send, ask, notify }) {
     const path = folder + file.name;
     run(file.name, false, `Couldn’t Save “${file.name}”`, async () => {
       const data = await request('read', { path, size: file.size, kind: file.kind });
-      const saved = new File([data], file.name, { type: 'application/octet-stream' });
-      // Sharing needs a tap of its own, because the one that asked for this was too long ago.
-      if (navigator.canShare?.({ files: [saved] }) && navigator.maxTouchPoints > 0) {
-        if (!(await ask(`“${file.name}” Is Ready`, 'Save it to Files, or share it.', 'Save…', { isDestructive: false }))) return;
-        await navigator.share({ files: [saved] }).catch((error) => {
-          if (error.name !== 'AbortError') throw error;
-        });
-      } else {
-        const link = element('a');
-        link.href = URL.createObjectURL(saved);
-        link.download = file.name;
-        link.click();
-        setTimeout(() => URL.revokeObjectURL(link.href), 60_000);
-        notify(`“${file.name}” is in your downloads.`);
-      }
+      await saveToDevice(file.name, data, { ask, notify });
     });
   }
 
   // On the Psion
 
-  function showActions(file) {
+  function showFile(file) {
     const path = folder + file.name;
-    const action = (title, act, className = 'row') => button(className, title, () => {
-      $('file-actions').close();
-      act();
-    });
-    const actions = [action('Save to This Device…', () => save(file))];
+    const actions = [['Save to This Device…', () => save(file)]];
     if (isInstallerName(file)) {
-      actions.push(action('Install', () =>
-        run(file.name, true, `Couldn’t Install “${file.name}”`, () => startInstaller(file.name, folder))));
+      actions.push(['Install', () =>
+        run(file.name, true, `Couldn’t Install “${file.name}”`, () => startInstaller(file.name, folder))]);
     } else if (kinds[file.kind]?.program) {
-      actions.push(action('Open on the Psion', () =>
+      actions.push(['Open on the Psion', () =>
         run(file.name, true, `Couldn’t Open “${file.name}”`, () =>
-          request('open', { path, kind: file.kind, mayBeOpen: true }))));
+          request('open', { path, kind: file.kind, mayBeOpen: true }))]);
     }
-    actions.push(action('Delete…', async () => {
+    actions.push(['Delete…', async () => {
       if (!(await ask(`Delete “${file.name}” from the Psion?`, 'You can’t undo this.', 'Delete'))) return;
       run(file.name, true, `Couldn’t Delete “${file.name}”`, () => request('delete', { path }));
-    }, 'row destructive'));
-    $('file-title').textContent = file.name;
-    $('file-details').textContent = `${kindName(file)} · ${describeSize(file.size)}`;
-    $('file-list-actions').replaceChildren(...actions);
-    $('file-actions').showModal();
+    }, true]);
+    showActions(file.name, `${kindName(file)} · ${describeSize(file.size)}`, actions);
   }
 
   // What's shown
@@ -367,18 +331,14 @@ export function createPsiWin({ send, ask, notify }) {
     $('psiwin-count').textContent = `${count} ${count === 1 ? 'file' : 'files'}`;
     $('psiwin-files').replaceChildren(...files.map((file) => {
       const item = element('li');
-      const row = button('file-row', undefined, () => {
-        if (file.isFolder) openFolder(`${folder}${file.name}\\`); else showActions(file);
+      const row = fileRow({
+        name: file.name, mark: file.isFolder ? '›' : '⋯',
+        details: file.isFolder ? null : `${kindName(file)} · ${describeSize(file.size)}`,
+        picture: badge(file.isFolder ? 'folder' : isInstallerName(file) ? 'installer' : file.kind ?? 'file'),
+      }, () => {
+        if (file.isFolder) openFolder(`${folder}${file.name}\\`); else showFile(file);
       });
       row.disabled = !file.isFolder && Boolean(transfer);
-      const badge = element('span', 'badge');
-      badge.dataset.kind = file.isFolder ? 'folder' : isInstallerName(file) ? 'installer' : file.kind ?? 'file';
-      const text = element('span', 'file-text');
-      text.append(element('span', 'file-name', file.name));
-      if (!file.isFolder) text.append(element('span', 'file-kind', `${kindName(file)} · ${describeSize(file.size)}`));
-      const more = element('span', 'more', file.isFolder ? '›' : '⋯');
-      more.setAttribute('aria-hidden', 'true');
-      row.append(badge, text, more);
       item.append(row);
       return item;
     }));
@@ -403,6 +363,9 @@ export function createPsiWin({ send, ask, notify }) {
 
   return {
     answer,
+    /** Asks the worker for something, whether or not the link is on. */
+    request,
+    get isCopying() { return transfer !== null; },
     showProgress(progress) {
       if (!transfer) return;
       transfer.progress = progress;

@@ -16,6 +16,8 @@ const shapes = {
   system: '<path d="M3.5 6.5v11a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2H12L10 4.5H5.5a2 2 0 0 0-2 2z"/>',
   email: '<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/>',
   web: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5 5 12 0 17-5-5-5-12 0-17z"/>',
+  data: '<rect x="3.5" y="9" width="17" height="11" rx="2"/><path d="M5.5 6h13M7.5 3.5h9M7.5 13h9M7.5 16.5h5"/>',
+  world: '<circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="3.8" ry="8.5"/><path d="M3.5 12h17M5 7.7h14M5 16.3h14"/>',
   sheet: '<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 9.7h17M3.5 14.3h17M9.2 5v14M14.8 5v14"/>',
   contacts: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="10.5" r="2.5"/><path d="M7.5 19c0-5 9-5 9 0"/>',
   agenda: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 9.5h16M8.5 3v3.5M15.5 3v3.5M8 13h.01M12 13h.01M16 13h.01M8 16.5h.01M12 16.5h.01"/>',

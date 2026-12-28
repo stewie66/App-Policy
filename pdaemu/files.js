@@ -44,7 +44,7 @@ const messages = {
   noAnswer: 'The Psion stopped answering. Check that the link is on, then try again.',
   off: 'The Psion stopped answering. Check that the link is on, then try again.',
   cancelled: 'It was cancelled.',
-  fileInUse: 'The file is open on the Psion, and PsiWin couldn’t close it. Close it there, then try again.',
+  fileInUse: 'The file is open on the Psion, and PDALink couldn’t close it. Close it there, then try again.',
   fileMissing: 'The file isn’t on the Psion any more.',
   diskFull: 'There isn’t enough room on the Psion’s disk. Try the memory card, or delete something.',
   badName: 'The Psion can’t use that name. Try a shorter one with plain letters.',

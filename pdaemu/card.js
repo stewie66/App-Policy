@@ -1,5 +1,6 @@
 // The files on a CompactFlash card image: one FAT16 partition with long file names, laid out the
-// way EPOC formats its own cards. Paths use "/" between names and ignore case, as EPOC does.
+// way EPOC formats its own cards. A Series 3mx's RAM pack is simpler: it has no partitions, and only
+// short names. Paths use "/" between names and ignore case, as EPOC does.
 
 const SECTOR = 512;
 const ENTRY = 32;
@@ -16,6 +17,8 @@ export class CardError extends Error {
 }
 
 const bytesOf = (text) => new TextEncoder().encode(text);
+/** How a pack that a Series 3mx formatted starts. */
+const PACK_START = [0xeb, 0xfe, 0x90, ...bytesOf('PSION1.0')];
 const checksum = (short) =>
   short.reduce((sum, byte) => (((sum >> 1) | (sum << 7)) + byte) & 0xff, 0);
 
@@ -25,10 +28,15 @@ export class CardVolume {
     this.image = image;
     this.view = new DataView(image.buffer, image.byteOffset, image.byteLength);
     const unreadable = () => new CardError('unreadable');
-    if (image.length <= 64 * SECTOR || image[510] !== 0x55 || image[511] !== 0xaa) throw unreadable();
-    const partition = this.#u32(0x1be + 8) * SECTOR;
-    if (![0x04, 0x06, 0x0e].includes(image[0x1be + 4]) || partition + SECTOR > image.length
-      || this.#u16(partition + 11) !== SECTOR) throw unreadable();
+    if (image.length <= 64 * SECTOR) throw unreadable();
+    this.hasShortNames = PACK_START.every((byte, index) => image[index] === byte);
+    let partition = 0;
+    if (!this.hasShortNames) {
+      if (image[510] !== 0x55 || image[511] !== 0xaa
+        || ![0x04, 0x06, 0x0e].includes(image[0x1be + 4])) throw unreadable();
+      partition = this.#u32(0x1be + 8) * SECTOR;
+    }
+    if (partition + SECTOR > image.length || this.#u16(partition + 11) !== SECTOR) throw unreadable();
     const sectorsPerCluster = image[partition + 13];
     const sectors = this.#u16(partition + 19) || this.#u32(partition + 32);
     this.bytesPerCluster = sectorsPerCluster * SECTOR;
@@ -43,6 +51,8 @@ export class CardVolume {
       || end > image.length || this.dataOffset >= end) throw unreadable();
     this.clusterCount = Math.min(
       Math.floor((end - this.dataOffset) / this.bytesPerCluster), this.fatSize / 2 - 2);
+    // A smaller disk has a FAT with entries of 12 bits.
+    if (this.clusterCount < 4085) throw unreadable();
   }
 
   /** An empty 32 MB card. */
@@ -80,6 +90,26 @@ export class CardVolume {
     const volume = new CardVolume(image);
     volume.#tagSectors(volume.rootOffset, volume.rootSize);
     return volume;
+  }
+
+  /** An empty 8 MB RAM pack, the biggest there is. */
+  static formattedPack() {
+    const sectors = 16384;
+    const image = new Uint8Array(sectors * SECTOR);
+    const view = new DataView(image.buffer);
+    image.set(PACK_START);
+    view.setUint16(11, SECTOR, true);
+    image[13] = 1; // Sectors in a cluster.
+    view.setUint16(14, 1, true);
+    image[16] = 1; // Copies of the FAT.
+    view.setUint16(17, 512, true);
+    view.setUint16(19, sectors, true);
+    image[21] = 0xfe;
+    view.setUint16(22, 64, true);
+    image[38] = 0x29;
+    view.setUint32(39, crypto.getRandomValues(new Uint32Array(1))[0] || 1, true);
+    image.set([0xfe, 0xff, 0xff, 0xff], SECTOR);
+    return new CardVolume(image);
   }
 
   // Reading
@@ -124,20 +154,52 @@ export class CardVolume {
 
   // Changing
 
-  /** Adds a file. If its name is taken it gets a number. Returns the name it got. */
-  add(fileName, data, date = new Date()) {
-    const wanted = usableName(fileName);
-    const taken = new Set(this.#entries(0).map((entry) => entry.name.toLowerCase()));
+  /**
+   * Adds a file to a folder at the top of the card, which is made if it isn't there, or to the top
+   * itself. If its name is taken it gets a number, or with `isOnce` the one that's there stays as it
+   * is. Returns the name it got.
+   */
+  add(fileName, data, { folder = '', isOnce = false, date = new Date() } = {}) {
+    const wanted = this.hasShortNames ? usableShortName(fileName) : usableName(fileName);
+    const cluster = folder ? this.#folder(folder, date) : 0;
+    const taken = new Set(this.#entries(cluster).map((entry) => entry.name.toLowerCase()));
+    if (isOnce && taken.has(wanted.toLowerCase())) return wanted;
     let name = wanted;
-    for (let number = 2; taken.has(name.toLowerCase()); number++) name = numberedName(wanted, number);
+    for (let number = 2; taken.has(name.toLowerCase()); number++) {
+      name = (this.hasShortNames ? numberedShortName : numberedName)(wanted, number);
+    }
     const first = this.#store(data)[0] ?? 0;
     try {
-      this.#addEntry(0, name, { attributes: 0x20, cluster: first, size: data.length, date });
+      this.#addEntry(cluster, name, { attributes: 0x20, cluster: first, size: data.length, date });
     } catch (error) {
-      if (first) for (const cluster of this.#chain(first)) this.#setNext(cluster, 0);
+      this.#release(first);
       throw error;
     }
     return name;
+  }
+
+  /** The first cluster of a folder at the top of the card, which is made if it isn't there. */
+  #folder(name, date) {
+    const existing = this.#find(name);
+    if (existing?.isFolder) return existing.cluster;
+    if (existing) throw new CardError('nameTaken');
+    const [cluster] = this.#store(new Uint8Array(this.bytesPerCluster));
+    this.#tagSectors(this.#offset(cluster), this.bytesPerCluster);
+    ['.', '..'].forEach((link, index) => {
+      const entry = this.#offset(cluster) + index * ENTRY;
+      this.image.set(bytesOf(link.padEnd(11)), entry);
+      this.image[entry + 11] = 0x10;
+      // The top of the card is 0.
+      this.view.setUint16(entry + 26, index === 0 ? cluster : 0, true);
+      this.#setDate(date, entry);
+    });
+    try {
+      this.#addEntry(0, name, { attributes: 0x10, cluster, size: 0, date });
+    } catch (error) {
+      this.#release(cluster);
+      throw error;
+    }
+    return cluster;
   }
 
   // Clusters
@@ -151,6 +213,11 @@ export class CardVolume {
     for (let copy = 0; copy < this.fatCount; copy++) {
       this.view.setUint16(this.fatOffset + copy * this.fatSize + cluster * 2, value, true);
     }
+  }
+
+  /** Frees a chain. An empty file has none, and starts at 0. */
+  #release(first) {
+    if (first) for (const cluster of this.#chain(first)) this.#setNext(cluster, 0);
   }
 
   #chain(first) {
@@ -225,7 +292,7 @@ export class CardVolume {
       const end = units.indexOf(0);
       const name = hasLongName
         ? String.fromCharCode(...(end < 0 ? units : units.slice(0, end)))
-        : displayName(short, this.image[slot + 12]);
+        : displayName(short, this.image[slot + 12], this.hasShortNames);
       const isFolder = (attributes & 0x10) !== 0;
       const cluster = this.#u16(slot + 26);
       if (!name || name.includes('/') || (isFolder && cluster < 2)) throw new CardError('unreadable');
@@ -247,9 +314,10 @@ export class CardVolume {
   }
 
   #addEntry(folder, name, { attributes, cluster, size, date }) {
-    const used = new Set(this.#entries(folder).map((entry) => entry.short.join()));
-    const short = shortName(name, used);
-    const units = Array.from({ length: name.length }, (_, index) => name.charCodeAt(index));
+    const short = this.hasShortNames ? exactShortName(name)
+      : shortName(name, new Set(this.#entries(folder).map((entry) => entry.short.join())));
+    const length = this.hasShortNames ? 0 : name.length;
+    const units = Array.from({ length }, (_, index) => name.charCodeAt(index));
     const nameSlots = Math.ceil(units.length / 13);
     if (units.length % 13) units.push(0);
     while (units.length % 13) units.push(0xffff);
@@ -272,13 +340,17 @@ export class CardVolume {
     this.image[slot + 11] = attributes;
     this.view.setUint16(slot + 26, cluster, true);
     this.view.setUint32(slot + 28, size, true);
+    this.#setDate(date, slot);
+  }
+
+  #setDate(date, slot) {
     const year = Math.min(Math.max(date.getFullYear() - 1980, 0), 127);
     const time = (date.getHours() << 11) | (date.getMinutes() << 5) | (date.getSeconds() >> 1);
     this.view.setUint16(slot + 22, time, true);
     this.view.setUint16(slot + 24, (year << 9) | ((date.getMonth() + 1) << 5) | date.getDate(), true);
   }
 
-  /** Finds unused entries in a row. */
+  /** Finds unused entries in a row, in a longer folder if need be. The top of the card can't grow. */
   #freeSlots(folder, count) {
     let run = [];
     for (const slot of this.#slots(folder)) {
@@ -286,7 +358,12 @@ export class CardVolume {
       run.push(slot);
       if (run.length === count) return run;
     }
-    throw new CardError('full');
+    if (folder === 0) throw new CardError('full');
+    const last = this.#chain(folder).at(-1);
+    const [added] = this.#store(new Uint8Array(this.bytesPerCluster));
+    this.#tagSectors(this.#offset(added), this.bytesPerCluster);
+    this.#setNext(last, added);
+    return this.#freeSlots(folder, count);
   }
 
   /**
@@ -295,8 +372,11 @@ export class CardVolume {
    * EPOC keeps folders in memory, and when the card changes the core finds each old sector there
    * by its contents. It can't tell blank ones apart, so files added to them wouldn't show.
    * Nothing reads the number: an entry that starts with 0 is unused.
+   *
+   * EPOC reads a pack again when its door has been opened, so a pack doesn't need it.
    */
   #tagSectors(offset, count) {
+    if (this.hasShortNames) return;
     for (let sector = offset; sector < offset + count; sector += SECTOR) {
       this.view.setUint32(sector + SECTOR - 4, sector / SECTOR, true);
     }
@@ -305,10 +385,16 @@ export class CardVolume {
 
 // Names
 
-function displayName(short, caseFlags) {
+/** EPOC's characters from 128 on a Series 3mx, IBM code page 850. Browsers can't decode it. */
+const PACK_LETTERS = 'ÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜø£Ø×ƒáíóúñÑªº¿®¬½¼¡«»░▒▓│┤ÁÂÀ©╣║╗╝¢¥┐└┴┬├─┼ãÃ╚╔╩╦╠═╬¤ðÐÊËÈıÍÎÏ┘┌█▄¦Ì▀ÓßÔÒõÕµþÞÚÛÙýÝ¯´\u00ad±‗¾¶§÷¸°¨·¹³²■\u00a0';
+
+function displayName(short, caseFlags, isOnPack) {
   const decoder = new TextDecoder('windows-1252');
+  const decode = (bytes) => (isOnPack
+    ? Array.from(bytes, (byte) => (byte < 128 ? String.fromCharCode(byte) : PACK_LETTERS[byte - 128])).join('')
+    : decoder.decode(bytes));
   const text = (from, to, isLower) => {
-    const trimmed = decoder.decode(short.slice(from, to)).trim();
+    const trimmed = decode(short.slice(from, to)).trim();
     return isLower ? trimmed.toLowerCase() : trimmed;
   };
   const base = text(0, 8, caseFlags & 0x08);
@@ -354,4 +440,52 @@ export function usableName(name) {
     result = (suffix ? base : result).slice(0, 120 - suffix.length) + suffix;
   }
   return result.replace(/[ .]+$/, '') || '_';
+}
+
+// Short names, for a Series 3mx: up to eight characters, then a full stop and up to three more
+
+/** The character's uppercase form as it's stored in a short name, or null if it can't be. */
+function shortNameByte(character) {
+  const upper = character.toUpperCase();
+  const stored = upper.length === 1 ? upper : character;
+  if (/^[ -~]$/.test(stored)) return stored.charCodeAt(0);
+  const index = PACK_LETTERS.indexOf(stored);
+  return index < 0 ? null : index + 128;
+}
+
+const isShortNameCharacter = (character) => (/^[ -~]$/.test(character)
+  ? /[A-Za-z0-9_\-!#$%&'()@^{}~]/.test(character)
+  : /^\p{L}$/u.test(character) && shortNameByte(character) !== null);
+
+const joinShortName = (base, ending) => (ending ? `${base}.${ending}` : base);
+
+/** The base and the ending, without their full stop. */
+function shortNameParts(name) {
+  const [base, ending] = splitName(name);
+  return [base, ending.slice(1)];
+}
+
+/** The nearest name a Series 3mx can show and open. */
+export function usableShortName(name) {
+  const [base, ending] = shortNameParts(name.normalize('NFC'));
+  const clean = (text, length) => Array.from(text.replace(/\s/g, ''), (character) => {
+    if (character === '‘' || character === '’') return "'";
+    if (character === '–' || character === '—') return '-';
+    return isShortNameCharacter(character) ? character : '_';
+  }).slice(0, length).join('');
+  return joinShortName(clean(base, 8) || '_', clean(ending, 3));
+}
+
+/** `name` with a number, for when the name is taken: "Letter2.wrd". */
+export function numberedShortName(name, number) {
+  const [base, ending] = shortNameParts(usableShortName(name));
+  return joinShortName(base.slice(0, 8 - String(number).length) + number, ending);
+}
+
+/** The entry for a name that `usableShortName` has made fit. */
+function exactShortName(name) {
+  const [base, ending] = shortNameParts(name);
+  const short = Uint8Array.from([...base.padEnd(8), ...ending.padEnd(3)], shortNameByte);
+  if (short[0] === 0xe5) short[0] = 0x05;
+  return short;
 }

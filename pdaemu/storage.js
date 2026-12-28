@@ -7,6 +7,9 @@
 // memory-<hash>          Its memory, compressed, to restart from if the state can't be used
 // memory-number-<hash>   The save number of that
 // card-<model>           The memory card, compressed, and card-number-<model>
+// samples-<model>        There once its memory card has had the sample files
+// kept-<hash>-<id>       A state the user saved: its name, date and a picture of its screen, with
+// kept-state-<hash>-<id> and kept-memory-<hash>-<id>, as in state-<hash> and memory-<hash>
 //
 // Save numbers go up, so they tell which of these is the latest.
 

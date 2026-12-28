@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
   <!-- Nothing here can talk to any other server, so files stay on this device. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
-  <meta name="description" content="An emulator of the Psion Series 7, netBook and Series 5mx that works offline from your Home Screen.">
+  <meta name="description" content="An emulator of the Psion Series 7, netBook, Series 5mx and Series 3mx that works offline from your Home Screen.">
   <!-- Not linked from anywhere yet. Remove this line when it is, so search engines can list it. -->
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#171717">
@@ -38,7 +38,7 @@
   <main id="needs-rom" class="page" hidden>
     <img class="app-icon" src="icons/icon-180.png" alt="">
     <h1>Add Your Psion ROM</h1>
-    <p class="secondary">This app needs the ROM file from a Psion Series 7 or Series 5mx, or the OS.IMG file from a netBook. It isn’t included because it’s copyrighted. Your copy stays on this device.</p>
+    <p class="secondary">This app needs the ROM file from a Psion Series 7, Series 5mx or Series 3mx, or the OS.IMG file from a netBook. It isn’t included because it’s copyrighted. Your copy stays on this device.</p>
     <button id="choose-rom" type="button" class="prominent">Choose File…</button>
     <p class="secondary offline-status" role="status"></p>
     <p class="secondary credit">A modified version of <a href="https://joehaines.com/psion" target="_blank" rel="noopener">Psion Web Emulator by Joe Haines</a></p>
@@ -50,7 +50,7 @@
       <button id="escape" type="button" aria-label="Escape"></button>
       <button id="paste" type="button" aria-label="Paste"></button>
       <button id="files" type="button" aria-label="Add Files"></button>
-      <button id="psiwin-toggle" type="button" aria-label="PsiWin" aria-pressed="false"></button>
+      <button id="psiwin-toggle" type="button" class="with-link" aria-label="PDALink" aria-pressed="false"></button>
       <button id="settings-button" type="button" aria-label="Settings"></button>
     </header>
     <div id="workspace">
@@ -63,9 +63,9 @@
         <p id="starting" role="status">Starting EPOC…</p>
       </div>
     </section>
-    <section id="psiwin" aria-label="PsiWin" hidden>
+    <section id="psiwin" aria-label="PDALink" hidden>
       <label class="row">
-        <span class="stacked"><strong>PsiWin Link</strong><span id="psiwin-status" role="status">Off</span></span>
+        <span class="stacked"><strong>PDALink</strong><span id="psiwin-status" role="status">Off</span></span>
         <input id="psiwin-switch" type="checkbox" role="switch">
       </label>
       <button id="psiwin-retry" type="button" class="row" hidden>Try Again</button>
@@ -82,7 +82,7 @@
         <button id="psiwin-copy" type="button" class="row">Copy to Psion…</button>
         <button id="psiwin-install" type="button" class="row">Install App…</button>
         <div class="folder-bar"><select id="psiwin-folder" aria-label="Folder"></select><span id="psiwin-count" class="secondary"></span></div>
-        <ul id="psiwin-files"></ul>
+        <ul id="psiwin-files" class="file-list"></ul>
       </div>
     </section>
     </div>
@@ -104,7 +104,10 @@
     <h3>Machine</h3>
     <div id="machines"></div>
     <button id="replace-rom" type="button" class="row">Add or Replace ROM…</button>
-    <p class="footer">With their ROMs, this app can be a Series 7, a netBook and a Series 5mx. Each has its own memory and files, and carries on where it was when you go back to it.</p>
+    <p class="footer">With their ROMs, this app can be a Series 7, a netBook, a Series 5mx and a Series 3mx. Each has its own memory and files, and carries on where it was when you go back to it.</p>
+    <h3>Saved States</h3>
+    <button id="show-states" type="button" class="row">Saved States…</button>
+    <p class="footer">Keep what the <span class="machine-name">Series 7</span> is doing now, and go back to it whenever you like.</p>
     <h3>Performance</h3>
     <dl>
       <div><dt>Speed</dt><dd id="speed">–</dd></div>
@@ -121,10 +124,11 @@
       <div><dt>Storage</dt><dd id="storage">–</dd></div>
     </dl>
     <button id="update" type="button" class="row" hidden>Update and Restart…</button>
-    <p class="footer">The Psion is saved as you work and when you leave, and carries on where it was next time, even if iOS closed the app. Now and then an update can restart it, which keeps your files but not unsaved changes, so it’s still worth saving with Ctrl+S. Removing the app from your Home Screen deletes everything in it.</p>
+    <p class="footer">The Psion is saved as you work and when you leave, and carries on where it was next time, even if iOS closed the app. Now and then an update can restart it, which keeps your files but not unsaved changes, so it’s still worth saving with <span class="save-key">Ctrl</span>+S. Removing the app from your Home Screen deletes everything in it.</p>
     <h3>Files</h3>
     <button id="add-files" type="button" class="row">Add Files to Disk <span class="card-disk">E</span>…</button>
-    <p class="footer">Files you add go on the Psion’s memory card. To see it, go to the System screen and press Ctrl+Q, or tap Menu and choose Disk, then Current disk. If the card is already open, change to another disk and back to see new files. To copy files back to this device, use PsiWin.</p>
+    <p class="footer without-link" hidden>Files you add go on the Psion’s memory pack. Each program looks for its files in its own folder there, so that’s where they go: WRD for Word, DAT for Data, AGN for Agenda and SPR for Sheet. Names can have eight letters and an ending of three, so longer ones are shortened. PDALink doesn’t work with a <span class="machine-name">Series 3mx</span> yet, so to copy a file back to this device, save it to disk <span class="card-disk">A</span> on the Psion, then tap the folder button above the screen.</p>
+    <p class="footer with-link">Files you add go on the Psion’s memory card. To see it, go to the System screen and press Ctrl+Q, or tap Menu and choose Disk, then Current disk. If the card is already open, change to another disk and back to see new files. To copy files back to this device, use PDALink.</p>
     <h3 class="machine-name">Series 7</h3>
     <dl><div><dt>ROM</dt><dd id="rom-version">–</dd></div></dl>
     <button id="restart" type="button" class="row">Restart Psion…</button>
@@ -132,12 +136,12 @@
     <h3>Keyboard</h3>
     <dl>
       <div><dt>Menu</dt><dd>Option</dd></div>
-      <div><dt>Fn</dt><dd>Command</dd></div>
+      <div><dt class="function-key">Fn</dt><dd>Command</dd></div>
       <div><dt>Esc</dt><dd>Esc or `</dd></div>
     </dl>
     <p class="footer">Those are for a hardware keyboard. On iPhone, the keys its own keyboard hasn’t got are just above it. For Ctrl+E, tap Ctrl, then E.</p>
     <h3>About</h3>
-    <dl><div><dt>Version</dt><dd>1.0 (2)</dd></div></dl>
+    <dl><div><dt>Version</dt><dd>1.0 (3)</dd></div></dl>
     <h3>Acknowledgements</h3>
     <a class="row" href="https://joehaines.com/psion" target="_blank" rel="noopener">Psion Web Emulator by Joe Haines</a>
     <a class="row" href="https://github.com/joehaines/psionEmulators/tree/774e230e8f9e9c4cf188b164910f6bb8d54609c6" target="_blank" rel="noopener">Emulator Source Code</a>
@@ -165,15 +169,32 @@
     <div id="file-list-actions"></div>
   </dialog>
 
+  <dialog id="card" aria-labelledby="card-title">
+    <div class="title-bar"><h2 id="card-title" tabindex="-1" autofocus>Files on Disk <span class="card-disk">A</span></h2><button type="button" class="done">Done</button></div>
+    <button id="add-to-card" type="button" class="row">Add Files…</button>
+    <ul id="card-files" class="file-list"></ul>
+    <p class="footer">Tap a file to save it to this device. Only files saved to disk <span class="card-disk">A</span> on the Psion are here.</p>
+  </dialog>
+
+  <dialog id="states" aria-labelledby="states-title">
+    <div class="title-bar"><h2 id="states-title" tabindex="-1" autofocus>Saved States</h2><button type="button" class="done">Done</button></div>
+    <button id="keep-state" type="button" class="row">Save State…</button>
+    <ul id="state-list" class="file-list" hidden></ul>
+    <p id="states-footer" class="footer"></p>
+  </dialog>
+
   <dialog id="licence" aria-labelledby="licence-title">
     <div class="title-bar"><h2 id="licence-title" tabindex="-1" autofocus></h2><button type="button" class="done">Done</button></div>
     <pre id="licence-text"></pre>
   </dialog>
 
   <dialog id="alert" class="alert" role="alertdialog" aria-labelledby="alert-title" aria-describedby="alert-message">
-    <h2 id="alert-title"></h2>
-    <p id="alert-message"></p>
-    <div class="buttons"><button id="alert-cancel" type="button">Cancel</button><button id="alert-confirm" type="button">OK</button></div>
+    <form id="alert-form">
+      <h2 id="alert-title"></h2>
+      <p id="alert-message"></p>
+      <input id="alert-text" type="text" autocomplete="off" spellcheck="false" hidden>
+      <div class="buttons"><button id="alert-cancel" type="button">Cancel</button><button id="alert-other" type="button" class="destructive" hidden></button><button id="alert-confirm" type="submit">OK</button></div>
+    </form>
   </dialog>
 </body>
 </html>

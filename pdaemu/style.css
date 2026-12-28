@@ -54,8 +54,8 @@ header button[aria-pressed=true] { background: var(--tint); }
 .strip .icon { width: min(24px, 5.4cqw); height: min(24px, 5.4cqw); }
 .strip span { font-size: 11px; line-height: 1.1; }
 @container (max-width: 700px) { .strip span { display: none; } }
-/* The Series 5mx's strips are narrower, and the one along the bottom is short. */
-@container (max-width: 1000px) { #panel:has(#bottom-strip:not([hidden])) .strip span { display: none; } }
+/* The Series 5mx's strips are narrower, and the one along the bottom is short. The Series 3mx's isn't. */
+@container (max-width: 1000px) { #panel:has(#bottom-strip:not([hidden])):has(#left-strip:not([hidden])) .strip span { display: none; } }
 #starting { position: absolute; inset: 0; margin: auto; height: 1.5em; text-align: center; color: var(--secondary); pointer-events: none; }
 
 /* Its keyboard */
@@ -78,6 +78,8 @@ header button[aria-pressed=true] { background: var(--tint); }
 /* The keys above a phone's own keyboard */
 #extra-keys { flex: none; position: relative; width: calc(100% - 8px); max-width: 560px; height: 49px; margin: 0 auto 3px; }
 #extra-keys .legend.word { font-size: 13px; }
+/* A Series 3mx has one more. */
+#extra-keys:has(:nth-child(10)) .legend.word { font-size: min(13px, 2.9vw); }
 #extra-keys .legend:has(+ .fn) { left: 50%; top: 38%; translate: -50% -50%; }
 /* The phone's keyboard already covers the home indicator. */
 .covered #emulator { position: relative; padding-bottom: 0; }
@@ -120,8 +122,8 @@ progress { width: 100%; height: 6px; accent-color: var(--tint); }
 #psiwin-count { white-space: nowrap; }
 select { font: inherit; font-size: 16px; color: var(--tint); background: transparent; border: 0; padding: 6px; min-width: 0; max-width: 100%; min-height: 36px; text-overflow: ellipsis; }
 option { color: CanvasText; background: Canvas; }
-#psiwin-files { list-style: none; margin: 0; padding: 0; border-radius: 10px; overflow: hidden; background: var(--raised); }
-#psiwin-files li + li { border-top: 1px solid #3a3a3c; }
+.file-list { list-style: none; margin: 0; padding: 0; border-radius: 10px; overflow: hidden; background: var(--raised); }
+.file-list li + li { border-top: 1px solid #3a3a3c; }
 .file-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 50px; padding: 6px 14px; text-align: start; }
 .file-row:active { background: #48484a; }
 .file-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
@@ -174,6 +176,7 @@ dialog {
   border: 0; border-radius: 16px; background: #1c1c1e; color: #fff; width: min(560px, 100vw - 24px); max-height: min(760px, 100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
   padding: 0 16px 16px; overflow: auto; overscroll-behavior: contain;
 }
+dialog:focus-visible { outline: none; }
 dialog::backdrop { background: rgb(0 0 0 / 0.55); }
 .title-bar { position: sticky; top: 0; z-index: 1; background: #1c1c1e; display: flex; align-items: center; justify-content: space-between; margin: 0 -16px; padding: 10px 16px; }
 dialog h2 { font-size: 17px; margin: 0; }
@@ -193,3 +196,9 @@ dd { margin: 0; color: var(--secondary); text-align: end; }
 .alert .buttons { display: flex; gap: 10px; }
 .alert button { flex: 1; min-height: 44px; border-radius: 22px; background: var(--raised); font-weight: 600; }
 .alert button.destructive { color: var(--red); }
+.alert:has(#alert-other:not([hidden])) .buttons { flex-direction: column-reverse; }
+.alert #alert-text { width: 100%; margin-bottom: 18px; padding: 10px 12px; border-radius: 10px; background: #111; color: #fff; text-align: start; font-size: 16px; }
+
+/* Saved states and the memory card's files */
+#states .file-list, #card .file-list { margin-top: 12px; }
+.state-picture { flex: none; width: 96px; max-height: 72px; object-fit: contain; border-radius: 6px; background: #000; }

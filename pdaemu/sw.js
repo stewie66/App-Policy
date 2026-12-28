@@ -1,10 +1,10 @@
 // Keeps the whole app on this device, so it opens without the internet.
 // build.mjs fills these in: a version, and each file with a hash of what's in it.
-const VERSION = '6b619cf58c4f';
+const VERSION = '694079b2c191';
 const FILES = [
   [
     "app.js",
-    "sha384-bnVhE4ZPmtQumho5hNtXQaNxkOCliZ+oBSxtUFCFLNAc+oA13ePAzBPLuP5YYeCL"
+    "sha384-niURxv/Y6mQQE2Wi8hB3SCNA2y0tFiXoB+ev4JYtldUvGM1qvIiWgDIn19Eq0yl2"
   ],
   [
     "audio.js",
@@ -12,23 +12,27 @@ const FILES = [
   ],
   [
     "card.js",
-    "sha384-J8b/2GPu9LeTpGIyWqmPk3do2aEmILBsI3axd3+IOifKuUc4kOUDI9TRg8uE8xY2"
+    "sha384-rYrYx27SXGMz0Wn9BQs1Q+UEtnogM+uxLlyWeaLk+WUlzz4skra8FTH0GRLB0Qf8"
+  ],
+  [
+    "cardfiles.js",
+    "sha384-BV7ihUjuSzOcwzANNaRimHBPmb5yNQgeEykAyge5BYKkhnL/LyxTL5JD5j3l2KAW"
   ],
   [
     "engine/psion.js",
-    "sha384-tB1oRK2iJziYR2GXn8t7hSAM2txml8PJkn6H2bwKmfnU7MgWsTYAQFcvN5EcG8RH"
+    "sha384-ndPrlcnQcN/U+Z0PrFalGRPZFVSVWXOmJj7iMBLnJBb87mG2ANYXJYIeDgfTTEbG"
   ],
   [
     "engine/psion.wasm",
-    "sha384-qnOdreFQC2Niz4KYvimkIkU9zOzo11FXNVRFczowDrQJumo/PBHqCkvcXbzyQNRz"
+    "sha384-KVL3DgtwZ4oKHV4Lxh746N7ol8QMwZitToBzWR3CIcVgl/v9mkcXqTTbYam51VFw"
   ],
   [
     "files.js",
-    "sha384-RTxsw2X+ISaF+eF7SPM8aU3dXUIhINeWJ3Dd0ZgKsQslxDaYip9CJcqDG4VxD8vO"
+    "sha384-WfuCoK7RkcgvpVlB+VOUMN6UBhD4w76f1rD1akahSX8GT0McejQ23aWD8Qu2Xhgl"
   ],
   [
     "icons.js",
-    "sha384-5JsWlPOq2FqIzfojqV0ZevuUeSWxvvzCY0Las0aovTv613USncOuXrAXZ5BVJ6dW"
+    "sha384-87O4na26WrSGxRr1dfujKR2mwJazLZfeWsv7QDrkLyFfDzmJP9dMrlVPv7jLQmL9"
   ],
   [
     "icons/icon-180.png",
@@ -44,7 +48,7 @@ const FILES = [
   ],
   [
     "./",
-    "sha384-TIzNgg0GGy3R5yDZ9Ax37rNoBCaK5uGGBzl6ZC/VTW9EADo/8HXy2jWhLfl80/jz"
+    "sha384-9R81dYSveyGBbsfuccPvBzoP0GN4pL+LYPtm3PKxfphH2YOrNSOXM/A1Sc/M2+27"
   ],
   [
     "input.js",
@@ -52,11 +56,11 @@ const FILES = [
   ],
   [
     "keyboard.js",
-    "sha384-BjD1IK/s2PYhPTmVCO0NAsvq2qbq5TEdSxeb/Wr/hXidqhA1b1OcZGd3m6tAAZtu"
+    "sha384-KptZ9WdAxDddkA84/Znyw3VWzs8UzSVmOe4vVxBrFmvGVLK17yRUGxF1Xg5eKS1x"
   ],
   [
     "keys.js",
-    "sha384-68exXUapQ8KiDCAXW8SDMVZGCg8P2mPefWfR8GwYiOWjfAvVj99K1lX83eRhLsdC"
+    "sha384-xO9kH4KiOpXP/M32paaCZqE+ku1vmCgH+U8sCDIFqJdpbedSfSTzGSLO+0cRb1B8"
   ],
   [
     "licences/more-licences.txt",
@@ -80,15 +84,15 @@ const FILES = [
   ],
   [
     "machine.js",
-    "sha384-6TZC2Tx3gZ7aEiv9NuxmZUb4i/GqdmWHM1TTbyVvDk68AvEebZN3S7zuC9HjyMTU"
+    "sha384-v9MnectZI9fEMn0UBuGRPpvnX95NjO4vXY1iurD220PN8D4H9ZeW1rJnI3lAuIGY"
   ],
   [
     "manifest.webmanifest",
-    "sha384-vLP8FGi+p4shWY9D/CroN61Ih2VGoTv0pzMBfo8dJa34JfNa24wyuOGXbk0dT/ZW"
+    "sha384-mQT8rP4CZEapTCGRWcF/i2MkCIwYp3k0YbclP5zFXfXt7UEvVsBPC8F6lcuZ5CvY"
   ],
   [
     "models.js",
-    "sha384-+G4olFqrA8dpPzGrtVh15Y/cZPHj4DxKwWYsK4mmhx/HYwYAr/CWxNHhZdoXBzEY"
+    "sha384-gX4+m0mYf2P4YqKt9JQuyiCYizLZPD0WpZJrW8goiqEO5xkY+/m1dYXsKeTc+ZRy"
   ],
   [
     "plp.js",
@@ -96,11 +100,19 @@ const FILES = [
   ],
   [
     "psiwin.js",
-    "sha384-AaMrubjOYbhPvP71wBcbFmcylXVdPudswV3GFTMiPBHfxc0F75h3S+EhYkuowGr8"
+    "sha384-GPRJpOgqaHEuO//jNeB+p0hq/xG7GYWZf5oQoxWVd1z+TAJN+6fkzN8+n1P7xFds"
+  ],
+  [
+    "samples.json",
+    "sha384-KspOSCdY8CcDfaQ8NLgBkBuNcFFZqj9JsoMx5Uzg//zFMsyqI21hG6UNr6Ogs00c"
   ],
   [
     "saver.js",
     "sha384-HpJqN7kIfimbM00Wp+kpp9ZsB1mk4y7/aC1UN5mdwZj5If6HRtP6kPVmV6O9PuxI"
+  ],
+  [
+    "sheets.js",
+    "sha384-Eny9s+jmIG9WD/qRimwRWLpmfyoFxR187TuLBUBOmxbe0R/1KzYZc1ptmDsoN2Eb"
   ],
   [
     "sound.js",
@@ -111,16 +123,20 @@ const FILES = [
     "sha384-5I0h9L2dYsEOHiLGULjnu8ZyslKdvsJoSuNH64Ow+iAG5TC0/u2nXUQp6gnVxmXp"
   ],
   [
+    "states.js",
+    "sha384-DHl/jWmH97qYQwsSQf32QCBo6RN4Qt6jLAI8DezO28QOy+WcxGf6j4z3/rhVy+3W"
+  ],
+  [
     "storage.js",
-    "sha384-55RXv9jBcAi3Dew2wLeLYdarlZ9jfbdOTuGS+YTu/DOI/X/8sTT6lv7du1ZAyFSM"
+    "sha384-H0e7IxFQ/z+73R4+3r8gIiyZ/JhftPaOVqGpqT+qpdbCmRFAkepJB6eKWmeDfbtP"
   ],
   [
     "style.css",
-    "sha384-BYupECElUj1JG5ncJOTaNmpPTvTbAdef8kVyhPpSZbd+T9SCnrUJ6kvujmUJpvy4"
+    "sha384-kVP2CeQhZliQVjoeDn9f7eIkrf+/+ZqitxHPnhD8RoZ1nRQR0bKi7Kd7ND3kIAV1"
   ],
   [
     "worker.js",
-    "sha384-PYDWwsZhOdf3HvdBnMGLdj0GjsaFUdPO/+OUpx4STwESM2PxAPWtjBDSvmm1NHfj"
+    "sha384-MRSXC/L6fWmqqoPfAd1+Zw1FvxhZE4Lk1axX3WuO0w58J/zs0gZXMsG/3qS/OztL"
   ]
 ];
 

@@ -7,10 +7,10 @@ const named = (legend, key, name, details = {}) =>
   ({ legend, key, name, width: 1, height: 1, leadingSpace: 0, ...details });
 
 /** A key for each character. A space in the other legends means that key hasn't got one. */
-function characters(text, { shifted = '', numLock = '', fn = '', width = 1, leadingSpace = 0 } = {}) {
+function characters(text, { shifted = '', numLock = '', fn = '', width = 1, leadingSpace = 0, model } = {}) {
   const legend = (legends, index) => (legends[index] ?? ' ').trim() || undefined;
   return Array.from(text, (character, index) => named(
-    character.toUpperCase(), strokeTyping(character).key, character,
+    character.toUpperCase(), strokeTyping(character, model).key, character,
     { shifted: legend(shifted, index), numLock: legend(numLock, index), fn: legend(fn, index), width, leadingSpace }));
 }
 
@@ -79,8 +79,38 @@ const series5mx = [
   ],
 ];
 
+const series3mx = [
+  [
+    named('Esc', Key.escape, 'Escape'),
+    ...characters('1234567890+', { shifted: '!"£$%^&?()=', fn: ' #\\~\'@{}[]', model: 'series3mx' }),
+    named('Del', Key.backspace, 'Delete', { width: 1.7 }),
+  ], [
+    named('Tab', Key.tab, 'Tab', { width: 1.5 }),
+    ...characters('qwertyuiop-', { shifted: '          _', model: 'series3mx' }),
+    named('Enter', Key.enter, 'Enter', { width: 1.2, height: 2 }),
+  ], [
+    named('Ctrl', Key.control, 'Control', { width: 1.7 }),
+    ...characters('asdfghjkl*', { shifted: '         :', model: 'series3mx' }),
+    ...characters('/', { shifted: ';', width: 0.8, model: 'series3mx' }),
+  ], [
+    named('Shift', Key.shift, 'Shift', { width: 2.2 }),
+    ...characters('zxcvbnm,.', { shifted: '       <>', model: 'series3mx' }),
+    named('▲', Key.up, 'Up', { fn: 'Pg Up' }),
+    named('Shift', Key.shift, 'Right Shift', { width: 1.5 }),
+  ], [
+    named('Psion', Key.function, 'Psion', { width: 1.7, leadingSpace: 0.5 }),
+    named('Menu', Key.menu, 'Menu'),
+    named('◆', Key.diamond, 'Diamond', { fn: 'Caps' }),
+    named('', Key.space, 'Space', { width: 5 }),
+    named('Help', Key.help, 'Help', { fn: 'Dial' }),
+    named('◀', Key.left, 'Left', { fn: 'Home' }),
+    named('▼', Key.down, 'Down', { fn: 'Pg Dn' }),
+    named('▶', Key.right, 'Right', { fn: 'End' }),
+  ],
+];
+
 /** The Series 7 and netBook have the same keys. */
-export const keysOf = (model) => (model === 'series5mx' ? series5mx : series7);
+export const keysOf = (model) => ({ series5mx, series3mx })[model] ?? series7;
 
 /**
  * What a phone's own keyboard hasn't got, to go above it. Shift is for selecting with the arrows.
@@ -88,8 +118,10 @@ export const keysOf = (model) => (model === 'series5mx' ? series5mx : series7);
  */
 export function extraKeysOf(model) {
   const all = keysOf(model).flat();
-  return [[Key.tab, Key.shift, Key.control, Key.function, Key.menu, Key.left, Key.up, Key.down, Key.right]
-    .map((key) => ({ ...all.find((one) => one.key === key), width: 1, height: 1, numLock: undefined }))];
+  return [[
+    Key.tab, Key.shift, Key.control, Key.function, Key.menu, Key.diamond, Key.left, Key.up, Key.down, Key.right,
+  ].flatMap((wanted) => all.find(({ key }) => key === wanted) ?? [])
+    .map((key) => ({ ...key, width: 1, height: 1, leadingSpace: 0, numLock: undefined }))];
 }
 
 const element = (tag, className, text) => {

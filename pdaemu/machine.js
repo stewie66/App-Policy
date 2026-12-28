@@ -1,7 +1,6 @@
 // A Psion: the emulator core, with its input, screen, sound, memory and memory card.
 import { CardError, CardVolume } from './card.js';
 import { KeyQueue, PenQueue } from './input.js';
-import { Key, stroke } from './keys.js';
 import { models, NOT_A_ROM } from './models.js';
 import { SampleQueue, SAMPLES_PER_FRAME } from './sound.js';
 
@@ -32,6 +31,8 @@ export class Machine {
   pen = new PenQueue();
   frame = 0;
   hasCard = false;
+  /** Whether the sample files are on the card, and that hasn't been saved. See worker.js. */
+  hasSamples = false;
   hasClicks = false;
   isRecording = false;
   isPlaying = false;
@@ -194,7 +195,7 @@ export class Machine {
     const seconds = Math.round(lag);
     this.#core._psion_skip_time_when_off(this.#machine, seconds);
     this.#skippedTime += seconds;
-    this.keys.type(stroke(Key.escape, Key.function));
+    this.keys.type(this.model.off);
   }
 
   /** How many seconds the Psion's clock is behind. */
@@ -293,7 +294,7 @@ export class Machine {
     core._psion_save_state(this.#machine, address);
     const state = core.HEAPU8.slice(address, address + size);
     core._free(address);
-    return { details: { date: Date.now(), clockLag: this.clockLag() }, state };
+    return { details: { date: Date.now(), clockLag: this.clockLag(), hasOldCard: this.hasOldCard }, state };
   }
 
   /**
@@ -306,7 +307,7 @@ export class Machine {
     this.#core._psion_copy_ram(this.#machine, this.#scratch);
     const memory = this.#core.HEAPU8.slice(this.#scratch, this.#scratch + this.#ramSize);
     const isBusy = this.#core._psion_card_is_busy(this.#machine);
-    return { memory, card: isBusy || !this.hasCard ? null : this.cardImage() };
+    return { memory, card: this.#newCard?.slice() ?? (isBusy || !this.hasCard ? null : this.cardImage()) };
   }
 
   // Memory card
@@ -324,13 +325,23 @@ export class Machine {
     return this.#core._psion_set_card(this.#machine, this.#scratch, image.length) !== 0;
   }
 
+  emptyCard() { return this.model.hasShortFileNames ? CardVolume.formattedPack() : CardVolume.formatted(); }
+
+  /** Whether what's on the card is about to change, or EPOC is part-way through using it. */
+  get isCardBusy() {
+    return this.#waitingFiles.length > 0 || this.#core._psion_card_is_busy(this.#machine) !== 0;
+  }
+
+  /** Whether the card that's in is about to be replaced. */
+  get hasOldCard() { return this.#newCard !== null; }
+
   /** Changes everything on the card, once EPOC has finished with it. */
   replaceCard(image) { this.#newCard = image; }
 
   /**
-   * Files go on the card once EPOC has finished with it. Each is `{ name, data }`. One with
-   * `onAdded` has it called with the name it got, or null if there was no room, and isn't in what
-   * `updateCard` returns.
+   * Files go on the card once EPOC has finished with it. Each is `{ name, data }`, and can have a
+   * `folder`. With `isOnce`, a file that's there already stays as it is. One with `onAdded` has it
+   * called with the name it got, or null if there was no room, and isn't in what `updateCard` returns.
    */
   addFiles(files) { this.#waitingFiles.push(...files); }
 
@@ -342,7 +353,7 @@ export class Machine {
     // EPOC never finishes starting if the card goes in too early.
     if (this.isStarting) return null;
     if (!this.hasCard) {
-      this.hasCard = this.#setCard(this.#firstCard ?? CardVolume.formatted().image);
+      this.hasCard = this.#setCard(this.#firstCard ?? this.emptyCard().image);
       this.#firstCard = null;
       this.#activity = this.#core._psion_card_activity(this.#machine);
       return null;
@@ -366,10 +377,10 @@ export class Machine {
       const volume = new CardVolume(this.cardImage());
       const finished = [];
       let isChanged = false;
-      for (const { name, data, onAdded } of files) {
+      for (const { name, data, folder, isOnce, onAdded } of files) {
         let added = null;
         try {
-          added = volume.add(name, data);
+          added = volume.add(name, data, { folder: folder ?? this.model.folderFor(name), isOnce });
           isChanged = true;
         } catch (error) {
           if (!(error instanceof CardError) || error.reason !== 'full') throw error;

@@ -1,4 +1,5 @@
 // Runs the Psion away from the page, so neither holds the other up.
+import { CardVolume } from './card.js';
 import createPsion from './engine/psion.js';
 import { Cancellation, PsionLink } from './link.js';
 import { FRAMES_PER_SECOND, identifyROM, Machine } from './machine.js';
@@ -240,6 +241,7 @@ function save({ always = false, withState = true } = {}) {
   if (files.card) {
     bytes[`card-${model.id}`] = files.card;
     values[`card-number-${model.id}`] = number;
+    if (machine.hasSamples) values[`samples-${model.id}`] = true;
   }
   // An older state would bring back older files.
   if (!state) Object.assign(values, noState(hash));
@@ -298,13 +300,22 @@ async function loadSnapshot(hash) {
   }
 }
 
-async function start(newROM) {
-  await loadCore();
-  const { hash, model, data } = newROM;
+/** What a Psion was last doing, with its files. */
+async function loadLast({ hash, model }) {
   const snapshot = await loadSnapshot(hash);
   const [memory, card, cardNumber] = await Promise.all([
     loadCompressed(`memory-${hash}`), loadCompressed(`card-${model.id}`), storage.load(`card-number-${model.id}`),
   ]);
+  const { hasOldCard = false, number } = snapshot?.details ?? {};
+  // The card may have been in this kind of Psion with another ROM since.
+  return { snapshot, memory, card, hasNewerCard: hasOldCard || cardNumber > number };
+}
+
+/** Starts a Psion from a state the user kept, as `loadLast` gives it, or from where it was last. */
+async function start(newROM, kept = null) {
+  await loadCore();
+  const { hash, model, data } = newROM;
+  const { snapshot, memory, card, hasNewerCard } = kept ?? await loadLast(newROM);
   const roms = (await storage.keys()).filter((key) => String(key).startsWith('rom-'));
 
   stopMachine();
@@ -312,8 +323,7 @@ async function start(newROM) {
   if (snapshot?.state) {
     try {
       resumed = new Machine(core, data, { snapshot });
-      // The card has been in this kind of Psion with another ROM since.
-      if (card && cardNumber > snapshot.details.number) resumed.replaceCard(card);
+      if (card && hasNewerCard) resumed.replaceCard(card);
     } catch {
       // Such as after an update to the core. Its files are still there.
     }
@@ -322,10 +332,10 @@ async function start(newROM) {
   machine.hasClicks = hasClicks;
   machine.onSound = playSound;
   rom = newROM;
-  isTryingState = resumed !== null;
+  isTryingState = resumed !== null && !kept;
   isReady = false;
   // A new Psion is worth keeping as soon as it has started.
-  changes = memory || resumed ? null : { first: performance.now(), latest: performance.now() };
+  changes = (memory || resumed) && !kept ? null : { first: performance.now(), latest: performance.now() };
   savedCardActivity = machine.cardActivity;
   freeBuffers = [new ArrayBuffer(machine.screenBytes), new ArrayBuffer(machine.screenBytes)];
   post('started', {
@@ -333,6 +343,61 @@ async function start(newROM) {
     available: Object.keys(models).filter((id) => roms.includes(`rom-${id}`)),
   });
   startRunning();
+  showStates().catch(() => {});
+  addSamples().catch(() => {});
+  return { isExact: resumed !== null };
+}
+
+/** Each machine's card gets the sample files once, so any the user deletes stay deleted. */
+async function addSamples() {
+  const adding = machine;
+  const { id, hasSamples } = adding.model;
+  if (!hasSamples || await storage.load(`samples-${id}`)) return;
+  const samples = await (await fetch(new URL('samples.json', import.meta.url))).json();
+  adding.addFiles(Object.entries(samples).map(([name, data]) => ({
+    name, data: Uint8Array.from(atob(data), (character) => character.charCodeAt(0)), folder: 'Samples', isOnce: true,
+    // If there's no room, they're tried again next time.
+    onAdded(added) {
+      if (added === null || adding !== machine) return;
+      adding.hasSamples = true;
+      noteChange();
+    },
+  })));
+}
+
+// States the user keeps
+
+const keptPrefix = () => `kept-${rom.hash}-`;
+
+/** Tells the page what's kept of this Psion, latest first. */
+async function showStates() {
+  const { hash } = rom;
+  const prefix = keptPrefix();
+  const keys = (await storage.keys()).filter((key) => String(key).startsWith(prefix));
+  const states = await Promise.all(keys.map(storage.load));
+  if (hash !== rom?.hash) return;
+  post('states', {
+    states: states.filter(Boolean).sort((a, b) => b.date - a.date)
+      .map(({ id, name, date, screen }) => ({ id, name, date, screen })),
+  });
+}
+
+async function keepState(name, screen) {
+  const snapshot = machine?.snapshot();
+  const files = snapshot && machine.files();
+  if (!files) {
+    throw new Error('The Psion’s state can’t be saved while it’s starting or after it has crashed. If it’s starting, try again in a few seconds.');
+  }
+  const id = crypto.randomUUID();
+  const key = `${rom.hash}-${id}`;
+  try {
+    await saveCompressed(
+      { [`kept-state-${key}`]: snapshot.state, [`kept-memory-${key}`]: files.memory },
+      { [`kept-${key}`]: { id, name, date: Date.now(), screen, details: snapshot.details } });
+  } catch (error) {
+    throw new Error(`The state couldn’t be saved. ${error.message}`);
+  }
+  await showStates();
 }
 
 function stopMachine() {
@@ -359,6 +424,42 @@ async function saveOrThrow(options = {}) {
 }
 
 const requests = {
+  async keepState({ name, screen }) {
+    await keepState(name, screen);
+    post('kept', { name });
+  },
+  /** Goes back to a state. The memory card's files stay as they are now. */
+  async restoreState({ id, keepsCurrent, screen }) {
+    const key = `${rom.hash}-${id}`;
+    const kept = await storage.load(`kept-${key}`);
+    if (!kept) throw new Error('That state isn’t there any more.');
+    if (machine?.isCardBusy) throw new Error('The Psion is using its memory card. Try again in a few seconds.');
+    if (keepsCurrent) await keepState(`Before “${kept.name}”`, screen);
+    // The Psion as it is now may have crashed, and then what was saved last is all there is.
+    if (machine) await saveOrThrow();
+    const files = machine?.hasCard ? machine.files() : null;
+    const [state, memory, savedCard] = await Promise.all([
+      loadCompressed(`kept-state-${key}`).catch(() => null), loadCompressed(`kept-memory-${key}`),
+      loadCompressed(`card-${rom.model.id}`),
+    ]);
+    const { isExact } = await start(rom, {
+      snapshot: state && { details: kept.details, state }, memory, card: files?.card ?? savedCard, hasNewerCard: true,
+    });
+    if (!isExact) {
+      post('problem', { message: `“${kept.name}” couldn’t be restored exactly, which can happen after an update. The Psion restarted with the files it had then, but without changes that weren’t saved in open documents.` });
+    }
+  },
+  async renameState({ id, name }) {
+    const key = `${keptPrefix()}${id}`;
+    const kept = await storage.load(key);
+    if (kept) await storage.save({ [key]: { ...kept, name } });
+    await showStates();
+  },
+  async deleteState({ id }) {
+    const key = `${rom.hash}-${id}`;
+    await storage.save({ [`kept-${key}`]: null, [`kept-state-${key}`]: null, [`kept-memory-${key}`]: null });
+    await showStates();
+  },
   async load({ model }) {
     await storage.update();
     const ids = [model, ...Object.keys(models)];
@@ -403,10 +504,17 @@ const requests = {
 let link = null;
 let copying = null;
 
+/** For a machine without PDALink: what's on its memory card. */
+const cardRequests = {
+  cardFiles: () => (machine?.hasCard
+    ? new CardVolume(machine.cardImage()).items().filter(({ isFolder }) => !isFolder) : []),
+  cardFile: ({ path }) => new CardVolume(machine.cardImage()).contents(path),
+};
+
 /** The page asks for these by name, and gets an answer with the same number. */
 const linkRequests = {
   async connect() {
-    if (!machine) throw new Error('The Psion isn’t running.');
+    if (!machine?.model.hasSerialLink) throw new Error('The Psion isn’t running, or has no link.');
     link ??= new PsionLink(machine);
     const { cardDisk } = machine.model;
     await link.connect();
@@ -437,6 +545,10 @@ function copyOptions() {
 
 async function answerLink({ id, name, details }) {
   try {
+    if (Object.hasOwn(cardRequests, name)) {
+      post('linkAnswer', { id, value: cardRequests[name](details) });
+      return;
+    }
     if (name !== 'connect' && name !== 'disconnect' && !link) throw Object.assign(new Error(), { reason: 'off' });
     const value = await linkRequests[name](details);
     // Looking at a folder every few seconds isn't something to save.
@@ -458,8 +570,8 @@ const signals = {
     noteChange();
   },
   pen({ x, y }) {
-    if (!isReady) return;
-    machine?.pen.move(x, y);
+    if (!isReady || !machine?.model.hasPen) return;
+    machine.pen.move(x, y);
     noteChange();
   },
   liftPen() { machine?.pen.lift(); },

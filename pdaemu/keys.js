@@ -3,7 +3,10 @@
 export const Key = {
   backspace: 1, tab: 2, enter: 3, escape: 4, space: 5,
   left: 14, right: 15, up: 16, down: 17,
+  // Function is Fn, or the Psion key on a Series 3mx, which has the same place and use.
   shift: 18, control: 22, function: 24, menu: 148,
+  // Only on a Series 3mx. Diamond goes round a program's views.
+  diamond: 26, help: 159,
   comma: 121, fullStop: 122, slash: 123, backslash: 124, semicolon: 125, quote: 126,
   minus: 130, equals: 131,
 };
@@ -55,11 +58,30 @@ const series5mx = {
   },
 };
 
+/** Checked the same way, on ROM 6.16f. Its symbol keys have the codes of their characters. */
+const series3mx = {
+  plain: {
+    ' ': Key.space, '\n': Key.enter, '\r': Key.enter, '\t': Key.tab, ',': Key.comma, '.': Key.fullStop,
+    '/': ascii('/'), '-': ascii('-'), '+': ascii('+'), '*': ascii('*'), '–': ascii('-'), '—': ascii('-'),
+  },
+  shifted: {
+    '!': ascii('1'), '"': ascii('2'), '£': ascii('3'), $: ascii('4'), '%': ascii('5'),
+    '^': ascii('6'), '&': ascii('7'), '?': ascii('8'), '(': ascii('9'), ')': ascii('0'),
+    _: ascii('-'), '=': ascii('+'), ':': ascii('*'), ';': ascii('/'), '<': Key.comma,
+    '>': Key.fullStop, '“': ascii('2'), '”': ascii('2'),
+  },
+  withFunction: {
+    '#': ascii('2'), '\\': ascii('3'), '~': ascii('4'), "'": ascii('5'), '@': ascii('6'),
+    '{': ascii('7'), '}': ascii('8'), '[': ascii('9'), ']': ascii('0'),
+    '‘': ascii('5'), '’': ascii('5'),
+  },
+};
+
 /** The stroke that types a character, or null if that machine's keyboard can't. */
 export function strokeTyping(character, model = 'series7') {
   if (/^[a-z0-9]$/.test(character)) return stroke(ascii(character));
   if (/^[A-Z]$/.test(character)) return stroke(ascii(character), Key.shift);
-  const symbols = model === 'series5mx' ? series5mx : series7;
+  const symbols = { series5mx, series3mx }[model] ?? series7;
   if (Object.hasOwn(symbols.plain, character)) return stroke(symbols.plain[character]);
   if (Object.hasOwn(symbols.shifted, character)) return stroke(symbols.shifted[character], Key.shift);
   if (Object.hasOwn(symbols.withFunction, character)) return stroke(symbols.withFunction[character], Key.function);
