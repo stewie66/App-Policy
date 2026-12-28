@@ -21,8 +21,17 @@
   <main>
     <h1>PDAEmu demo video</h1>
     <p>PDAEmu on iPhone Duo: adding a ROM, opening a document, writing a note, saved states, PDALink and Settings. It has captions and no sound, and lasts about a minute and a half. Some waiting is sped up.</p>
-    <video controls playsinline preload="metadata" width="1920" height="1080" poster="pdaemu-page/images/demo-poster.jpg" src="pdaemu-page/PDAEmu-demo.mp4" aria-label="PDAEmu demo video"></video>
-    <p>If it doesn’t play, <a href="pdaemu-page/PDAEmu-demo.mp4">open the video by itself</a>.</p>
+    <video controls playsinline width="1920" height="1080" poster="pdaemu-page/images/demo-poster.jpg" aria-label="PDAEmu demo video"></video>
+    <p>If it doesn’t play, <a href="pdaemu-page/PDAEmu-demo.mp4" download>download the video</a> (4 MB).</p>
   </main>
+  <script>
+    // The host sends only whole files, but Safari asks for a video in parts. So get it all first.
+    const video = document.querySelector('video');
+    const file = 'pdaemu-page/PDAEmu-demo.mp4';
+    fetch(file)
+      .then(reply => { if (!reply.ok) throw new Error(reply.status); return reply.blob(); })
+      .then(blob => { video.src = URL.createObjectURL(blob); })
+      .catch(() => { video.src = file; });
+  </script>
 </body>
 </html>
