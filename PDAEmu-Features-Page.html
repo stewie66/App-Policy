@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>PDAEmu — classic Psion computers on your Mac, iPhone and iPad (beta)</title>
-  <meta name="description" content="PDAEmu runs the Psion Series 7, netBook, Series 5mx and Series 3mx with your own ROM. Saved states, file transfer and conversion with PDALink, and the internet through a modem or network card. Free beta for Mac; TestFlight for iPhone and iPad is coming soon.">
+  <meta name="description" content="PDAEmu runs the Psion Series 7, netBook, Series 5mx and Series 3mx with your own ROM. Saved states, file transfer and conversion with PDALink, and the internet through a virtual modem or virtual network card. Free beta for Mac; TestFlight for iPhone and iPad is coming soon.">
   <meta property="og:title" content="PDAEmu — your Psion, still going strong">
   <meta property="og:description" content="Series 7, netBook, Series 5mx and Series 3mx, on your Mac, iPhone and iPad.">
   <meta property="og:image" content="https://apps.sdmail.net/pdaemu-page/images/icon.png">
@@ -219,8 +219,8 @@
               <tr><th scope="row">Saved states</th><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
               <tr><th scope="row">Memory card</th><td>32 MB</td><td>32 MB</td><td>32 MB</td><td>8 MB pack</td></tr>
               <tr><th scope="row">PDALink</th><td>Yes</td><td>Yes</td><td>Yes</td><td>Not yet</td></tr>
-              <tr><th scope="row">Modem</th><td>Yes</td><td>Yes</td><td>Yes</td><td>Not yet</td></tr>
-              <tr><th scope="row">Network card</th><td>No</td><td>With a 1.05 (450) or later ROM</td><td>No</td><td>No</td></tr>
+              <tr><th scope="row">Virtual modem</th><td>Yes</td><td>Yes</td><td>Yes</td><td>Not yet</td></tr>
+              <tr><th scope="row">Virtual network card</th><td>No</td><td>With a 1.05 (450) or later ROM</td><td>No</td><td>No</td></tr>
             </tbody>
           </table>
         </div>
@@ -247,7 +247,7 @@
 
     <section id="features">
       <div class="wrap">
-        <div class="section-head reveal"><h2>More than a museum piece</h2></div>
+        <div class="section-head reveal"><h2>Old computers, new tricks</h2></div>
 
         <div class="feature reveal">
           <div class="words">
@@ -294,13 +294,13 @@
         <div class="feature reveal">
           <div class="words">
             <h3>This site, in Opera on a netBook</h3>
-            <p>It’s a live page, fetched through the network card and simplified by PDAEmu.</p>
+            <p>It’s a live page, fetched through the virtual network card and simplified by PDAEmu.</p>
           </div>
           <figure><img class="duo" src="pdaemu-page/images/duo/web-keyboard.webp" width="1600" height="1125" alt="A netBook’s Opera browser showing apps.sdmail.net as a simple page, with the keyboard below, on an iPhone Duo." loading="lazy"><figcaption>netBook on iPhone Duo</figcaption></figure>
         </div>
         <div class="grid reveal" style="margin-top: 48px">
-          <div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5c0 8 6 14 14 14l1-4-5-2-2 2c-2-1-3-2-4-4l2-2-2-5z"/></svg></div><h3>Modem</h3><p>The Psion dials as it always did, but there’s no phone line: calls use your device’s internet connection. Works with the Series 7, netBook and Series 5mx, and with programs that dial computers by name.</p></div>
-          <div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0M12 19.5h.01"/></svg></div><h3>Network card</h3><p>Much faster than the modem. A netBook sees a Psion network card, and reaches the internet over your device’s own Wi-Fi. You can use PDALink at the same time.</p></div>
+          <div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5c0 8 6 14 14 14l1-4-5-2-2 2c-2-1-3-2-4-4l2-2-2-5z"/></svg></div><h3>Virtual modem</h3><p>The Psion dials as it always did, but there’s no phone line: calls use your device’s internet connection. Works with the Series 7, netBook and Series 5mx, and with programs that dial computers by name.</p></div>
+          <div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0M12 19.5h.01"/></svg></div><h3>Virtual network card</h3><p>Much faster than the virtual modem. A netBook sees a Psion network card, and reaches the internet over your device’s own Wi-Fi. You can use PDALink at the same time.</p></div>
           <div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div><h3>pdaproxy</h3><p>Built into the app. It fetches modern and secure pages for the Psion, then redraws them with plain text and small pictures. Or choose <strong>Pictures</strong> to see a page as a modern browser shows it, and tap its links. Web and Opera use it by themselves; in PsiWeb, set the proxy to <strong>pdaproxy</strong>, port <strong>8080</strong>.</p></div>
         </div>
         <p class="note">Pages reach the Psion without encryption inside the app, and its browser can’t show whether a page was secure, so don’t use it for passwords or payments. A Series 5mx has no browser built in.</p>

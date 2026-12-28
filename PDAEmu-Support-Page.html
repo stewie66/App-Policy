@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>PDAEmu support</title>
-  <meta name="description" content="Help with PDAEmu: ROMs, files, saved states, the modem and the network card.">
+  <meta name="description" content="Help with PDAEmu: ROMs, files, saved states, the virtual modem and the virtual network card.">
   <style>
     :root {
       color-scheme: light dark;
@@ -100,7 +100,7 @@
       <p>On iPhone and iPad, choose <strong>Settings › Add or Replace ROM…</strong> On a Mac, choose <strong>PDAEmu › Settings…</strong>, then <strong>Add or Replace ROM…</strong> Each machine keeps its own memory and files.</p>
       <h2 id="files">Files</h2>
       <h3>I can’t see files I added to the memory card</h3>
-      <p>On the Psion’s System screen, press Ctrl+Q, or choose <strong>Disk</strong> and then <strong>Current disk</strong> from its menu, and pick the memory card. If the card is already open, change to another disk and back. The card is disk E on a Series 7 or netBook, and disk D on a Series 5mx. It’s also disk D on a netBook while the network card is in.</p>
+      <p>On the Psion’s System screen, press Ctrl+Q, or choose <strong>Disk</strong> and then <strong>Current disk</strong> from its menu, and pick the memory card. If the card is already open, change to another disk and back. The card is disk E on a Series 7 or netBook, and disk D on a Series 5mx. It’s also disk D on a netBook while the virtual network card is in.</p>
       <p>On a Series 3mx, files are on the memory pack, disk A. Each program looks in its own folder there: WRD for Word, DAT for Data, AGN for Agenda and SPR for Sheet.</p>
       <h3>How do I open Word or Excel files on the Psion?</h3>
       <p>Open <strong>PDALink</strong> and copy them to the Psion, and PDAEmu converts them. It can also convert Psion files back, and install Psion apps from .sis files. PDALink doesn’t work with a Series 3mx yet.</p>
@@ -114,11 +114,11 @@
       <h2 id="internet">Internet</h2>
       <p>The full steps are in the app, under <strong>Set Up the Psion</strong> in Settings on iPhone and iPad, or under <strong>Modem</strong> or <strong>Network Card</strong> in the sidebar on a Mac. A Series 3mx can’t go online yet, and a Series 5mx has Email but no browser.</p>
       <h3>“No connection information found”</h3>
-      <p>One of the modem’s set-up steps is missing. The Psion needs an internet service, and needs its <strong>Modems</strong> and <strong>Dialling</strong> settings opened and saved once.</p>
+      <p>One of the virtual modem’s set-up steps is missing. The Psion needs an internet service, and needs its <strong>Modems</strong> and <strong>Dialling</strong> settings opened and saved once.</p>
       <h3>“Access denied”</h3>
       <p>The Psion’s Remote Link is using the cable. On its System screen, press Ctrl+L, set the link to <strong>Off</strong> and try again.</p>
-      <h3>“Network problem” with the network card</h3>
-      <p>Another service is chosen. In the Psion’s <strong>Control panel › Ethernet</strong>, set <strong>Current settings</strong> to <strong>LAN</strong>. The network card needs a netBook ROM of version 1.05 (450) or later.</p>
+      <h3>“Network problem” with the virtual network card</h3>
+      <p>Another service is chosen. In the Psion’s <strong>Control panel › Ethernet</strong>, set <strong>Current settings</strong> to <strong>LAN</strong>. The virtual network card needs a netBook ROM of version 1.05 (450) or later.</p>
       <h3>Opera says “Secure connection: fatal error”</h3>
       <p>Type the address with <strong>http</strong> instead of <strong>https</strong>. PDAEmu still uses a secure connection to sites that need one.</p>
       <h3>A page looks wrong, or its buttons don’t work</h3>
