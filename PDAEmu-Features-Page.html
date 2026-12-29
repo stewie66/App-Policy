@@ -5,9 +5,9 @@
   <script>document.documentElement.classList.add('js')</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PDAEmu — classic Psion computers on your Mac, iPhone and iPad (beta)</title>
-  <meta name="description" content="PDAEmu runs the Psion Series 7, netBook, Series 5mx and Series 3mx with your own ROM. Saved states, file transfer and conversion with PDALink, and the internet through a virtual modem or virtual network card. Free beta for iPhone, iPad and Mac.">
+  <meta name="description" content="PDAEmu runs the Psion Series 7, netBook, Series 5mx, Revo and Series 3mx with your own ROM. Saved states, file transfer and conversion with PDALink, and the internet through a virtual modem or virtual network card. Free beta for iPhone, iPad and Mac.">
   <meta property="og:title" content="PDAEmu — your Psion, still going strong">
-  <meta property="og:description" content="Series 7, netBook, Series 5mx and Series 3mx, on your Mac, iPhone and iPad.">
+  <meta property="og:description" content="Series 7, netBook, Series 5mx, Revo and Series 3mx, on your Mac, iPhone and iPad.">
   <meta property="og:image" content="https://apps.sdmail.net/pdaemu-page/images/icon.png?v=27">
   <link rel="icon" href="pdaemu-page/images/icon.png?v=27">
   <style>
@@ -153,7 +153,7 @@
     .status strong { display: block; }
     .status span { color: var(--secondary); }
     .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; }
-    table { width: 100%; min-width: 660px; border-collapse: collapse; font-size: 0.95rem; }
+    table { width: 100%; min-width: 780px; border-collapse: collapse; font-size: 0.95rem; }
     th, td { padding: 13px 18px; text-align: left; vertical-align: top; }
     tr + tr th, tr + tr td, tbody tr:first-child > * { border-top: 1px solid var(--border); }
     thead th { font-size: 1.02rem; }
@@ -190,9 +190,9 @@
     <section class="hero" id="top">
       <div class="wrap">
         <div>
-          <span class="eyebrow">Series 7 · netBook · Series 5mx · Series 3mx</span>
+          <span class="eyebrow">Series 7 · netBook · Series 5mx · Revo · Series 3mx</span>
           <h1>Your Psion, <span class="accent">still going strong.</span></h1>
-          <p class="lede">PDAEmu runs four classic Psion computers on your Mac, iPhone and iPad, with their own programs, files and even the web.</p>
+          <p class="lede">PDAEmu runs five classic Psion computers on your Mac, iPhone and iPad, with their own programs, files and even the web.</p>
           <div class="cta">
             <a class="button" href="https://testflight.apple.com/join/d4ssECzM">Join the beta on TestFlight</a>
             <a class="button secondary" href="#features">Take a look</a>
@@ -207,23 +207,24 @@
     <section id="models">
       <div class="wrap">
         <div class="section-head reveal">
-          <h2>Four machines in one app</h2>
-          <p>Each has its own memory, memory card and saved states, and carries on where it was when you go back to it.</p>
+          <h2>Five machines in one app</h2>
+          <p>Each has its own memory, files and saved states, and carries on where it was when you go back to it.</p>
         </div>
         <div class="table-wrap reveal" tabindex="0" role="region" aria-label="What works on each model">
           <table>
-            <thead><tr><td></td><th scope="col">Series 7</th><th scope="col">netBook</th><th scope="col">Series 5mx</th><th scope="col">Series 3mx</th></tr></thead>
+            <thead><tr><td></td><th scope="col">Series 7</th><th scope="col">netBook</th><th scope="col">Series 5mx</th><th scope="col">Revo</th><th scope="col">Series 3mx</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Screen</th><td>640 × 480, colour</td><td>640 × 480, colour</td><td>640 × 240, grey</td><td>480 × 160, grey</td></tr>
-              <tr><th scope="row">Tested ROMs</th><td>1.05 (254)</td><td>1.05 (450)</td><td>1.05 (260)</td><td>6.16f</td></tr>
-              <tr><th scope="row">Saved states</th><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-              <tr><th scope="row">Memory card</th><td>32 MB</td><td>32 MB</td><td>32 MB</td><td>8 MB pack</td></tr>
-              <tr><th scope="row">PDALink</th><td>Yes</td><td>Yes</td><td>Yes</td><td>Not yet</td></tr>
-              <tr><th scope="row">Virtual modem</th><td>Yes</td><td>Yes</td><td>Yes</td><td>Not yet</td></tr>
-              <tr><th scope="row">Virtual network card</th><td>No</td><td>With a 1.05 (450) or later ROM</td><td>No</td><td>No</td></tr>
+              <tr><th scope="row">Screen</th><td>640 × 480, colour</td><td>640 × 480, colour</td><td>640 × 240, grey</td><td>480 × 160, grey</td><td>480 × 160, grey</td></tr>
+              <tr><th scope="row">Tested ROMs</th><td>1.05 (254)</td><td>1.05 (450)</td><td>1.05 (260)</td><td>1.06 (390)</td><td>6.16f</td></tr>
+              <tr><th scope="row">Saved states</th><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+              <tr><th scope="row">Memory card</th><td>32 MB</td><td>32 MB</td><td>32 MB</td><td>No slot</td><td>8 MB pack</td></tr>
+              <tr><th scope="row">PDALink</th><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Not yet</td></tr>
+              <tr><th scope="row">Virtual modem</th><td>Yes</td><td>Yes</td><td>Yes</td><td>Not fully tested</td><td>Not yet</td></tr>
+              <tr><th scope="row">Virtual network card</th><td>No</td><td>With a 1.05 (450) or later ROM</td><td>No</td><td>No</td><td>No</td></tr>
             </tbody>
           </table>
         </div>
+        <p class="note">The Revo is in version 1.0 (35) and later. That’s available now on iPhone and iPad, and is coming to the Mac once Apple has reviewed it.</p>
         <p class="note">Other English, French, German, Spanish and Dutch ROMs are recognised; however, limited testing has been performed.</p>
         <div class="pair reveal" style="margin-top: 40px">
           <figure><img class="duo" src="pdaemu-page/images/duo/3mx.webp" width="1600" height="1125" alt="A Series 3mx showing its World map, with its keyboard below, on an iPhone Duo." loading="lazy"><figcaption>Series 3mx on the inner display of iPhone Duo</figcaption></figure>
@@ -252,7 +253,7 @@
       <div class="wrap">
         <div class="section-head reveal">
           <h2>Tap, draw or click</h2>
-          <p>The Series 7, netBook and Series 5mx were made to be used with a pen. In PDAEmu, use whatever you have to hand.</p>
+          <p>The Series 7, netBook, Series 5mx and Revo were made to be used with a pen. In PDAEmu, use whatever you have to hand.</p>
         </div>
         <div class="grid reveal">
           <div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11.5V5a1.75 1.75 0 0 1 3.5 0v5.5l4.6 1c1.2.3 1.9 1.3 1.8 2.5l-.5 3.500c-.3 2-1.900 3.500-4 3.500h-1.900c-1.300 0-2.500-.6-3.300-1.700L5.500 14.500c-.9-1.300.7-2.900 2-2z"/></svg></div><h3>Touch</h3><p>On iPhone and iPad, tap the Psion’s icons, menus and buttons, or drag to select text and draw. Its keyboard is on the screen too.</p></div>
@@ -318,11 +319,11 @@
           <figure><img class="duo" src="pdaemu-page/images/duo/web-keyboard.webp" width="1600" height="1125" alt="A netBook’s Opera browser showing apps.sdmail.net as a simple page, with the keyboard below, on an iPhone Duo." loading="lazy"><figcaption>netBook on iPhone Duo</figcaption></figure>
         </div>
         <div class="grid reveal" style="margin-top: 48px">
-          <div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5c0 8 6 14 14 14l1-4-5-2-2 2c-2-1-3-2-4-4l2-2-2-5z"/></svg></div><h3>Virtual modem</h3><p>The Psion dials as it always did, but there’s no phone line: calls use your device’s internet connection. Works with the Series 7, netBook and Series 5mx, and with programs that dial computers by name.</p></div>
+          <div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5c0 8 6 14 14 14l1-4-5-2-2 2c-2-1-3-2-4-4l2-2-2-5z"/></svg></div><h3>Virtual modem</h3><p>The Psion dials as it always did, but there’s no phone line: calls use your device’s internet connection. Works with the Series 7, netBook, Series 5mx and Revo, and with programs that dial computers by name.</p></div>
           <div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0M12 19.5h.01"/></svg></div><h3>Virtual network card</h3><p>Much faster than the virtual modem. A netBook sees a Psion network card, and reaches the internet over your device’s own Wi-Fi. You can use PDALink at the same time.</p></div>
           <div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div><h3>pdaproxy</h3><p>Built into the app. It fetches modern and secure pages for the Psion, then redraws them with plain text and small pictures. Or choose <strong>Pictures</strong> to see a page as a modern browser shows it, and tap its links. Web and Opera use it by themselves; in PsiWeb, set the proxy to <strong>pdaproxy</strong>, port <strong>8080</strong>.</p></div>
         </div>
-        <p class="note">Pages reach the Psion without encryption inside the app, and its browser can’t show whether a page was secure, so don’t use it for passwords or payments. A Series 5mx has no browser built in.</p>
+        <p class="note">Pages reach the Psion without encryption inside the app, and its browser can’t show whether a page was secure, so don’t use it for passwords or payments. A Series 5mx or Revo has no browser built in.</p>
       </div>
     </section>
 
@@ -351,7 +352,7 @@
             <ul>
               <li>Install Apple’s TestFlight app first, then open the link on your Mac</li>
               <li>Add your ROM file, or the OS.IMG file from a netBook</li>
-              <li>Seven sample documents are ready on the memory card, except on a Series 3mx</li>
+              <li>Seven sample documents are ready on the memory card, except on a Revo or Series 3mx</li>
             </ul>
             <p style="margin-top: 18px"><a class="button" href="https://testflight.apple.com/join/d4ssECzM">Join the beta on TestFlight</a></p>
           </div>
@@ -393,7 +394,7 @@
         </div>
         <div class="credits reveal">
           <div class="card"><h3><a href="https://joehaines.com/psion">Psion Web Emulator by Joe Haines</a></h3><p>The emulator at the heart of PDAEmu is a modified version of this project. PDALink’s side of the serial cable is based on it too. Used under the Psion Web Emulator License. <a href="https://github.com/joehaines/psionEmulators">Original source</a></p></div>
-          <div class="card"><h3><a href="https://github.com/Treeki/WindEmu">WindEmu by Ash Wolf</a></h3><p>The ARM710 processor and Series 5mx hardware come from WindEmu, with code by Jeffrey Pfau, the author of mGBA. Used under the Mozilla Public License 2.0.</p></div>
+          <div class="card"><h3><a href="https://github.com/Treeki/WindEmu">WindEmu by Ash Wolf</a></h3><p>The ARM710 processor and the Series 5mx and Revo hardware come from WindEmu, with code by Jeffrey Pfau, the author of mGBA. Used under the Mozilla Public License 2.0.</p></div>
           <div class="card"><h3><a href="https://www.mamedev.org">MAME</a></h3><p>The Series 3mx’s processor and hardware are based on work by Nigel Barnes, Bryan McPhail, Aaron Giles, Sandro Ronco and other MAME contributors. Used under the BSD 3-Clause licence.</p></div>
           <div class="card"><h3><a href="https://github.com/danieledge/psiproxy">PsiProxy by Dan Edge</a></h3><p>Some of pdaproxy’s rules for simplifying web pages. Used under the MIT licence.</p></div>
         </div>
@@ -421,7 +422,7 @@
     <div class="wrap">
       <span>© 2026 Stewart Dunn · PDAEmu 1.0 beta · <a href="index.html">More apps</a></span>
       <span><a href="PDAEmu-Support-Page.html">Support</a> · <a href="PDAEmu-Privacy-Page.html">Privacy policy</a> · <a href="#credits">Credits and source code</a></span>
-      <p>PDAEmu is an independent app and isn’t affiliated with, endorsed by or sponsored by Psion, Symbian, Opera or Apple, or by the authors credited above. Psion, Series 3mx, Series 5mx, Series 7, netBook and EPOC are trademarks of their respective owners, and are used only to say what PDAEmu works with. Apple, iPhone, iPad, Mac, macOS and TestFlight are trademarks of Apple Inc., registered in the U.S. and other countries and regions. The company in the sample documents is made up.</p>
+      <p>PDAEmu is an independent app and isn’t affiliated with, endorsed by or sponsored by Psion, Symbian, Opera or Apple, or by the authors credited above. Psion, Series 3mx, Series 5mx, Series 7, Revo, netBook and EPOC are trademarks of their respective owners, and are used only to say what PDAEmu works with. Apple, iPhone, iPad, Mac, macOS and TestFlight are trademarks of Apple Inc., registered in the U.S. and other countries and regions. The company in the sample documents is made up.</p>
     </div>
   </footer>
 
