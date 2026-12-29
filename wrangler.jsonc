@@ -1,6 +1,14 @@
 {
   "name": "app-policy",
+  "main": "stats-worker/index.js",
   "compatibility_date": "2026-11-30",
-  "assets": { "directory": "." },
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    // Only these pass through the Worker, so downloads can be counted. Pages are served directly.
+    "run_worker_first": ["/*.dmg", "/api/*", "/dashboard", "/dashboard/"]
+  },
+  "d1_databases": [{ "binding": "DB", "database_name": "site-stats", "database_id": "ac46b3da-4650-40f4-bb1a-c5054b2869a7" }],
+  "observability": { "enabled": true },
   "routes": [{ "pattern": "apps.sdmail.net", "custom_domain": true }]
 }

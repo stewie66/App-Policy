@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Sign in — Site statistics</title>
+  <style>
+    :root { color-scheme: light dark; --background: #f5f5fa; --surface: #fff; --text: #20202a; --secondary: #626273; --border: #dedee9; --accent: #0b6470; --on-accent: #fff; --bad: #b3261e;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 17px; line-height: 1.5; }
+    @media (prefers-color-scheme: dark) { :root { --background: #17171c; --surface: #22222a; --text: #f0f0f5; --secondary: #bbbbca; --border: #41414d; --accent: #5fd6c6; --on-accent: #17171c; --bad: #ff9d94; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; background: var(--background); color: var(--text); }
+    main { width: 100%; max-width: 360px; }
+    h1 { margin: 0 0 20px; font-size: 1.7rem; letter-spacing: -.03em; line-height: 1.15; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; }
+    input, button { width: 100%; min-height: 48px; border-radius: 12px; font: inherit; }
+    input { padding: 0 14px; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+    button { margin-top: 14px; border: 0; background: var(--accent); color: var(--on-accent); font-weight: 600; cursor: pointer; }
+    button:disabled { opacity: .6; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    #message { min-height: 1.5em; margin: 12px 0 0; color: var(--bad); }
+    .setup { display: none; color: var(--secondary); }
+    [data-state="setup"] form { display: none; } [data-state="setup"] .setup { display: block; }
+  </style>
+</head>
+<body data-state="__STATE__">
+  <main>
+    <h1>Site statistics</h1>
+    <form>
+      <input type="text" name="username" autocomplete="username" value="stewart" hidden>
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" required autofocus>
+      <button>Sign in</button>
+      <p id="message" role="alert"></p>
+    </form>
+    <p class="setup">Add a secret called DASHBOARD_PASSWORD, at least 12 characters long, to the app-policy Worker in Cloudflare. Then reload this page.</p>
+  </main>
+  <script nonce="__NONCE__">
+    document.querySelector('form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const button = document.querySelector('button'), message = document.getElementById('message');
+      button.disabled = true; message.textContent = '';
+      try {
+        const response = await fetch('/api/login', { method: 'POST', body: JSON.stringify({ password: document.getElementById('password').value }) });
+        if (response.ok) return location.reload();
+        message.textContent = (await response.json()).error;
+      } catch { message.textContent = 'Couldn’t reach the site. Check your connection and try again.'; }
+      button.disabled = false;
+    });
+  </script>
+</body>
+</html>

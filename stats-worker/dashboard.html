@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Site statistics — apps.sdmail.net</title>
+  <style>
+    :root { color-scheme: light dark; --background: #f5f5fa; --surface: #fff; --text: #20202a; --secondary: #626273; --border: #dedee9; --grid: #ececf3; --accent: #0b6470; --on-accent: #fff; --tint: rgba(11,100,112,.11);
+      --good: #11701f; --bad: #b3261e;
+      --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s5: #ee7fac; --s6: #008a17; --s7: #6a4ce2; --s8: #ec4647;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 16px; line-height: 1.45; }
+    @media (prefers-color-scheme: dark) { :root { --background: #17171c; --surface: #22222a; --text: #f0f0f5; --secondary: #bbbbca; --border: #41414d; --grid: #33333d; --accent: #5fd6c6; --on-accent: #17171c; --tint: rgba(95,214,198,.14);
+      --good: #7fd88b; --bad: #ff9d94;
+      --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b; --s6: #0aac23; --s7: #9887ef; --s8: #eb6263; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--background); color: var(--text); }
+    button, select, input { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 16px 48px; }
+    header { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 20px 0 14px; }
+    h1 { margin: 0; font-size: 1.5rem; letter-spacing: -.03em; line-height: 1.15; }
+    h2 { margin: 0; font-size: 1.1rem; letter-spacing: -.01em; }
+    .plain { border: 0; background: none; padding: 8px 0; color: var(--accent); font-weight: 600; }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .filters label { display: grid; gap: 3px; font-size: .8rem; color: var(--secondary); flex: 1 1 140px; max-width: 220px; min-width: 0; }
+    .filters select, .filters input[type=date] { width: 100%; min-height: 44px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 1rem; }
+    .filters .check { display: flex; align-items: center; gap: 8px; align-self: end; min-height: 44px; font-size: .95rem; color: var(--text); }
+    .check input { width: 20px; height: 20px; accent-color: var(--accent); }
+    #chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    #chips:not(:empty) { margin-bottom: 12px; }
+    #chips button { min-height: 36px; padding: 4px 12px; border: 0; border-radius: 999px; background: var(--tint); font-weight: 600; font-size: .92rem; overflow-wrap: anywhere; text-align: left; }
+
+    #content { display: grid; gap: 16px; transition: opacity .15s; }
+    #content.loading { opacity: .5; }
+    .panel { min-width: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 18px; }
+    .panel-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin-bottom: 12px; }
+    .note { margin: 0; color: var(--secondary); font-size: .88rem; }
+
+    #tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-bottom: 1px solid var(--border); margin: -18px -18px 18px; }
+    #tiles button { border: 0; background: none; text-align: left; padding: 14px 18px 12px; box-shadow: inset 0 -3px transparent; min-width: 0; }
+    #tiles button[aria-pressed=true] { box-shadow: inset 0 -3px var(--accent); background: var(--tint); }
+    #tiles span { display: block; font-size: .88rem; color: var(--secondary); }
+    #tiles b { display: block; font-size: 1.6rem; line-height: 1.2; letter-spacing: -.02em; font-weight: 650; }
+    #tiles button > span:last-child { font-size: .84rem; }
+    .up { color: var(--good) !important; } .down { color: var(--bad) !important; }
+    #tiles button:first-child { border-top-left-radius: 17px; } #tiles button:nth-child(2) { border-top-right-radius: 17px; }
+
+    .chart { position: relative; touch-action: pan-y; }
+    svg { display: block; width: 100%; overflow: visible; }
+    svg text { fill: var(--secondary); font-size: 12px; font-variant-numeric: tabular-nums; }
+    .tip { position: absolute; top: 0; z-index: 3; pointer-events: none; min-width: 130px; max-width: 230px; padding: 8px 11px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); box-shadow: 0 8px 24px -8px rgba(0,0,0,.35); font-size: .86rem; }
+    .tip div { display: flex; align-items: center; gap: 7px; } .tip b { font-variant-numeric: tabular-nums; } .tip .when { color: var(--secondary); }
+    .tip i { width: 12px; height: 3px; border-radius: 2px; flex: none; }
+    .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; font-size: .88rem; color: var(--secondary); }
+    .legend span { display: flex; align-items: center; gap: 6px; } .legend i { width: 11px; height: 11px; border-radius: 3px; } .legend i.line { height: 3px; width: 16px; } .legend i.dash { height: 0; width: 16px; border-top: 2px dashed var(--secondary); border-radius: 0; }
+
+    .scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: .94rem; }
+    th { text-align: right; font-weight: 500; color: var(--secondary); font-size: .84rem; padding: 6px 0 6px 12px; vertical-align: bottom; }
+    td { text-align: right; padding: 9px 0 9px 12px; border-top: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+    th:first-child, td:first-child { text-align: left; padding-left: 0; }
+    .key { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 8px; }
+    details { margin-top: 12px; } summary { color: var(--accent); font-weight: 600; font-size: .92rem; cursor: pointer; padding: 6px 0; }
+    #apps { margin-top: 18px; } #apps td { white-space: nowrap; }
+
+    .tabs { display: flex; gap: 4px 16px; flex-wrap: wrap; }
+    .tabs button { border: 0; background: none; padding: 6px 0; font-size: 1rem; font-weight: 600; color: var(--secondary); box-shadow: inset 0 -2px transparent; }
+    .tabs button[aria-selected=true] { color: var(--text); box-shadow: inset 0 -2px var(--accent); }
+    .rows { display: grid; gap: 2px; }
+    .rows .cols, .rows button { display: grid; grid-template-columns: minmax(0, 1fr) 58px 74px; gap: 8px; align-items: center; width: 100%; }
+    .rows .cols { font-size: .84rem; color: var(--secondary); } .rows .cols span:not(:first-child), .rows .n { text-align: right; font-variant-numeric: tabular-nums; }
+    .rows button { border: 0; background: none; padding: 0; min-height: 40px; text-align: left; font-size: .94rem; }
+    .rows .bar { position: relative; padding: 8px 10px; border-radius: 6px; overflow: hidden; }
+    .rows .bar i { position: absolute; inset: 0 auto 0 0; background: var(--tint); border-radius: 6px; }
+    .rows .bar span { position: relative; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .rows button:hover .bar { box-shadow: inset 0 0 0 1px var(--accent); }
+    .empty { color: var(--secondary); margin: 8px 0; }
+    #problem { margin: 0 0 12px; color: var(--bad); } #problem:empty { display: none; }
+    [hidden] { display: none !important; }
+    @media (min-width: 760px) {
+      .wrap { padding-inline: 28px; }
+      #tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      #tiles button:nth-child(2) { border-top-right-radius: 0; } #tiles button:last-child { border-top-right-radius: 17px; }
+      .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+    }
+    @media (max-width: 759px) { .pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; } #apps tr > :nth-child(5) { display: none; } th, td { padding-left: 8px; } #apps table { font-size: .88rem; } #apps th { font-size: .78rem; } }
+    @media (prefers-reduced-motion: reduce) { #content { transition: none; } }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1>Site statistics</h1><button class="plain" id="signout">Sign out</button></header>
+  <div class="filters">
+    <label>Period<select id="range">
+      <option value="today">Today</option><option value="yesterday">Yesterday</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option>
+      <option value="90">Last 90 days</option><option value="365">Last 12 months</option><option value="all">All time</option><option value="custom">Choose dates…</option></select></label>
+    <label class="custom" hidden>From<input type="date" id="start"></label>
+    <label class="custom" hidden>To<input type="date" id="end"></label>
+    <label>Group by<select id="interval"><option value="">Automatic</option><option value="hour">Hour</option><option value="day">Day</option><option value="week">Week</option><option value="month">Month</option></select></label>
+    <label>App<select id="app"><option value="">All apps</option></select></label>
+    <label class="check"><input type="checkbox" id="bots">Include bots</label>
+  </div>
+  <div id="chips" aria-label="Active filters"></div>
+  <p id="problem" role="alert"></p>
+  <div id="content" class="loading" aria-live="off">
+    <section class="panel" aria-label="Visits">
+      <div id="tiles" role="group" aria-label="Choose what the chart shows"></div>
+      <div class="chart" id="trend"></div>
+      <div class="legend" id="trend-legend"></div>
+      <details><summary>Show as a table</summary><div class="scroll" id="trend-table"></div></details>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2>Mac downloads</h2><p class="note" id="download-note"></p></div>
+      <div class="chart" id="downloads"></div>
+      <div class="legend" id="download-legend"></div>
+      <div class="scroll" id="apps"></div>
+    </section>
+    <div class="pair">
+      <section class="panel"><div class="panel-head"><div class="tabs" role="tablist" id="tabs-a"></div></div><div class="rows" id="rows-a"></div></section>
+      <section class="panel"><div class="panel-head"><div class="tabs" role="tablist" id="tabs-b"></div></div><div class="rows" id="rows-b"></div></section>
+    </div>
+    <div class="pair">
+      <section class="panel"><div class="panel-head"><h2>Latest downloads</h2></div><div class="scroll" id="recent"></div></section>
+      <section class="panel"><div class="panel-head"><h2>App Store and TestFlight taps</h2></div><div class="scroll" id="clicks"></div></section>
+    </div>
+    <p class="note">A visitor is counted once a day, so someone who returns on another day counts again. Percentages compare with the same length of time just before. Your own visits aren’t counted while you’re signed in here.</p>
+  </div>
+</div>
+<script nonce="__NONCE__">
+const $ = (id) => document.getElementById(id);
+const el = (tag, props = {}, ...children) => { const node = Object.assign(document.createElement(tag), props); node.append(...children); return node; };
+const svg = (tag, attributes = {}, content) => { const node = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const [k, v] of Object.entries(attributes)) node.setAttribute(k, v); if (content !== undefined) node.textContent = content; return node; };
+const number = new Intl.NumberFormat('en-AU');
+const time = (s) => s == null ? '–' : s < 60 ? `${Math.round(s)}s` : `${Math.floor(s / 60)}m ${String(Math.round(s % 60)).padStart(2, '0')}s`;
+const countries = new Intl.DisplayNames('en-AU', { type: 'region' });
+const country = (code) => { try { return /^[A-Z]{2}$/.test(code) && code !== 'XX' ? countries.of(code) : code === 'T1' ? 'Tor network' : 'Unknown'; } catch { return 'Unknown'; } };
+const pageName = (path) => path === '/' ? 'Home' : path.replace(/^\//, '').replace(/-Page$/, '').replaceAll('-', ' ');
+const METRICS = {
+  visitors: { label: 'Visitors', format: (n) => number.format(n || 0) }, visits: { label: 'Visits', format: (n) => number.format(n || 0) },
+  views: { label: 'Page views', format: (n) => number.format(n || 0) }, downloads: { label: 'Mac downloads', format: (n) => number.format(n || 0) },
+  time: { label: 'Time on page', format: time, points: true }, bounce: { label: 'Left after one page', format: (n) => n == null ? '–' : `${Math.round(n)}%`, points: true, lowerIsBetter: true },
+};
+const LISTS = {
+  path: { tab: 'Pages', label: 'Page', name: pageName }, source: { tab: 'Sources', label: 'Source', name: (x) => x },
+  country: { tab: 'Countries', label: 'Country', name: country }, device: { tab: 'Devices', label: 'Device', name: (x) => x },
+  os: { tab: 'Systems', label: 'System', name: (x) => x }, browser: { tab: 'Browsers', label: 'Browser', name: (x) => x },
+};
+// Fixed colours, so an app keeps its colour whatever is filtered. New Mac apps take the next free one.
+const APP_COLOURS = { PDAEmu: 1, Threadkeeper: 2, 'Hardware Herald': 3 };
+const colour = (app) => `var(--s${APP_COLOURS[app] ??= Math.min(8, Object.keys(APP_COLOURS).length + 1)})`;
+
+// The view lives in the address, so reload, back and bookmarks keep it.
+const state = { range: '30', interval: '', start: '', end: '', bots: '', metric: 'visitors', app: '', path: '', source: '', country: '', device: '', os: '', browser: '' };
+const readAddress = () => { const saved = new URLSearchParams(location.hash.slice(1)); for (const key in state) state[key] = saved.get(key) ?? { range: '30', metric: 'visitors' }[key] ?? ''; if (!METRICS[state.metric]) state.metric = 'visitors'; };
+const writeAddress = () => history.replaceState(null, '', '#' + new URLSearchParams(Object.entries(state).filter(([, value]) => value)));
+const tabs = { a: 'path', b: 'country' };
+let data, request = 0;
+
+function period() {
+  const midnight = (daysAgo) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - daysAgo); return Math.floor(d / 1000); };
+  const now = Math.floor(Date.now() / 1000);
+  if (state.range === 'all') return [0, now];
+  if (state.range === 'today') return [midnight(0), now];
+  if (state.range === 'yesterday') return [midnight(1), midnight(0)];
+  if (state.range === 'custom' && state.start && state.end) {
+    const [first, last] = [state.start, state.end].sort();
+    const end = new Date(`${last}T00:00`); end.setDate(end.getDate() + 1);
+    return [Math.max(1, Math.floor(new Date(`${first}T00:00`) / 1000)), Math.min(now, Math.floor(end / 1000))];
+  }
+  return [midnight((Number(state.range) || 30) - 1), now];
+}
+
+async function load() {
+  const mine = ++request;
+  $('content').classList.add('loading');
+  const [from, to] = period();
+  const query = new URLSearchParams({ from, to, tz: -new Date().getTimezoneOffset() * 60 });
+  for (const key of ['interval', 'bots', 'app', ...Object.keys(LISTS)]) if (state[key]) query.set(key, state[key]);
+  try {
+    const response = await fetch(`/api/stats?${query}`);
+    if (response.status === 401) return location.reload();
+    if (!response.ok) throw new Error();
+    const result = await response.json();
+    if (mine !== request) return;
+    data = result;
+    $('problem').textContent = '';
+    render();
+  } catch { if (mine === request) $('problem').textContent = 'Couldn’t load the latest numbers. Check your connection, then change any filter to try again.'; }
+  if (mine === request) $('content').classList.remove('loading');
+}
+const change = (changes) => { Object.assign(state, changes); writeAddress(); controls(); load(); };
+
+function controls() {
+  for (const key of ['range', 'interval', 'start', 'end', 'app']) $(key).value = state[key];
+  $('bots').checked = state.bots === '1';
+  document.querySelectorAll('.custom').forEach((node) => { node.hidden = state.range !== 'custom'; });
+  $('chips').replaceChildren(...Object.keys(LISTS).filter((key) => state[key]).map((key) => {
+    const words = `${LISTS[key].label}: ${LISTS[key].name(state[key])}`;
+    return el('button', { textContent: `${words} ✕`, ariaLabel: `Remove filter ${words}`, onclick: () => change({ [key]: '' }) });
+  }));
+}
+
+const parse = (bucket) => new Date(bucket.length > 10 ? bucket : `${bucket}T00:00`);
+function bucketName(bucket, long) {
+  const date = parse(bucket), show = (options) => date.toLocaleString('en-AU', options);
+  if (data.interval === 'hour') return long ? show({ weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric' }) : show({ hour: 'numeric' });
+  if (data.interval === 'month') return show(long ? { month: 'long', year: 'numeric' } : { month: 'short', year: '2-digit' });
+  return (long && data.interval === 'week' ? 'Week of ' : '') + show(long ? { weekday: data.interval === 'day' ? 'short' : undefined, day: 'numeric', month: 'short', year: 'numeric' } : { day: 'numeric', month: 'short' });
+}
+
+function render() {
+  const select = $('app'), names = [...new Set([...data.appNames, ...(state.app ? [state.app] : [])])];
+  select.replaceChildren(el('option', { value: '', textContent: 'All apps' }), ...names.map((name) => el('option', { value: name, textContent: name })));
+  select.value = state.app;
+  renderTiles(); renderTrend(); renderDownloads(); renderList('a', ['path', 'source']); renderList('b', ['country', 'device', 'os', 'browser']); renderRecent(); renderClicks();
+}
+
+function renderTiles() {
+  $('tiles').replaceChildren(...Object.entries(METRICS).map(([key, metric]) => {
+    const value = data.totals?.[key], before = data.previous?.[key];
+    let words = data.compare ? 'No earlier data' : 'All time', tone = '';
+    if (data.compare && before != null && (before || metric.points) && value != null) {
+      const difference = key === 'bounce' ? Math.round(value) - Math.round(before) : Math.round((value - before) / (before || 1) * 100);
+      words = difference === 0 ? 'No change' : `${difference > 0 ? '▲' : '▼'} ${number.format(Math.abs(difference))}${key === 'bounce' ? (Math.abs(difference) === 1 ? ' point' : ' points') : '%'}`;
+      if (difference) tone = (difference > 0) !== !!metric.lowerIsBetter ? 'up' : 'down';
+    }
+    return el('button', { ariaPressed: String(state.metric === key), title: 'Compared with the period before', onclick: () => { state.metric = key; writeAddress(); renderTiles(); renderTrend(); } },
+      el('span', { textContent: metric.label }), el('b', { textContent: metric.format(value) }), el('span', { textContent: words, className: tone }));
+  }));
+}
+
+function scale(max, whole) {
+  const rough = Math.max(max, whole ? 4 : 1) / 4, power = 10 ** Math.floor(Math.log10(rough));
+  let step = [1, 2, 2.5, 5, 10].map((n) => n * power).find((n) => n >= rough);
+  if (whole) step = Math.ceil(step);
+  return { top: step * Math.ceil(Math.max(max, step) / step), step };
+}
+
+// Shared frame: axes, labels, and a pointer/keyboard readout for each time bucket.
+function frame(box, max, format, height, whole, bars) {
+  const width = box.clientWidth, count = data.buckets.length, { top, step } = scale(max, whole);
+  const left = 8 + 7.2 * Math.max(...[0, top].map((n) => format(n).length)), right = 6, base = height - 24;
+  const band = (width - left - right) / count;
+  const x = bars || count === 1 ? (i) => left + band * (i + .5) : (i) => left + 4 + (width - left - right - 8) * i / (count - 1);
+  const y = (n) => base - (base - 8) * n / top;
+  const root = svg('svg', { viewBox: `0 0 ${width} ${height}`, height, role: 'img', tabindex: 0 });
+  for (let n = 0; n <= top + step / 100; n += step) {
+    root.append(svg('line', { x1: left, x2: width - right, y1: y(n), y2: y(n), stroke: n ? 'var(--grid)' : 'var(--border)' }), svg('text', { x: left - 7, y: y(n) + 4, 'text-anchor': 'end' }, format(n)));
+  }
+  const every = Math.ceil(count / Math.max(2, Math.floor((width - left) / 72)));
+  data.buckets.forEach((bucket, i) => { if (i % every === 0 && (x(i) < width - 22 || count === 1)) root.append(svg('text', { x: Math.max(x(i), left + 12), y: height - 5, 'text-anchor': 'middle' }, bucketName(bucket))); });
+  return { root, x, y, base, band, width, left, count };
+}
+
+function readout(box, plot, rows, mark) {
+  const tip = el('div', { className: 'tip', hidden: true }); box.append(tip);
+  let at = -1;
+  const show = (i) => {
+    at = Math.max(0, Math.min(plot.count - 1, i)); mark(at);
+    tip.replaceChildren(el('div', { className: 'when', textContent: bucketName(data.buckets[at], true) }), ...rows(at).map(([paint, value, name]) => {
+      const key = el('i'); key.style.background = paint; return el('div', {}, key, el('b', { textContent: value }), el('span', { textContent: name }));
+    }));
+    tip.hidden = false;
+    const centre = plot.x(at); tip.style.left = `${centre > plot.width / 2 ? Math.max(0, centre - tip.offsetWidth - 12) : centre + 12}px`;
+  };
+  const hide = () => { tip.hidden = true; mark(-1); };
+  plot.root.addEventListener('pointermove', (event) => { const px = event.clientX - box.getBoundingClientRect().left; let best = 0; for (let i = 1; i < plot.count; i++) if (Math.abs(plot.x(i) - px) < Math.abs(plot.x(best) - px)) best = i; show(best); });
+  plot.root.addEventListener('pointerdown', (event) => plot.root.dispatchEvent(new PointerEvent('pointermove', event)));
+  plot.root.addEventListener('pointerleave', (event) => { if (event.pointerType === 'mouse') hide(); });
+  plot.root.addEventListener('blur', hide);
+  plot.root.addEventListener('focus', () => { if (plot.root.matches(':focus-visible')) show(plot.count - 1); });
+  plot.root.addEventListener('keydown', (event) => { const move = { ArrowLeft: -1, ArrowRight: 1 }[event.key]; if (move) { event.preventDefault(); show(at + move); } });
+}
+
+function renderTrend() {
+  const metric = METRICS[state.metric], box = $('trend');
+  const pick = (buckets, series) => { const found = new Map(series.map((row) => [row.bucket, row[state.metric]])); return buckets.map((bucket) => found.get(bucket) ?? (metric.points ? null : 0)); };
+  const current = pick(data.buckets, data.series), before = pick(data.previousBuckets, data.previousSeries).slice(0, current.length);
+  const hasBefore = before.some((n) => n);
+  const max = Math.max(0, ...current, ...(hasBefore ? before : []));
+  const plot = frame(box, max, metric.format, 230, !metric.points);
+  const line = (values) => { let path = '', gap = true; values.forEach((n, i) => { if (n == null) { gap = true; return; } path += `${gap ? 'M' : 'L'}${plot.x(i).toFixed(1)} ${plot.y(n).toFixed(1)}`; gap = false; }); return path; };
+  if (hasBefore) plot.root.append(svg('path', { d: line(before), fill: 'none', stroke: 'var(--secondary)', 'stroke-width': 1.5, 'stroke-dasharray': '4 4', opacity: .7 }));
+  plot.root.append(svg('path', { d: line(current), fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
+  // A lone point has no line to show it.
+  current.forEach((n, i) => { if (n != null && current[i - 1] == null && current[i + 1] == null) plot.root.append(svg('circle', { cx: plot.x(i), cy: plot.y(n), r: 4, fill: 'var(--accent)' })); });
+  const hair = svg('line', { y1: 8, y2: plot.base, stroke: 'var(--secondary)', visibility: 'hidden' }), dot = svg('circle', { r: 5, fill: 'var(--accent)', stroke: 'var(--surface)', 'stroke-width': 2, visibility: 'hidden' });
+  plot.root.append(hair, dot, svg('rect', { x: plot.left, y: 0, width: plot.width - plot.left, height: plot.base, fill: 'transparent' }));
+  plot.root.setAttribute('aria-label', `${metric.label} over time. Total ${metric.format(data.totals?.[state.metric])}. Use the left and right arrow keys to read values.`);
+  box.replaceChildren(plot.root);
+  readout(box, plot, (i) => [['var(--accent)', metric.format(current[i]), metric.label], ...(hasBefore && i < before.length ? [['var(--secondary)', metric.format(before[i]), 'period before']] : [])], (i) => {
+    hair.setAttribute('visibility', i < 0 ? 'hidden' : 'visible'); dot.setAttribute('visibility', i < 0 || current[i] == null ? 'hidden' : 'visible');
+    if (i >= 0) { hair.setAttribute('x1', plot.x(i)); hair.setAttribute('x2', plot.x(i)); dot.setAttribute('cx', plot.x(i)); dot.setAttribute('cy', plot.y(current[i] || 0)); }
+  });
+  const key = (className, paint, words) => { const i = el('i', { className }); if (paint) i.style.background = paint; return el('span', {}, i, words); };
+  $('trend-legend').replaceChildren(...(hasBefore ? [key('line', 'var(--accent)', metric.label), key('dash', '', 'Period before')] : []));
+  $('trend-table').replaceChildren(table(['Date', metric.label, ...(hasBefore ? ['Period before'] : [])], data.buckets.map((bucket, i) => [bucketName(bucket, true), metric.format(current[i]), ...(hasBefore ? [metric.format(before[i])] : [])]).reverse()));
+}
+
+function table(heads, rows) {
+  return el('table', {}, el('thead', {}, el('tr', {}, ...heads.map((head) => el('th', { textContent: head, scope: 'col' })))),
+    el('tbody', {}, ...rows.map((row) => el('tr', {}, ...row.map((cell) => el('td', {}, cell))))));
+}
+
+function renderDownloads() {
+  const box = $('downloads'), byBucket = new Map(data.buckets.map((bucket) => [bucket, {}]));
+  data.downloadSeries.forEach((row) => { if (byBucket.has(row.bucket)) byBucket.get(row.bucket)[row.app] = row.n; });
+  const rows = data.apps.filter((row) => row.downloads).sort((a, b) => b.downloads - a.downloads);
+  const names = [...rows].map((row) => row.app).sort((a, b) => (colour(a), colour(b), APP_COLOURS[a] - APP_COLOURS[b]));
+  const total = rows.reduce((sum, row) => sum + row.downloads, 0);
+  $('download-note').textContent = total ? `${number.format(total)} in this period` : '';
+  if (!total) { box.replaceChildren(el('p', { className: 'empty', textContent: 'No downloads match this period and these filters.' })); $('download-legend').replaceChildren(); $('apps').replaceChildren(); return; }
+  const stacks = data.buckets.map((bucket) => names.map((name) => byBucket.get(bucket)[name] || 0));
+  const plot = frame(box, Math.max(...stacks.map((stack) => stack.reduce((a, b) => a + b, 0))), (n) => number.format(n), 200, true, true);
+  const wide = Math.max(2, Math.min(28, plot.band - 2)), groups = [];
+  stacks.forEach((stack, i) => {
+    const group = svg('g'); let sum = 0; const last = stack.findLastIndex((n) => n);
+    stack.forEach((n, j) => {
+      if (!n) return;
+      const low = plot.y(sum) - (sum ? 2 : 0), high = plot.y(sum += n), left = plot.x(i) - wide / 2, r = j === last ? Math.min(4, wide / 2, Math.max(0, low - high)) : 0;
+      group.append(svg('path', { d: `M${left} ${low}V${high + r}Q${left} ${high} ${left + r} ${high}H${left + wide - r}Q${left + wide} ${high} ${left + wide} ${high + r}V${low}Z`, style: `fill:${colour(names[j])}` }));
+    });
+    groups.push(group); plot.root.append(group);
+  });
+  plot.root.append(svg('rect', { x: plot.left, y: 0, width: plot.width - plot.left, height: plot.base, fill: 'transparent' }));
+  plot.root.setAttribute('aria-label', `Mac downloads over time by app, ${total} in total. The table below has the totals.`);
+  box.replaceChildren(plot.root);
+  readout(box, plot, (i) => names.map((name, j) => [colour(name), number.format(stacks[i][j]), name]), (at) => groups.forEach((group, i) => group.setAttribute('opacity', at < 0 || at === i ? 1 : .45)));
+  const swatch = (name, className = '') => { const i = el('i', { className }); i.style.background = colour(name); return i; };
+  $('download-legend').replaceChildren(...(names.length > 1 ? names.map((name) => el('span', {}, swatch(name), name)) : []));
+  const before = new Map(data.previousDownloads.map((row) => [row.app, row.n]));
+  const ago = (ts) => new Date(ts * 1000).toLocaleDateString('en-AU', { day: 'numeric', month: 'short' });
+  $('apps').replaceChildren(table(['App', 'Downloads', ...(data.compare ? ['Before'] : []), 'People', 'Latest'],
+    rows.map((row) => [el('span', {}, swatch(row.app, 'key'), row.app), number.format(row.downloads), ...(data.compare ? [number.format(before.get(row.app) || 0)] : []), number.format(row.people), ago(row.last)])));
+}
+
+function renderList(side, keys) {
+  $(`tabs-${side}`).replaceChildren(...keys.map((key) => el('button', { role: 'tab', ariaSelected: String(tabs[side] === key), textContent: LISTS[key].tab, onclick: () => { tabs[side] = key; renderList(side, keys); } })));
+  const key = tabs[side], list = LISTS[key], rows = data.breakdowns[key], all = rows.length <= 8;
+  const views = key === 'path' ? ['Visitors', 'Views'] : ['Visitors', 'Downloads'], second = key === 'path' ? 'views' : 'downloads';
+  if (!rows.length) return $(`rows-${side}`).replaceChildren(el('p', { className: 'empty', textContent: 'Nothing recorded for this period and these filters.' }));
+  const max = Math.max(...rows.map((row) => row.visitors));
+  const draw = (count) => {
+    const parts = rows.slice(0, count).map((row) => {
+      const bar = el('i'); bar.style.width = `${row.visitors / max * 100}%`;
+      return el('button', { title: `Show only ${list.name(row.name)}`, onclick: () => change({ [key]: row.name }) },
+        el('span', { className: 'bar' }, bar, el('span', { textContent: list.name(row.name) })), el('span', { className: 'n', textContent: number.format(row.visitors) }), el('span', { className: 'n', textContent: number.format(row[second]) }));
+    });
+    $(`rows-${side}`).replaceChildren(el('div', { className: 'cols' }, el('span', { textContent: 'Tap a row to filter' }), ...views.map((name) => el('span', { textContent: name }))), ...parts);
+    if (count < rows.length) $(`rows-${side}`).parentNode.querySelector('.plain')?.remove(), $(`rows-${side}`).after(el('button', { className: 'plain', textContent: `Show all ${rows.length}`, onclick: (event) => { event.target.remove(); draw(rows.length); } }));
+  };
+  $(`rows-${side}`).parentNode.querySelector('.plain')?.remove();
+  draw(all ? rows.length : 8);
+}
+
+function renderRecent() {
+  const when = (ts) => new Date(ts * 1000).toLocaleString('en-AU', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+  $('recent').replaceChildren(data.recent.length ? table(['When', 'App', 'Country'], data.recent.map((row) => [when(row.ts), row.app, country(row.country)])) : el('p', { className: 'empty', textContent: 'No downloads match this period and these filters.' }));
+}
+function renderClicks() {
+  $('clicks').replaceChildren(data.clicks.length ? table(['App', 'Opens', 'Taps'], data.clicks.map((row) => [row.app, row.target, number.format(row.n)])) : el('p', { className: 'empty', textContent: 'No taps match this period and these filters.' }));
+}
+
+$('range').onchange = (event) => {
+  if (event.target.value !== 'custom') return change({ range: event.target.value });
+  const day = (ts) => { const d = new Date(ts * 1000); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+  const [from, to] = period(); change({ range: 'custom', start: day(from || data?.from || to - 30 * 86400), end: day(to - 1) });
+};
+for (const key of ['interval', 'app', 'start', 'end']) $(key).onchange = (event) => { if (event.target.value || !['start', 'end'].includes(key)) change({ [key]: event.target.value }); };
+$('bots').onchange = (event) => change({ bots: event.target.checked ? '1' : '' });
+$('signout').onclick = async () => { await fetch('/api/logout', { method: 'POST' }); location.reload(); };
+addEventListener('hashchange', () => { readAddress(); controls(); load(); });
+let width = innerWidth; addEventListener('resize', () => { if (data && innerWidth !== width) { width = innerWidth; renderTrend(); renderDownloads(); } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+readAddress(); controls(); load();
+</script>
+</body>
+</html>
