@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jamie privacy policy</title>
+  <meta name="description" content="How Jamie, a mail app for Fastmail, handles your mail, contacts, calendar and notifications.">
+  <link rel="icon" href="jamie/images/icon.png">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --background: #f5f5fa;
+      --surface: #ffffff;
+      --text: #20202a;
+      --secondary: #626273;
+      --accent: #5148d6;
+      --border: #dedee9;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--background); color: var(--text); }
+    .page { max-width: 820px; margin: 0 auto; padding: 32px 24px 48px; }
+    .site-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      margin-bottom: 24px;
+    }
+    .brand { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.03em; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+    nav a { display: inline-block; padding: 8px 0; }
+    nav a[aria-current="page"] { font-weight: 700; }
+    main {
+      padding: clamp(24px, 5vw, 48px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+    }
+    h1 { margin: 0 0 24px; font-size: clamp(1.8rem, 5vw, 2.4rem); line-height: 1.2; letter-spacing: -0.04em; }
+    h2 { margin: 36px 0 12px; font-size: 1.25rem; line-height: 1.35; letter-spacing: -0.02em; }
+    p { margin: 0 0 18px; }
+    ul, ol { margin: 0 0 18px; padding-left: 24px; }
+    li + li { margin-top: 8px; }
+    a { color: var(--accent); text-underline-offset: 0.18em; overflow-wrap: anywhere; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+    .draft-note { color: var(--secondary); padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+    .skip-link { position: absolute; top: 8px; left: 8px; transform: translateY(-200%); padding: 8px 16px; background: var(--surface); z-index: 1; }
+    .skip-link:focus { transform: none; }
+    main > :last-child { margin-bottom: 0; }
+    @media (prefers-color-scheme: dark) {
+      :root { --background: #17171c; --surface: #22222a; --text: #f0f0f5; --secondary: #bbbbca; --accent: #aaa5ff; --border: #41414d; }
+    }
+    @media (max-width: 480px) {
+      .page { padding: 24px 16px 32px; }
+      main { border-radius: 20px; }
+    }
+    @media print {
+      :root { color-scheme: light; --surface: #fff; --text: #000; --secondary: #333; --accent: #000; }
+      body { background: #fff; }
+      .page { max-width: none; padding: 0; }
+      .site-header, .skip-link { display: none; }
+      main { border: 0; padding: 0; }
+      h2 { break-after: avoid; }
+      p, li { orphans: 3; widows: 3; }
+    }
+  </style>
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div class="page">
+    <header class="site-header">
+      <span class="brand">Jamie</span>
+      <nav aria-label="Jamie pages">
+        <a href="index.html"><span aria-hidden="true">‹ </span>All apps</a>
+        <a href="Jamie-Features-Page.html">Features</a>
+        <a href="Jamie-Privacy-Page.html" aria-current="page">Privacy policy</a>
+      </nav>
+    </header>
+    <main id="content" tabindex="-1">
+      <h1>Jamie privacy policy</h1>
+      <p><strong>Updated:</strong> 1 January 2027</p>
+      <p><strong>App:</strong> Jamie for iPhone, iPad and Mac<br>
+<strong>Developer:</strong> Stewart Dunn<br>
+<strong>Privacy contact:</strong> <a href="mailto:appsupport@app.sdmail.net">appsupport@app.sdmail.net</a></p>
+      <h2 id="summary">Summary</h2>
+      <p>Jamie is a mail app for Fastmail. Your mail goes directly between your device and Fastmail, and the developer can’t see it unless you send some to support. Jamie has no advertising, no analytics and no tracking, and nothing is sold.</p>
+      <p>The developer runs one small service, for an optional setting called <a href="#prompt-alerts">Prompt Alerts</a> on iPhone and iPad. It stores a push address for your device, and never your name, email address, sign-in or mail. If you don’t turn that setting on, Jamie doesn’t use the service.</p>
+      <h2 id="fastmail">Your mail and Fastmail</h2>
+      <p>You need a Fastmail account to use Jamie. You sign in on Fastmail’s own page, so Jamie never sees your password. You can use a Fastmail API token instead. The access Fastmail gives Jamie, or your token, is stored in the Keychain on your device.</p>
+      <p>Jamie connects to Fastmail to get your mail, search it, send messages and make the changes you ask for. Drafts, signatures and messages you schedule are kept in your Fastmail account. Fastmail handles all of this under <a href="https://www.fastmail.com/policies/privacy/">its own privacy policy</a>.</p>
+      <h2 id="on-your-device">What’s kept on your device</h2>
+      <p>Jamie keeps a copy of your mail on your device, so you can read and search it without a connection. This copy, the images from your messages and any mail waiting to be sent are left out of device backups. Backups may include your settings, lists such as VIPs and blocked senders, and the short summary of your inbox that widgets show. That depends on Apple’s backup settings.</p>
+      <p>Inbox widgets and alerts can show who a message is from and what it says, including on your Lock Screen. To leave out what it says from alerts, turn on <strong>Hide Subject and Text</strong> in Jamie’s settings.</p>
+      <h2 id="prompt-alerts">Prompt Alerts</h2>
+      <p>iOS and iPadOS decide when a closed app can check for mail, so alerts can be late. If you turn on <strong>Prompt Alerts</strong>, Fastmail tells Jamie’s notification service when something arrives, and the service asks Apple to wake your device. Jamie then asks Fastmail directly what’s new, and shows the alert. It’s off until you turn it on, and isn’t used on a Mac.</p>
+      <ul>
+      <li><strong>What the service stores:</strong> the push address Apple gives Jamie on your device, which of Apple’s push services it belongs to, a scrambled copy of a random password that protects your registration, whether setup has finished, and about when it was last used. During setup, it also holds one encrypted confirmation from Fastmail that only Jamie can read.</li>
+      <li><strong>What it never receives:</strong> your name, your email address, your Fastmail sign-in, or who your mail is from and what it says. Fastmail’s notices say only that mail was added, and they’re encrypted so that only Jamie on your device could read them. Once setup is finished, the service doesn’t keep them or pass them on.</li>
+      <li><strong>Who else is involved:</strong> the service runs on Cloudflare, and the wake-up goes through Apple. When your device contacts the service, Cloudflare processes your IP address. The service uses it briefly to limit repeated requests, and doesn’t store it with your registration or keep request logs. See <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s privacy policy</a> and <a href="https://www.apple.com/legal/privacy/">Apple’s privacy policy</a>.</li>
+      <li><strong>When it’s deleted:</strong> when you turn off Prompt Alerts or sign out. If your device can’t reach the service then, or you delete Jamie, it goes when Apple reports that the address no longer works, or after about 30 days without use.</li>
+      </ul>
+      <h2 id="senders">Images, links and mailing lists</h2>
+      <p>Images from the internet can tell a sender that you opened a message. Jamie doesn’t load them until you choose to, or choose to always load them from that sender. When they load, your device gets them straight from the sender’s server, which receives your IP address. Jamie sends no cookies, and doesn’t say which app or device you use.</p>
+      <p>If you choose <strong>Unsubscribe</strong>, Jamie contacts the mailing list in the way its message asks for: directly, by a message you send, or on its web page. Links you open are handled by your browser and the website.</p>
+      <h2 id="contacts-calendar">Contacts, calendar and reminders</h2>
+      <ul>
+      <li><strong>Contacts:</strong> if you allow it, Jamie uses your contacts to suggest addresses, show photos and recognize people you know. It adds a contact only when you ask. Your contacts aren’t sent to the developer or anyone else, although addresses you write to are part of the messages you send.</li>
+      <li><strong>Calendar:</strong> Jamie adds an event when you choose one in a message or accept an invitation. If you allow full access, it also checks whether you’re free, and updates or removes events it added. What’s in your calendar isn’t uploaded by Jamie, but events you add sync through the calendar account you use. Your answer to an invitation is sent to its organizer.</li>
+      <li><strong>Reminders:</strong> Jamie adds a reminder when you ask. It doesn’t read your others.</li>
+      <li><strong>AgendeX:</strong> if it’s installed and you choose it, Jamie gives it the details of an event you add.</li>
+      </ul>
+      <h2 id="apple-intelligence">Sorting, summaries and suggestions</h2>
+      <p>Sorting your inbox, summaries, suggested replies and suggested names for masked addresses are all worked out on your device. Summaries and suggested replies use Apple’s on-device model where Apple Intelligence is available. Your mail isn’t sent anywhere for these.</p>
+      <h2 id="simplelogin">SimpleLogin</h2>
+      <p>Masked addresses from Fastmail are managed through your Fastmail account. If you also add a SimpleLogin API key, it’s stored in the Keychain on your device and sent only to SimpleLogin. Jamie uses it to list, create and change your addresses, along with their notes, and to write from them. SimpleLogin handles these under <a href="https://simplelogin.io/privacy/">its own privacy policy</a>.</p>
+      <h2 id="icloud">Sharing settings with iCloud</h2>
+      <p>If you turn on <strong>Share Settings with iCloud</strong>, Jamie keeps some settings in your iCloud account so they match on your devices. These include your VIPs, blocked senders and the senders whose images always load, so they contain email addresses. They also include your mailbox order, and your choices for lists and writing. Your messages and sign-in details aren’t included, and the developer can’t see any of it. Turning this off leaves what’s already shared in iCloud. See <a href="https://www.apple.com/legal/privacy/">Apple’s privacy policy</a>.</p>
+      <h2 id="permissions">Permissions</h2>
+      <p>Jamie asks for <strong>notifications</strong>, <strong>contacts</strong>, <strong>calendars</strong> and <strong>reminders</strong> only when you use something that needs them. It uses the <strong>camera</strong> when you take a photo or video, or scan a document, to attach to a message, and the <strong>microphone</strong> to record sound with those videos. You can change these at any time in your device’s settings.</p>
+      <h2 id="deleting-your-data">Deleting your data</h2>
+      <p><strong>Sign Out</strong> in Jamie’s settings deletes the mail on your device, along with anything not yet sent, and ends Prompt Alerts. Your mail stays in Fastmail. If you added a SimpleLogin key, remove it in Jamie’s settings too.</p>
+      <p>Do both before you delete Jamie, because your device can keep Keychain items after an app is deleted. You can also end Jamie’s access in Fastmail’s Privacy &amp; Security settings.</p>
+      <h2 id="contacting-support">Contacting support</h2>
+      <p>If you email support, the developer and the email service used to receive support messages process your email address and anything you choose to send in order to respond. Please don’t send private mail unless it’s needed to explain the issue, and never send a password, token or API key. Support correspondence is kept only as long as needed to resolve your request, then deleted. To request deletion of a support message, contact <a href="mailto:appsupport@app.sdmail.net">appsupport@app.sdmail.net</a>.</p>
+      <h2 id="testflight">TestFlight</h2>
+      <p>If you test Jamie through TestFlight, Apple collects crash logs, usage information and any feedback you send, and shares them with the developer. They may include your name and email address. The developer uses them only to fix and improve Jamie. See <a href="https://www.apple.com/legal/privacy/data/en/test-flight/">Apple’s TestFlight privacy information</a>.</p>
+      <h2 id="website">Visiting this website</h2>
+      <p>These pages are hosted on Cloudflare and GitHub Pages. The host that delivers a page processes your IP address, including for security purposes. See <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s privacy policy</a> and <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub’s hosting data-collection information</a>.</p>
+      <p>This website counts visits and downloads so the developer can see which pages and apps people use. It sets no cookies and doesn’t follow you to other websites. For each page view, download or App Store or TestFlight link, it records the page or file, the time, the website that sent you, your country, and your type of device, system and browser. For pages, it also records how long the page was open. Your IP address and browser details are turned into a scrambled code that changes every day, so visits on the same day can be counted together. The IP address itself isn’t stored in these statistics. This is separate from the app.</p>
+      <h2 id="children-and-changes">Children and policy changes</h2>
+      <p>Jamie does not ask you to give personal information to the developer. If a child has sent personal information by email, contact support. This policy will be updated if the app’s data practices change. For privacy questions, contact <a href="mailto:appsupport@app.sdmail.net">appsupport@app.sdmail.net</a>.</p>
+    </main>
+  </div>
+</body>
+</html>
