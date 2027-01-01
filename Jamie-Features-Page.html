@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jamie — a mail app for Fastmail, coming soon to iPhone, iPad and Mac</title>
+  <meta name="description" content="Jamie is a mail app for Fastmail, with offline mail, fast search, masked addresses, Undo Send and Send Later. Coming soon to iPhone, iPad and Mac.">
+  <meta property="og:title" content="Jamie — a mail app for Fastmail">
+  <meta property="og:description" content="Offline mail, fast search, masked addresses and Send Later. Coming soon to iPhone, iPad and Mac.">
+  <meta property="og:image" content="https://apps.sdmail.net/jamie/images/icon.png">
+  <link rel="icon" href="jamie/images/icon.png">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --background: #f6f5fc;
+      --surface: #ffffff;
+      --text: #1b1f2a;
+      --secondary: #5d6478;
+      --accent: #5148d6;
+      --accent-2: #7d76f5;
+      --accent-soft: rgba(94, 86, 232, 0.12);
+      --warm: #c76b3a;
+      --violet: #7356c0;
+      --border: #dde2ee;
+      --shadow: 0 24px 60px -24px rgba(16, 36, 24, 0.38);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #15141f; --surface: #201f2e; --text: #eef1f8; --secondary: #b4bccf;
+        --accent: #aaa4ff; --accent-2: #8f88ff; --accent-soft: rgba(170, 164, 255, 0.16);
+        --border: #363c52; --shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.75);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body { margin: 0; background: var(--background); color: var(--text); }
+    a { color: var(--accent); text-underline-offset: 0.18em; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+    img { max-width: 100%; height: auto; display: block; }
+    .skip-link { position: absolute; top: 8px; left: 8px; transform: translateY(-200%); padding: 8px 16px; background: var(--surface); z-index: 10; }
+    .skip-link:focus { transform: none; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+    /* Ribbon */
+    .ribbon { background: linear-gradient(90deg, #5148d6, #6f67ee); color: #f2f1ff; font-size: 0.92rem; text-align: center; padding: 8px 16px; }
+    .ribbon a { color: #fff; font-weight: 600; }
+
+    /* Header */
+    .site-header { position: sticky; top: 0; z-index: 5; backdrop-filter: saturate(180%) blur(16px); -webkit-backdrop-filter: saturate(180%) blur(16px);
+      background: color-mix(in srgb, var(--background) 78%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent); }
+    .site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-top: 12px; padding-bottom: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 1.15rem; font-weight: 700; letter-spacing: -0.03em; color: var(--text); text-decoration: none; }
+    .brand img { width: 30px; height: 30px; border-radius: 8px; }
+    nav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+    nav a { padding: 6px 0; text-decoration: none; font-weight: 500; }
+    nav a[aria-current="page"] { font-weight: 700; color: var(--text); }
+
+    /* Hero */
+    .hero { padding: 64px 0 40px; overflow: hidden; }
+    .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+    h1 { margin: 0 0 18px; font-size: clamp(2.3rem, 5.5vw, 3.7rem); line-height: 1.04; letter-spacing: -0.045em; }
+    h1 .accent { background: linear-gradient(100deg, var(--accent), var(--accent-2) 55%, var(--warm)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lede { font-size: 1.2rem; color: var(--secondary); margin: 0 0 28px; max-width: 34ch; }
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .button { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; font-weight: 600; text-decoration: none; border: 1px solid transparent; }
+    .button svg { width: 18px; height: 18px; }
+    .button.primary { background: var(--accent); color: #fff; }
+    @media (prefers-color-scheme: dark) { .button.primary { color: #17143f; } }
+    .button.secondary { border-color: var(--border); color: var(--text); background: var(--surface); }
+    .platforms { margin-top: 22px; color: var(--secondary); font-size: 0.92rem; }
+
+    .chip-b { right: -8px; top: 48%; }
+    .chip-c { left: 8px; bottom: 10%; }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    .section-head { max-width: 720px; margin-bottom: 32px; }
+    h2 { margin: 0 0 10px; font-size: clamp(1.7rem, 3.6vw, 2.4rem); line-height: 1.15; letter-spacing: -0.035em; }
+    .section-head p { margin: 0; color: var(--secondary); font-size: 1.08rem; }
+
+    /* Feature grid */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 16px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 22px; transition: transform 0.25s, box-shadow 0.25s; }
+    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    @media (prefers-reduced-motion: reduce) { .card:hover { transform: none; } }
+    .card h3 { margin: 12px 0 6px; font-size: 1.08rem; letter-spacing: -0.01em; }
+    .card p { margin: 0; color: var(--secondary); font-size: 0.95rem; }
+    .card .icon { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+    .card .icon svg { width: 22px; height: 22px; }
+
+    /* Gallery */
+    .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: 18px; }
+    .gallery button { all: unset; cursor: zoom-in; display: block; border-radius: 22px; overflow: hidden; background: var(--surface); border: 1px solid var(--border); transition: transform 0.25s, box-shadow 0.25s; }
+    .gallery button:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .gallery button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .gallery img { aspect-ratio: 9 / 15; object-fit: cover; object-position: top; width: 100%; }
+    .gallery .caption { padding: 10px 14px 12px; font-weight: 600; font-size: 0.92rem; }
+    .gallery .caption span { display: block; font-weight: 400; color: var(--secondary); font-size: 0.82rem; }
+
+    /* Get + privacy bands */
+    .band { background: linear-gradient(135deg, #5148d6, #4138bd 60%, #2f2892); color: #f2f1ff; border-radius: 28px; padding: 40px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: center; }
+    .band h2 { color: #fff; }
+    .band p { color: #dedbff; margin: 0 0 14px; }
+    .band p:last-child { margin-bottom: 0; }
+    .band ul { margin: 0; padding-left: 20px; color: #e6e4ff; }
+    .band li + li { margin-top: 8px; }
+    .band a { color: #fff; }
+    .band .button.light { background: #fff; color: #4138bd; }
+    .band.privacy { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .band.privacy h2 { color: var(--text); }
+    .band.privacy p, .band.privacy ul { color: var(--secondary); }
+    .band.privacy a { color: var(--accent); }
+
+    footer { padding: 40px 0 56px; color: var(--secondary); font-size: 0.9rem; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; border-top: 1px solid var(--border); padding-top: 24px; }
+
+    /* Lightbox */
+    dialog.lightbox { border: 0; padding: 0; background: transparent; max-width: min(96vw, 1600px); max-height: 94vh; }
+    dialog.lightbox::backdrop { background: rgba(8, 12, 10, 0.84); backdrop-filter: blur(4px); }
+    dialog.lightbox img { max-height: 86vh; width: auto; margin: 0 auto; border-radius: 16px; }
+    dialog.lightbox p { color: #e6eee9; text-align: center; margin: 12px 0 0; }
+    dialog.lightbox .close { position: fixed; top: 16px; right: 20px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,.16); color: #fff; font-size: 1.4rem; cursor: pointer; }
+
+    @media (max-width: 900px) {
+      .hero .wrap, .band { grid-template-columns: 1fr; }
+      .hero { padding-top: 36px; }
+      .band { padding: 28px; }
+      .wrap { padding: 0 16px; }
+      section { padding: 44px 0; }
+      nav { gap: 4px 14px; font-size: 0.95rem; }
+    }
+  
+    .hero .device-wrap { position: relative; display: flex; justify-content: center; }
+    .device { position: relative; width: 100%; border-radius: 28px; padding: 12px; background: linear-gradient(160deg, #34383a, #0e0f10); box-shadow: var(--shadow); transition: max-width 0.4s ease, border-radius 0.4s ease, padding 0.4s ease; }
+    .device img { border-radius: 18px; transition: opacity 0.25s ease; }
+    .hero .device { transform: perspective(1600px) rotateY(-9deg) rotateX(3deg); transition: transform 0.6s cubic-bezier(.2,.8,.2,1), max-width 0.4s ease; }
+    .hero .device:hover { transform: perspective(1600px) rotateY(-3deg) rotateX(1deg); }
+    .device.iphone { max-width: 300px; border-radius: 48px; padding: 10px; }
+    .device.iphone img { border-radius: 40px; }
+    @media (max-width: 900px) { .hero .device { transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .device, .device img, .hero .device, .hero .device:hover { transition: none; transform: none; } }
+  
+    /* Coming soon */
+    .soon-pill { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 999px; border: 1px dashed var(--accent); color: var(--accent); font-weight: 600; font-size: 0.85rem; margin-bottom: 16px; }
+    .soon-pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--warm); }
+    .band .soon-pill { border-color: rgba(255,255,255,.6); color: #fff; }
+    .band .soon-pill .dot { background: #ffc08f; }
+    .hero .wrap > *, .band > * { min-width: 0; }
+  </style>
+  <script defer src="site.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="ribbon">Jamie is coming soon to iPhone, iPad and Mac.</div>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="#top"><img src="jamie/images/icon.png" width="30" height="30" alt="">Jamie</a>
+<nav aria-label="Jamie pages">
+<a href="index.html"><span aria-hidden="true">‹ </span>All apps</a>
+<a href="Jamie-Features-Page.html" aria-current="page">Features</a>
+</nav>
+</div>
+</header>
+
+<main id="content">
+<section class="hero" id="top">
+<div class="wrap">
+<div>
+<span class="soon-pill"><span class="dot" aria-hidden="true"></span>Coming soon</span>
+<h1>Your Fastmail, <span class="accent">at home on Apple.</span></h1>
+<p class="lede">Jamie is a mail app made for Fastmail. Read and search your mail offline, write from masked addresses, and keep your inbox under control.</p>
+<div class="cta">
+<a class="button primary" href="#features">See the features</a>
+<a class="button secondary" href="#gallery">Take a look</a>
+</div>
+<p class="platforms">Coming soon to iPhone, iPad and Mac. You’ll need a Fastmail account.</p>
+</div>
+<div class="device-wrap">
+<div class="device ipad">
+<img src="jamie/images/ipad/inbox.jpg" width="1600" height="1200" alt="Jamie on iPad, with the inbox beside an open conversation">
+</div>
+</div>
+</div>
+</section>
+
+<section id="features">
+<div class="wrap">
+<div class="section-head">
+<h2>Made for the way Fastmail works</h2>
+<p>What’s planned for the first version.</p>
+</div>
+<div class="grid">
+<div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg></div><h3>All your mail, even offline</h3><p>Jamie keeps a copy of your mail on your device, so you can read and search it without a connection. What you change offline is sent when you’re back.</p></div>
+<div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/><path d="M4 4l16 16"/></svg></div><h3>Masked addresses</h3><p>Give each shop or website its own address, and turn off just that one if it’s misused. Works with Fastmail masked email and SimpleLogin, and you can write from them too.</p></div>
+<div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></div><h3>Search as you type</h3><p>Matches on your device appear at once, and Fastmail finds the rest. Narrow them by sender, mailbox, date, unread, flagged or attachments.</p></div>
+<div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></div><h3>An inbox sorted for you</h3><p>Optionally separate people you know from transactions, updates and promotions. The sorting is done on your device.</p></div>
+<div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></svg></div><h3>Undo Send and Send Later</h3><p>Take a message back in the first few seconds, or choose when it goes. Scheduled mail is sent even if your device is off.</p></div>
+<div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Remind me later</h3><p>Bring a conversation back at a better time, and see which of your questions nobody has answered yet.</p></div>
+<div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg></div><h3>Less unwanted mail</h3><p>Unsubscribe from mailing lists, block senders and mute conversations. Remote images stay off until you ask for them, so senders can’t tell you opened their mail.</p></div>
+<div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2 6 6 3-6 3-2 6-2-6-6-3 6-3z"/></svg></div><h3>Summaries and suggested replies</h3><p>On devices with Apple Intelligence, summarize a long conversation or get ideas for an answer, without your mail leaving the device.</p></div>
+<div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h3>At home on each device</h3><p>An inbox widget, Siri and Shortcuts actions, and sharing from other apps. On Mac, a menu bar, separate windows and keyboard shortcuts.</p></div>
+</div>
+</div>
+</section>
+
+<section id="gallery" style="padding-top: 0">
+<div class="wrap">
+<div class="section-head">
+<h2>Take a closer look</h2>
+<p>Screenshots from a version still in development, with invented mail. Choose one to see it larger.</p>
+</div>
+<div class="gallery">
+<button type="button"><img src="jamie/images/iphone/inbox.jpg" width="660" height="1434" loading="lazy" alt="Jamie’s inbox on iPhone, listing conversations with their senders, subjects and previews"><span class="caption" style="display: block">Inbox<span>Newest mail first, with a preview</span></span></button>
+<button type="button"><img src="jamie/images/iphone/conversation.jpg" width="660" height="1434" loading="lazy" alt="A conversation open in Jamie on iPhone"><span class="caption" style="display: block">Conversations<span>Every message, in order</span></span></button>
+<button type="button"><img src="jamie/images/iphone/masked.jpg" width="660" height="1434" loading="lazy" alt="Jamie’s list of masked addresses on iPhone"><span class="caption" style="display: block">Masked addresses<span>Fastmail and SimpleLogin together</span></span></button>
+<button type="button"><img src="jamie/images/iphone/compose.jpg" width="660" height="1434" loading="lazy" alt="A new message being written in Jamie on iPhone"><span class="caption" style="display: block">Writing<span>Formatting and attachments</span></span></button>
+</div>
+</div>
+</section>
+
+<section id="soon" style="padding-top: 0">
+<div class="wrap">
+<div class="band">
+<div>
+<span class="soon-pill"><span class="dot" aria-hidden="true"></span>Coming soon</span>
+<h2>Jamie isn’t out yet</h2>
+<p>It’s still being built and tested. When it’s ready to try, this page will say how to get it.</p>
+<p>Questions or ideas? Email <a href="mailto:appsupport@app.sdmail.net">appsupport@app.sdmail.net</a>.</p>
+</div>
+<ul>
+<li>iPhone or iPad with iOS or iPadOS 26 or later</li>
+<li>Mac with macOS 26 or later</li>
+<li>A Fastmail account</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section style="padding-top: 0">
+<div class="wrap">
+<div class="band privacy">
+<div>
+<h2>Your mail stays yours</h2>
+<p>Your mail comes straight from Fastmail to your device. You sign in on Fastmail’s own page, so Jamie never sees your password.</p>
+</div>
+<ul>
+<li>Sign-in details are stored in the Keychain</li>
+<li>Sorting, summaries and suggested replies are worked out on your device</li>
+<li>Your contacts and calendar aren’t uploaded by Jamie</li>
+</ul>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<span>© 2027 Stewart Dunn · Jamie, coming soon · <a href="index.html">More apps</a></span>
+<span><a href="mailto:appsupport@app.sdmail.net">Contact</a></span>
+</div>
+</footer>
+<p class="wrap" style="color: var(--secondary); font-size: .8rem; padding-bottom: 32px">Jamie is an independent app and is not affiliated with, sponsored or endorsed by Fastmail, SimpleLogin or Apple. Fastmail and SimpleLogin are trademarks of their respective owners. Apple, the Apple logo, Apple Intelligence, iPhone, iPad, Mac, Keychain and Siri are trademarks of Apple Inc., registered in the U.S. and other countries and regions.</p>
+<dialog class="lightbox" aria-label="Screenshot"><button class="close" type="button" aria-label="Close">×</button><img alt=""><p></p></dialog>
+
+  <script>
+    // Lightbox: choose a screenshot to see it full size.
+    const box = document.querySelector('dialog.lightbox');
+    const boxImg = box.querySelector('img');
+    const boxCaption = box.querySelector('p');
+    document.querySelectorAll('.gallery button').forEach(button => button.addEventListener('click', () => {
+      const img = button.querySelector('img');
+      boxImg.src = img.src; boxImg.alt = img.alt;
+      boxCaption.textContent = button.querySelector('.caption').firstChild.textContent;
+      box.showModal();
+    }));
+    box.querySelector('.close').addEventListener('click', () => box.close());
+    box.addEventListener('click', e => { if (e.target === box) box.close(); });
+  </script>
+</body>
+</html>

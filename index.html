@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Apps by Stewart Dunn — Agendex, PDASuite, PDAEmu, Fintrack, Zero Hour, Notes MDx, PDFQuickSearch, Threadkeeper and Hardware Herald</title>
-  <meta name="description" content="Agendex, a paper-style diary. PDASuite, a word processor, spreadsheet and card-file database in one app, inspired by Psion. PDAEmu, a Psion emulator. Fintrack, a spending tracker. Zero Hour, a countdown app. Threadkeeper, an archive for your iPhone conversations. PDFQuickSearch, full-text search for your PDFs. Hardware Herald, notifications when hardware connects to your Mac. Features, support and privacy policies.">
+  <title>Apps by Stewart Dunn — Agendex, PDASuite, PDAEmu, Fintrack, Zero Hour, Notes MDx, PDFQuickSearch, Threadkeeper, Hardware Herald and Jamie</title>
+  <meta name="description" content="Agendex, a paper-style diary. PDASuite, a word processor, spreadsheet and card-file database in one app, inspired by Psion. PDAEmu, a Psion emulator. Fintrack, a spending tracker. Zero Hour, a countdown app. Threadkeeper, an archive for your iPhone conversations. PDFQuickSearch, full-text search for your PDFs. Hardware Herald, notifications when hardware connects to your Mac. Jamie, a mail app for Fastmail, coming soon. Features, support and privacy policies.">
   <meta property="og:title" content="Apps by Stewart Dunn">
   <meta property="og:description" content="Agendex, PDASuite, PDAEmu, Fintrack, Zero Hour, Threadkeeper and Hardware Herald for Apple devices.">
   <meta property="og:image" content="https://apps.sdmail.net/agendex/images/week.jpg">
@@ -12,13 +12,13 @@
     :root {
       color-scheme: light dark;
       --background: #f5f5fa; --surface: #ffffff; --text: #20202a; --secondary: #626273; --border: #dedee9;
-      --agendex: #0b6b63; --fintrack: #2f6b4a; --zero: #5146dc; --keeper: #0a7f91; --herald: #a84a06; --notesmdx: #3658b7; --pdfqs: #0a63c9; --pda: #4b5b3d; --pdaemu: #0b6470; --warm: #e07a2e; --on-accent: #fff;
+      --agendex: #0b6b63; --fintrack: #2f6b4a; --zero: #5146dc; --keeper: #0a7f91; --herald: #a84a06; --notesmdx: #3658b7; --pdfqs: #0a63c9; --pda: #4b5b3d; --pdaemu: #0b6470; --jamie: #5148d6; --warm: #e07a2e; --on-accent: #fff;
       --shadow: 0 24px 60px -24px rgba(20, 30, 40, 0.35);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 17px; line-height: 1.6;
     }
     @media (prefers-color-scheme: dark) {
       :root { --background: #17171c; --surface: #22222a; --text: #f0f0f5; --secondary: #bbbbca; --border: #41414d;
-        --agendex: #74d6c9; --fintrack: #8fd3a8; --zero: #b8b0ff; --keeper: #5fd4e4; --herald: #ffb066; --notesmdx: #82a2ff; --pdfqs: #6cb2ff; --pda: #c3d49a; --pdaemu: #5fd6c6; --on-accent: #17171c; --shadow: 0 24px 60px -24px rgba(0,0,0,.7); }
+        --agendex: #74d6c9; --fintrack: #8fd3a8; --zero: #b8b0ff; --keeper: #5fd4e4; --herald: #ffb066; --notesmdx: #82a2ff; --pdfqs: #6cb2ff; --pda: #c3d49a; --pdaemu: #5fd6c6; --jamie: #aaa4ff; --on-accent: #17171c; --shadow: 0 24px 60px -24px rgba(0,0,0,.7); }
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -38,6 +38,7 @@
     .pdfqs { --accent: var(--pdfqs); --tint: rgba(10,99,201,.12); }
     .pda { --accent: var(--pda); --tint: rgba(75,91,61,.15); }
     .pdaemu { --accent: var(--pdaemu); --tint: rgba(11,100,112,.14); }
+    .jamie { --accent: var(--jamie); --tint: rgba(94,86,232,.13); }
 
     .site-header { position: sticky; top: 0; z-index: 5; backdrop-filter: saturate(180%) blur(16px); -webkit-backdrop-filter: saturate(180%) blur(16px);
       background: color-mix(in srgb, var(--background) 78%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent); }
@@ -84,9 +85,9 @@
     .agendex .stage { padding: 0 0 44px 0; }
     .agendex .stage .phone { position: absolute; right: -14px; bottom: 0; width: 25%; border-radius: 26px; padding: 5px; }
     .agendex .stage .phone img { border-radius: 21px; }
-    .notesmdx .stage, .pdfqs .stage { padding: 0 0 44px 0; }
-    .notesmdx .stage .phone, .pdfqs .stage .phone { position: absolute; right: -14px; bottom: 0; width: 25%; border-radius: 26px; padding: 5px; }
-    .notesmdx .stage .phone img, .pdfqs .stage .phone img { border-radius: 21px; }
+    .notesmdx .stage, .pdfqs .stage, .jamie .stage { padding: 0 0 44px 0; }
+    .notesmdx .stage .phone, .pdfqs .stage .phone, .jamie .stage .phone { position: absolute; right: -14px; bottom: 0; width: 25%; border-radius: 26px; padding: 5px; }
+    .notesmdx .stage .phone img, .pdfqs .stage .phone img, .jamie .stage .phone img { border-radius: 21px; }
     .fintrack .stage { display: flex; justify-content: center; align-items: center; }
     .fintrack .stage .phone { width: 46%; max-width: 270px; transform: rotate(-4deg); }
     .fintrack .stage .phone + .phone { margin-left: -4%; transform: translateY(26px) rotate(5deg); }
@@ -179,7 +180,7 @@
     <img class="stamp-small" src="stamp-small.svg" alt="Made with good vibes, one prompt at a time">
     <div class="wrap">
       <a class="brand" href="#content">Apps by Stewart Dunn</a>
-      <nav aria-label="Apps"><a href="#agendex">Agendex</a><a href="#pdasuite">PDASuite</a><a href="#pdaemu">PDAEmu</a><a href="#fintrack">Fintrack</a><a href="#zero-hour">Zero Hour</a><a href="#notesmdx">Notes MDx</a><a href="#pdfquicksearch">PDFQuickSearch</a><a href="#threadkeeper">Threadkeeper</a><a href="#hardware-herald">Hardware Herald</a></nav>
+      <nav aria-label="Apps"><a href="#agendex">Agendex</a><a href="#pdasuite">PDASuite</a><a href="#pdaemu">PDAEmu</a><a href="#fintrack">Fintrack</a><a href="#zero-hour">Zero Hour</a><a href="#notesmdx">Notes MDx</a><a href="#pdfquicksearch">PDFQuickSearch</a><a href="#threadkeeper">Threadkeeper</a><a href="#hardware-herald">Hardware Herald</a><a href="#jamie">Jamie</a></nav>
     </div>
   </header>
 
@@ -202,6 +203,7 @@
             <li><a href="#pdfquicksearch"><img src="pdfquicksearch/images/icon.png" width="256" height="256" alt="">PDFQuick<wbr>Search</a></li>
             <li><a href="#threadkeeper"><img src="threadkeeper/images/icon.png" width="256" height="256" alt="">Threadkeeper</a></li>
             <li><a href="#hardware-herald"><img src="hardware-herald/images/icon.png" width="256" height="256" alt="">Hardware Herald</a></li>
+            <li><a href="#jamie"><img src="jamie/images/icon.png" width="256" height="256" alt="">Jamie</a></li>
           </ul>
         </div>
       </div>
@@ -392,6 +394,23 @@
         </div>
       </div></div>
     </section>
+    <section class="app jamie" id="jamie">
+      <div class="wrap"><div class="card">
+        <div class="copy">
+          <div class="title"><img src="jamie/images/icon.png" width="64" height="64" alt=""><div><h2>Jamie</h2><p class="status">Coming soon</p></div></div>
+          <h3>Your Fastmail, at home on Apple</h3>
+          <p>A mail app made for Fastmail. Read and search your mail offline, write from masked addresses, undo or schedule what you send, and keep your inbox under control.</p>
+          <ul class="points"><li>iPhone</li><li>iPad</li><li>Mac</li></ul>
+          <div class="actions">
+            <a class="button" href="Jamie-Features-Page.html">Explore Jamie</a>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="tablet"><img src="jamie/images/ipad/inbox.jpg" width="1600" height="1200" alt="Jamie on iPad, with the inbox beside an open conversation" loading="lazy"></div>
+          <div class="phone"><img src="jamie/images/iphone/inbox.jpg" width="660" height="1434" alt="Jamie’s inbox on iPhone" loading="lazy"></div>
+        </div>
+      </div></div>
+    </section>
   </main>
 
   <footer><div class="wrap"><span>© 2026 Stewart Dunn</span><span>Help with any app: <a href="mailto:appsupport@app.sdmail.net">appsupport@app.sdmail.net</a></span></div></footer>
@@ -413,6 +432,6 @@
       tick(); setInterval(tick, 1000);
     })();
   </script>
-  <p class="wrap" style="color: var(--secondary); font-size: .8rem; padding-bottom: 32px">Psion and the names of its products are trademarks of their respective owners. Microsoft, Word and Excel are trademarks of the Microsoft group of companies. These are independent apps, not affiliated with, sponsored or endorsed by Psion or Microsoft. Apple, the Apple logo, iPhone, iPad, Mac, Apple Watch, Apple Vision Pro, iCloud and TestFlight are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc.</p>
+  <p class="wrap" style="color: var(--secondary); font-size: .8rem; padding-bottom: 32px">Psion and the names of its products are trademarks of their respective owners. Microsoft, Word and Excel are trademarks of the Microsoft group of companies. These are independent apps, not affiliated with, sponsored or endorsed by Psion, Microsoft or Fastmail. Fastmail is a trademark of its owner. Apple, the Apple logo, iPhone, iPad, Mac, Apple Watch, Apple Vision Pro, iCloud and TestFlight are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc.</p>
 </body>
 </html>
