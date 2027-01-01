@@ -86,18 +86,18 @@
     </header>
     <main id="content" tabindex="-1">
       <h1>PDAEmu support</h1>
-      <p>PDAEmu runs the Psion Series 7, netBook, Series 5mx, Revo and Series 3mx on your Mac, iPhone and iPad.</p>
+      <p>PDAEmu runs the Psion Series 7, netBook, Series 5mx, Revo, Series 3mx and Siena on your Mac, iPhone and iPad.</p>
       <h2 id="getting-started">Getting started</h2>
       <ol>
       <li>Install Apple’s TestFlight app on your iPhone, iPad or Mac, then <a href="https://testflight.apple.com/join/d4ssECzM">join the PDAEmu beta</a> on that device.</li>
-      <li>Open PDAEmu and add your ROM: a ROM file from a Series 7, Series 5mx, Revo or Series 3mx, or the OS.IMG file from a netBook. PDAEmu can tell which machine it’s for. The Revo needs version 1.0 (35) or later.</li>
-      <li>Wait for the Psion to start. Tap or click its screen to use its pen. A Series 3mx has no pen, so use its keys.</li>
+      <li>Open PDAEmu and add your ROM: a ROM file from a Series 7, Series 5mx, Revo, Series 3mx or Siena, or the OS.IMG file from a netBook. PDAEmu can tell which machine it’s for. The Revo needs version 1.0 (35) or later, and the Siena 1.0 (41).</li>
+      <li>Wait for the Psion to start. Tap or click its screen to use its pen. A Series 3mx or Siena has no pen, so use its keys.</li>
       </ol>
       <h2 id="roms">ROMs</h2>
       <h3>Where do I get a ROM?</h3>
       <p>Psion’s ROMs are copyrighted, so PDAEmu doesn’t include one, and support can’t supply one or say where to find one. Use a copy of the ROM from a Psion you own.</p>
       <h3>“This isn’t a ROM this app can use”</h3>
-      <p>The file isn’t from one of the five machines, or isn’t a complete copy. For a netBook, choose <strong>OS.IMG</strong> itself. If it’s in a ZIP file, open that first.</p>
+      <p>The file isn’t from one of the six machines, or isn’t a complete copy. For a netBook, choose <strong>OS.IMG</strong> itself. If it’s in a ZIP file, open that first.</p>
       <h3>How do I add another machine or ROM?</h3>
       <p>On iPhone and iPad, choose <strong>Settings › Add ROM…</strong> On a Mac, choose <strong>Device › ROM › Add ROM…</strong> Before version 1.0 (36), it’s <strong>Add or Replace ROM…</strong> in Settings, and each machine keeps only one ROM.</p>
       <h3>How do I switch between ROMs?</h3>
@@ -107,9 +107,9 @@
       <h3>I can’t see files I added to the memory card</h3>
       <p>On the Psion’s System screen, press Ctrl+Q, or choose <strong>Disk</strong> and then <strong>Current disk</strong> from its menu, and pick the memory card. If the card is already open, change to another disk and back. The card is disk E on a Series 7 or netBook, and disk D on a Series 5mx. It’s also disk D on a netBook while the virtual network card is in.</p>
       <p>A Revo has no memory card, so copy files to it with <strong>PDALink</strong>.</p>
-      <p>On a Series 3mx, files are on the memory pack, disk A. Each program looks in its own folder there: WRD for Word, DAT for Data, AGN for Agenda and SPR for Sheet.</p>
+      <p>On a Series 3mx or Siena, files are on the memory pack, disk A. Each program looks in its own folder there: WRD for Word, DAT for Data, AGN for Agenda and SPR for Sheet.</p>
       <h3>How do I open Word or Excel files on the Psion?</h3>
-      <p>Open <strong>PDALink</strong> and copy them to the Psion, and PDAEmu converts them. It can also convert Psion files back, and install Psion apps from .sis files. With a Series 3mx, PDALink needs version 1.0 (40) or later. It copies files as they are, and doesn’t convert them or install apps.</p>
+      <p>Open <strong>PDALink</strong> and copy them to the Psion, and PDAEmu converts them. It can also convert Psion files back, and install Psion apps from .sis files. With a Series 3mx, PDALink needs version 1.0 (40) or later. With a Series 3mx or Siena, it copies files as they are, and doesn’t convert them or install apps.</p>
       <h3>PDALink says the Psion didn’t answer</h3>
       <p>Go to the Psion’s System screen, press Ctrl+L, set the link to <strong>Cable</strong> and try again.</p>
       <h2 id="saving">Saving and restarting</h2>
@@ -118,7 +118,7 @@
       <h3>The Psion has stopped responding</h3>
       <p>Choose <strong>Restart Psion…</strong> in Settings on iPhone and iPad, or <strong>Device › Restart…</strong> on a Mac. Your files stay, but unsaved changes are lost. <strong>Erase</strong> is a last resort: it also clears everything on the Psion’s internal disk.</p>
       <h2 id="internet">Internet</h2>
-      <p>The full steps are in the app, under <strong>Set Up the Psion</strong> in Settings on iPhone and iPad, or under <strong>Modem</strong> or <strong>Network Card</strong> in the sidebar on a Mac. A Series 5mx or Revo has Email but no browser. A Series 3mx can go online from version 1.0 (40), with its Comms program or email software you add yourself. It has no email or browser of its own.</p>
+      <p>The full steps are in the app, under <strong>Set Up the Psion</strong> in Settings on iPhone and iPad, or under <strong>Modem</strong> or <strong>Network Card</strong> in the sidebar on a Mac. A Series 5mx or Revo has Email but no browser. A Series 3mx can go online from version 1.0 (40), with its Comms program or email software you add yourself. It has no email or browser of its own. A Siena can go online with a terminal program you add.</p>
       <h3>“No connection information found”</h3>
       <p>One of the virtual modem’s set-up steps is missing. The Psion needs an internet service, and needs its <strong>Modems</strong> and <strong>Dialling</strong> settings opened and saved once.</p>
       <h3>“Access denied”</h3>
@@ -135,8 +135,8 @@
       <p>No. The Psion’s side isn’t encrypted, so don’t use it for passwords or payments.</p>
       <h2 id="keyboard">Keyboard</h2>
       <ul>
-      <li><strong>iPhone and iPad with a hardware keyboard:</strong> Option is the Psion’s Menu key, Command is Fn (the Psion key on a Series 3mx), and Esc or ` is Esc.</li>
-      <li><strong>Mac:</strong> Option on its own is Menu, and Fn or Globe is Fn (the Psion key on a Series 3mx). The Psion’s own shortcuts use Control, or Fn on a Series 3mx.</li>
+      <li><strong>iPhone and iPad with a hardware keyboard:</strong> Option is the Psion’s Menu key, Command is Fn (the Psion key on a Series 3mx or Siena), and Esc or ` is Esc.</li>
+      <li><strong>Mac:</strong> Option on its own is Menu, and Fn or Globe is Fn (the Psion key on a Series 3mx or Siena). The Psion’s own shortcuts use Control, or Fn on a Series 3mx or Siena.</li>
       </ul>
       <h2 id="sound">Sound</h2>
       <p>If the Psion records silence, allow PDAEmu to use the microphone in your device’s settings, under <strong>Privacy &amp; Security › Microphone</strong>.</p>
@@ -147,7 +147,7 @@
       <li>Your own ROM file.</li>
       </ul>
       <h2 id="contact-and-privacy">Contact and privacy</h2>
-      <p>Email <a href="mailto:appsupport@app.sdmail.net">appsupport@app.sdmail.net</a> for help. Include your device model, its system version, PDAEmu’s version and build, such as 1.0 (40), which Psion you’re using, and what happened. The version is in <strong>Settings</strong> on iPhone and iPad, and <strong>PDAEmu › About PDAEmu</strong> on a Mac. Please don’t send ROM files.</p>
+      <p>Email <a href="mailto:appsupport@app.sdmail.net">appsupport@app.sdmail.net</a> for help. Include your device model, its system version, PDAEmu’s version and build, such as 1.0 (41), which Psion you’re using, and what happened. The version is in <strong>Settings</strong> on iPhone and iPad, and <strong>PDAEmu › About PDAEmu</strong> on a Mac. Please don’t send ROM files.</p>
       <p>Read the <a href="PDAEmu-Privacy-Page.html">PDAEmu privacy policy</a>.</p>
     </main>
   </div>
