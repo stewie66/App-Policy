@@ -92,14 +92,38 @@
     .card .icon { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
     .card .icon svg { width: 22px; height: 22px; }
 
-    /* Gallery */
-    .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: 18px; }
-    .gallery button { all: unset; cursor: zoom-in; display: block; border-radius: 22px; overflow: hidden; background: var(--surface); border: 1px solid var(--border); transition: transform 0.25s, box-shadow 0.25s; }
-    .gallery button:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
-    .gallery button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-    .gallery img { aspect-ratio: 9 / 15; object-fit: cover; object-position: top; width: 100%; }
-    .gallery .caption { padding: 10px 14px 12px; font-weight: 600; font-size: 0.92rem; }
-    .gallery .caption span { display: block; font-weight: 400; color: var(--secondary); font-size: 0.82rem; }
+    /* Feature showcase (tabs) */
+    .showcase { display: grid; grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.65fr); gap: 32px; align-items: start; }
+    .showcase > * { min-width: 0; }
+    .tablist { display: flex; flex-direction: column; gap: 6px; }
+    .tab { text-align: left; width: 100%; font: inherit; color: var(--text); background: transparent; border: 1px solid transparent; border-radius: 16px; padding: 14px 16px; cursor: pointer; display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: start; transition: background 0.2s, border-color 0.2s; }
+    .tab:hover { background: var(--surface); }
+    .tab[aria-selected="true"] { background: var(--surface); border-color: var(--border); box-shadow: 0 10px 30px -18px rgba(0,0,0,.4); }
+    .tab .icon { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+    .tab .icon svg { width: 20px; height: 20px; }
+    .tab strong { display: block; font-size: 1rem; }
+    .tab span.sub { display: block; color: var(--secondary); font-size: 0.88rem; line-height: 1.4; margin-top: 2px; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 20px; box-shadow: var(--shadow); }
+    .panel[hidden] { display: none; }
+    .panel figure { margin: 0; }
+    .panel .shot { border-radius: 14px; border: 1px solid var(--border); cursor: zoom-in; animation: fade 0.45s ease; transition: opacity 0.25s ease; }
+    .panel .shot.phone { max-height: 620px; width: auto; margin: 0 auto; border-radius: 28px; }
+    .panel h3 { margin: 18px 4px 6px; font-size: 1.3rem; letter-spacing: -0.02em; }
+    .panel ul { margin: 0 4px; padding-left: 20px; color: var(--secondary); }
+    .panel li + li { margin-top: 6px; }
+    .panel li strong { color: var(--text); }
+    .fading { opacity: 0 !important; }
+    .shot-note { margin: 10px 4px 0; color: var(--secondary); font-size: 0.85rem; text-align: center; }
+    @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .panel .shot { animation: none; transition: none; } }
+
+    /* Device switcher */
+    .device-switch { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; margin-top: 20px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); }
+    .device-switch button { font: inherit; font-size: 0.9rem; font-weight: 600; color: var(--secondary); background: transparent; border: 0; border-radius: 999px; padding: 7px 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: background 0.2s, color 0.2s; }
+    .device-switch button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+    .device-switch button:hover { color: var(--text); }
+    .device-switch button[aria-checked="true"] { background: var(--accent); color: #fff; }
+    @media (prefers-color-scheme: dark) { .device-switch button[aria-checked="true"] { color: #17143f; } }
 
     /* Get + privacy bands */
     .band { background: linear-gradient(135deg, #5148d6, #4138bd 60%, #2f2892); color: #f2f1ff; border-radius: 28px; padding: 40px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: center; }
@@ -126,7 +150,11 @@
     dialog.lightbox .close { position: fixed; top: 16px; right: 20px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,.16); color: #fff; font-size: 1.4rem; cursor: pointer; }
 
     @media (max-width: 900px) {
-      .hero .wrap, .band { grid-template-columns: 1fr; }
+      .hero .wrap, .showcase, .band { grid-template-columns: 1fr; }
+      .tablist { flex-direction: row; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+      .tab { min-width: 220px; scroll-snap-align: start; }
+      .panel { padding: 14px; }
+      .panel .shot.phone { max-height: 520px; }
       .hero { padding-top: 36px; }
       .band { padding: 28px; }
       .wrap { padding: 0 16px; }
@@ -144,6 +172,13 @@
     @media (max-width: 900px) { .hero .device { transform: none; } }
     @media (prefers-reduced-motion: reduce) { .device, .device img, .hero .device, .hero .device:hover { transition: none; transform: none; } }
   
+    .device.duo { border-radius: 26px; }
+    .device.duo::after { content: ""; position: absolute; top: 12px; bottom: 12px; left: 50%; width: 1px; background: rgba(0,0,0,.08); }
+    .hero .device.iphone, .hero .device.mac { transform: none; }
+    .device.mac { background: none; padding: 0; box-shadow: none; }
+    .device.mac img { border-radius: 0; }
+    .panel .shot.window { border: 0; box-shadow: none; border-radius: 0; background: none; margin: 0 auto; }
+
     /* Coming soon */
     .soon-pill { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 999px; border: 1px dashed var(--accent); color: var(--accent); font-weight: 600; font-size: 0.85rem; margin-bottom: 16px; }
     .soon-pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--warm); }
@@ -178,11 +213,17 @@
 <a class="button primary" href="#features">See the features</a>
 <a class="button secondary" href="#gallery">Take a look</a>
 </div>
-<p class="platforms">Coming soon to iPhone, iPad and Mac. You’ll need a Fastmail account.</p>
+<p class="platforms">Coming soon to iPhone, iPhone Duo, iPad and Mac. You’ll need a Fastmail account.</p>
+<div class="device-switch" role="radiogroup" aria-label="Show screenshots for">
+<button type="button" role="radio" data-device="iphone" aria-checked="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/></svg>iPhone</button>
+<button type="button" role="radio" data-device="duo" aria-checked="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M12 5v14"/></svg>iPhone Duo</button>
+<button type="button" role="radio" data-device="ipad" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/></svg>iPad</button>
+<button type="button" role="radio" data-device="mac" aria-checked="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M1.5 19h21"/></svg>Mac</button>
+</div>
 </div>
 <div class="device-wrap">
-<div class="device ipad">
-<img src="jamie/images/ipad/inbox.jpg" width="1600" height="1200" alt="Jamie on iPad, with the inbox beside an open conversation">
+<div class="device ipad" data-frame>
+<img data-shot="hero" src="jamie/images/ipad/mail.jpg" width="1600" height="1200" alt="Jamie with a conversation about a trip open">
 </div>
 </div>
 </div>
@@ -212,13 +253,58 @@
 <div class="wrap">
 <div class="section-head">
 <h2>Take a closer look</h2>
-<p>Screenshots from a version still in development, with invented mail. Choose one to see it larger.</p>
+<p>Screenshots from a version still in development, with invented mail. Choose a feature to see it, and a device to see it on.</p>
+<div class="device-switch" role="radiogroup" aria-label="Show screenshots for">
+<button type="button" role="radio" data-device="iphone" aria-checked="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/></svg>iPhone</button>
+<button type="button" role="radio" data-device="duo" aria-checked="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M12 5v14"/></svg>iPhone Duo</button>
+<button type="button" role="radio" data-device="ipad" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/></svg>iPad</button>
+<button type="button" role="radio" data-device="mac" aria-checked="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M1.5 19h21"/></svg>Mac</button>
 </div>
-<div class="gallery">
-<button type="button"><img src="jamie/images/iphone/inbox.jpg" width="660" height="1434" loading="lazy" alt="Jamie’s inbox on iPhone, listing conversations with their senders, subjects and previews"><span class="caption" style="display: block">Inbox<span>Newest mail first, with a preview</span></span></button>
-<button type="button"><img src="jamie/images/iphone/conversation.jpg" width="660" height="1434" loading="lazy" alt="A conversation open in Jamie on iPhone"><span class="caption" style="display: block">Conversations<span>Every message, in order</span></span></button>
-<button type="button"><img src="jamie/images/iphone/masked.jpg" width="660" height="1434" loading="lazy" alt="Jamie’s list of masked addresses on iPhone"><span class="caption" style="display: block">Masked addresses<span>Fastmail and SimpleLogin together</span></span></button>
-<button type="button"><img src="jamie/images/iphone/compose.jpg" width="660" height="1434" loading="lazy" alt="A new message being written in Jamie on iPhone"><span class="caption" style="display: block">Writing<span>Formatting and attachments</span></span></button>
+</div>
+<div class="showcase">
+<div class="tablist" role="tablist" aria-label="Features" aria-orientation="vertical">
+<button class="tab" role="tab" id="tab-mail" aria-controls="panel-mail" aria-selected="true">
+<span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg></span>
+<span><strong>Mail</strong><span class="sub">Your inbox and conversations</span></span>
+</button>
+<button class="tab" role="tab" id="tab-masked" aria-controls="panel-masked" aria-selected="false" tabindex="-1">
+<span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/><path d="M4 4l16 16"/></svg></span>
+<span><strong>Masked addresses</strong><span class="sub">Fastmail and SimpleLogin together</span></span>
+</button>
+<button class="tab" role="tab" id="tab-compose" aria-controls="panel-compose" aria-selected="false" tabindex="-1">
+<span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span>
+<span><strong>Writing</strong><span class="sub">Formatting, attachments and more</span></span>
+</button>
+</div>
+<div>
+<div class="panel" role="tabpanel" id="panel-mail" aria-labelledby="tab-mail">
+<figure><img class="shot" data-shot="mail" src="jamie/images/ipad/mail.jpg" width="1600" height="1200" loading="lazy" alt="Jamie’s inbox, with senders, subjects and previews. On larger screens, a conversation is open beside it."></figure>
+<h3>Everything in its place</h3>
+<ul>
+<li>The inbox and the open conversation sit side by side where there’s room.</li>
+<li>Messages in a conversation run from oldest to newest, with the ones you’ve read folded away.</li>
+<li>On iPhone Duo, the buttons can stay hidden so your mail fills the screen. Swipe in from the side to show them.</li>
+</ul>
+</div>
+<div class="panel" role="tabpanel" id="panel-masked" aria-labelledby="tab-masked" hidden>
+<figure><img class="shot" data-shot="masked" src="jamie/images/ipad/masked.jpg" width="1600" height="1200" loading="lazy" alt="Jamie’s list of masked addresses, showing the service each belongs to, when it was last used and which are off."></figure>
+<h3>A different address for everyone</h3>
+<ul>
+<li>See every masked address in one list, with your note about where you used it.</li>
+<li>Turn an address off when it’s misused, and back on at any time.</li>
+<li>Write and reply from a masked address, so yours stays private.</li>
+</ul>
+</div>
+<div class="panel" role="tabpanel" id="panel-compose" aria-labelledby="tab-compose" hidden>
+<figure><img class="shot" data-shot="compose" src="jamie/images/ipad/compose.jpg" width="1600" height="1200" loading="lazy" alt="A new message to Ava Chen about lunch on Thursday, with formatting buttons."></figure>
+<h3>Say it, then send it when it suits</h3>
+<ul>
+<li>Bold, lists, links and quotes, with files and photos attached.</li>
+<li>Undo a message just after sending it, or choose a later time.</li>
+<li>On Mac, each message you write has its own window.</li>
+</ul>
+</div>
+</div>
 </div>
 </div>
 </section>
@@ -269,14 +355,84 @@
 <dialog class="lightbox" aria-label="Screenshot"><button class="close" type="button" aria-label="Close">×</button><img alt=""><p></p></dialog>
 
   <script>
+    // Feature tabs: arrow keys move between them, as in a tab list.
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+    function select(tab, focus) {
+      tabs.forEach(t => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', on);
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) tab.focus();
+    }
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(tab, false));
+      tab.addEventListener('keydown', e => {
+        const keys = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+        let next = null;
+        if (e.key in keys) next = tabs[(i + keys[e.key] + tabs.length) % tabs.length];
+        if (e.key === 'Home') next = tabs[0];
+        if (e.key === 'End') next = tabs[tabs.length - 1];
+        if (next) { e.preventDefault(); select(next, true); }
+      });
+    });
+
+    // Device switcher: one choice drives the top of the page and every feature screenshot.
+    const SHOTS = {
+      hero: { iphone: ['iphone/conversation.jpg', 660, 1434], duo: ['duo/mail.jpg', 1600, 1125], ipad: ['ipad/mail.jpg', 1600, 1200], mac: ['mac/mail.png', 1392, 912] },
+      mail: { iphone: ['iphone/inbox.jpg', 660, 1434], duo: ['duo/mail.jpg', 1600, 1125], ipad: ['ipad/mail.jpg', 1600, 1200], mac: ['mac/mail.png', 1392, 912] },
+      masked: { iphone: ['iphone/masked.jpg', 660, 1434], duo: ['duo/masked.jpg', 1600, 1125], ipad: ['ipad/masked.jpg', 1600, 1200], mac: ['mac/masked.png', 1392, 912] },
+      compose: { iphone: ['iphone/compose.jpg', 660, 1434], duo: ['duo/compose.jpg', 1600, 1125], ipad: ['ipad/compose.jpg', 1600, 1200], mac: ['mac/compose.png', 792, 732] }
+    };
+    function setDevice(device, animate) {
+      document.querySelectorAll('.device-switch [role="radio"]').forEach(b => {
+        const on = b.dataset.device === device;
+        b.setAttribute('aria-checked', on);
+        b.tabIndex = on ? 0 : -1;
+      });
+      document.querySelectorAll('img[data-shot]').forEach(img => {
+        const [path, w, h] = SHOTS[img.dataset.shot][device];
+        const apply = () => {
+          img.src = 'jamie/images/' + path;
+          img.width = w; img.height = h;
+          if (img.classList.contains('shot')) { img.classList.toggle('phone', h > w); img.classList.toggle('window', device === 'mac'); }
+          img.classList.remove('fading');
+        };
+        if (animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          img.classList.add('fading'); setTimeout(apply, 180);
+        } else apply();
+      });
+      document.querySelector('[data-frame]').className = 'device ' + device;
+      try { localStorage.setItem('jamie-device', device); } catch (e) {}
+    }
+    document.querySelectorAll('.device-switch').forEach(group => {
+      const radios = [...group.querySelectorAll('[role="radio"]')];
+      radios.forEach((radio, i) => {
+        radio.addEventListener('click', () => setDevice(radio.dataset.device, true));
+        radio.addEventListener('keydown', e => {
+          const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+          if (!step) return;
+          e.preventDefault();
+          const next = radios[(i + step + radios.length) % radios.length];
+          setDevice(next.dataset.device, true); next.focus();
+        });
+      });
+    });
+    let saved = null;
+    try { saved = localStorage.getItem('jamie-device'); } catch (e) {}
+    const asked = new URLSearchParams(location.search).get('device');
+    const guess = /iPhone/.test(navigator.userAgent) ? 'iphone'
+      : /Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints <= 1 ? 'mac' : 'ipad';
+    setDevice(SHOTS.mail[asked] ? asked : SHOTS.mail[saved] ? saved : guess, false);
+
     // Lightbox: choose a screenshot to see it full size.
     const box = document.querySelector('dialog.lightbox');
     const boxImg = box.querySelector('img');
     const boxCaption = box.querySelector('p');
-    document.querySelectorAll('.gallery button').forEach(button => button.addEventListener('click', () => {
-      const img = button.querySelector('img');
+    document.querySelectorAll('.panel .shot').forEach(img => img.addEventListener('click', () => {
       boxImg.src = img.src; boxImg.alt = img.alt;
-      boxCaption.textContent = button.querySelector('.caption').firstChild.textContent;
+      boxCaption.textContent = img.closest('.panel').querySelector('h3').textContent;
       box.showModal();
     }));
     box.querySelector('.close').addEventListener('click', () => box.close());
