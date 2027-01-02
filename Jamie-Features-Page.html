@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jamie — a mail app for Fastmail, coming soon to iPhone, iPad and Mac</title>
-  <meta name="description" content="Jamie is a mail app for Fastmail, with offline mail, fast search, masked addresses, Undo Send and Send Later. Coming soon to iPhone, iPad and Mac.">
+  <title>Jamie — a mail app for Fastmail, coming soon to iPhone, iPad, Mac and Apple Watch</title>
+  <meta name="description" content="Jamie is a mail app for Fastmail, with offline mail, fast search, masked addresses, tracker blocking and Send Later. Coming soon to iPhone, iPad, Mac and Apple Watch.">
   <meta property="og:title" content="Jamie — a mail app for Fastmail">
-  <meta property="og:description" content="Offline mail, fast search, masked addresses and Send Later. Coming soon to iPhone, iPad and Mac.">
+  <meta property="og:description" content="Offline mail, fast search, masked addresses, tracker blocking and Send Later. Coming soon to iPhone, iPad, Mac and Apple Watch.">
   <meta property="og:image" content="https://apps.sdmail.net/jamie/images/icon.png">
   <link rel="icon" href="jamie/images/icon.png">
   <style>
@@ -179,6 +179,20 @@
     .device.mac img { border-radius: 0; }
     .panel .shot.window { border: 0; box-shadow: none; border-radius: 0; background: none; margin: 0 auto; }
 
+    /* Apple Watch */
+    .wrist { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 48px; align-items: center; }
+    .wrist-lede { margin: 0 0 18px; color: var(--secondary); font-size: 1.08rem; }
+    .wrist ul { margin: 0; padding-left: 20px; color: var(--secondary); }
+    .wrist li + li { margin-top: 8px; }
+    .wrist li strong { color: var(--text); }
+    .wrist-note { margin: 18px 0 0; color: var(--secondary); font-size: 0.9rem; }
+    .watches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 2vw, 22px); }
+    .watches figure { margin: 0; text-align: center; }
+    .watches figcaption { margin-top: 10px; color: var(--secondary); font-size: 0.88rem; }
+    .watch { border-radius: 30%/26%; padding: 5%; background: linear-gradient(160deg, #3a3a42, #0f0f12); box-shadow: var(--shadow); }
+    .watch img { width: 100%; border-radius: 26%/22%; }
+    @media (max-width: 900px) { .wrist { grid-template-columns: 1fr; gap: 28px; } .watches { max-width: 560px; } }
+
     /* Coming soon */
     .soon-pill { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 999px; border: 1px dashed var(--accent); color: var(--accent); font-weight: 600; font-size: 0.85rem; margin-bottom: 16px; }
     .soon-pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--warm); }
@@ -190,7 +204,7 @@
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
-<div class="ribbon">Jamie is coming soon to iPhone, iPad and Mac.</div>
+<div class="ribbon">Jamie is coming soon to iPhone, iPad, Mac and Apple Watch.</div>
 <header class="site-header">
 <div class="wrap">
 <a class="brand" href="#top"><img src="jamie/images/icon.png" width="30" height="30" alt="">Jamie</a>
@@ -212,8 +226,9 @@
 <div class="cta">
 <a class="button primary" href="#features">See the features</a>
 <a class="button secondary" href="#gallery">Take a look</a>
+<a class="button secondary" href="#watch">On Apple Watch</a>
 </div>
-<p class="platforms">Coming soon to iPhone, iPhone Duo, iPad and Mac. You’ll need a Fastmail account.</p>
+<p class="platforms">Coming soon to iPhone, iPhone Duo, iPad, Mac and Apple Watch. You’ll need a Fastmail account.</p>
 <div class="device-switch" role="radiogroup" aria-label="Show screenshots for">
 <button type="button" role="radio" data-device="iphone" aria-checked="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/></svg>iPhone</button>
 <button type="button" role="radio" data-device="duo" aria-checked="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M12 5v14"/></svg>iPhone Duo</button>
@@ -237,14 +252,55 @@
 </div>
 <div class="grid">
 <div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg></div><h3>All your mail, even offline</h3><p>Jamie keeps a copy of your mail on your device, so you can read and search it without a connection. What you change offline is sent when you’re back.</p></div>
-<div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/><path d="M4 4l16 16"/></svg></div><h3>Masked addresses</h3><p>Give each shop or website its own address, and turn off just that one if it’s misused. Works with Fastmail masked email and SimpleLogin, and you can write from them too.</p></div>
+<div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/><path d="M4 4l16 16"/></svg></div><h3>Masked addresses</h3><p>Give each shop or website its own address, and turn off just that one if it’s misused. Works with Fastmail masked email and SimpleLogin, and you can write from them too. Jamie tells you when someone unexpected writes to one.</p></div>
 <div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></div><h3>Search as you type</h3><p>Matches on your device appear at once, and Fastmail finds the rest. Narrow them by sender, mailbox, date, unread, flagged or attachments.</p></div>
 <div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></div><h3>An inbox sorted for you</h3><p>Optionally separate people you know from transactions, updates and promotions. The sorting is done on your device.</p></div>
 <div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></svg></div><h3>Undo Send and Send Later</h3><p>Take a message back in the first few seconds, or choose when it goes. Scheduled mail is sent even if your device is off.</p></div>
 <div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Remind me later</h3><p>Bring a conversation back at a better time, and see which of your questions nobody has answered yet.</p></div>
-<div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg></div><h3>Less unwanted mail</h3><p>Unsubscribe from mailing lists, block senders and mute conversations. Remote images stay off until you ask for them, so senders can’t tell you opened their mail.</p></div>
+<div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg></div><h3>Less unwanted mail</h3><p>Move junk away, block senders and mute conversations. Remote images stay off until you ask for them, so senders can’t tell you opened their mail.</p></div>
 <div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2 6 6 3-6 3-2 6-2-6-6-3 6-3z"/></svg></div><h3>Summaries and suggested replies</h3><p>On devices with Apple Intelligence, summarize a long conversation or get ideas for an answer, without your mail leaving the device.</p></div>
-<div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h3>At home on each device</h3><p>An inbox widget, Siri and Shortcuts actions, and sharing from other apps. On Mac, a menu bar, separate windows and keyboard shortcuts.</p></div>
+<div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h3>At home on each device</h3><p>An inbox widget, Siri and Shortcuts actions, mail in Spotlight, and sharing from other apps. On Mac, a menu bar, separate windows and keyboard shortcuts.</p></div>
+</div>
+</div>
+</section>
+
+<section id="new" style="padding-top: 0">
+<div class="wrap">
+<div class="section-head">
+<h2>Recently added</h2>
+<p>New in the version being tested now.</p>
+</div>
+<div class="grid">
+<div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M12 8v4M12 15.5v.1"/></svg></div><h3>Warnings about fakes</h3><p>See a warning when Fastmail couldn’t confirm the sender, or when a contact’s name arrives from a new address. If a link’s text names one website and it opens another, Jamie tells you first.</p></div>
+<div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c2.5-4 5.5-6 9-6s6.5 2 9 6c-2.5 4-5.5 6-9 6s-6.5-2-9-6z"/><path d="M4 4l16 16"/></svg></div><h3>Tracker blocking</h3><p>Known trackers and hidden images are removed before you read a message, and Jamie shows you whose they were.</p></div>
+<div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="4"/><path d="M3 20c.8-4 3.5-6 7-6 1.5 0 2.8.4 4 1.1M18 14v6M15 17h6"/></svg></div><h3>Hold new senders</h3><p>If you like, mail from someone new waits in its own list, without a notification, until you allow or block them.</p></div>
+<div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.1M4 12h.1M4 18h.1"/></svg></div><h3>Every mailing list in one place</h3><p>See who sends to you most, unsubscribe beside each one, and find out which lists kept writing anyway.</p></div>
+<div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7"/></svg></div><h3>Newsletters and files</h3><p>Read your latest newsletters one after another on a single page, and search every file you’ve been sent by its name or sender.</p></div>
+<div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-5 5 5 5"/><path d="M4 12h9c4 0 7 2 7 6"/></svg></div><h3>Reply Later and templates</h3><p>Save messages to answer, then reply to them one by one. Keep templates for what you write often.</p></div>
+<div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L3 10l7 3 3 7z"/></svg></div><h3>Away message</h3><p>Turn Fastmail’s automatic reply on and off from Jamie, or from a shortcut. Fastmail sends it, so your devices can be off.</p></div>
+<div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5z"/><path d="M9 12h6M9 16h4"/></svg></div><h3>Notes and translation</h3><p>Keep private notes about a conversation or a person. Translate messages in other languages on your device.</p></div>
+<div class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h3>Lock Jamie</h3><p>Ask for Face ID, Touch ID or a passcode to open Jamie. While the lock is on, alerts and widgets leave out what your mail says.</p></div>
+</div>
+</div>
+</section>
+
+<section id="watch" style="padding-top: 0">
+<div class="wrap wrist">
+<div>
+<h2>Your inbox, on your wrist</h2>
+<p class="wrist-lede">Jamie for Apple Watch has its own connection to Fastmail, so it works even when your iPhone isn’t nearby.</p>
+<ul>
+<li><strong>Read</strong> your newest mail as text, and show only what’s unread or from your VIPs.</li>
+<li><strong>Reply</strong> by dictating, typing or choosing a short answer.</li>
+<li><strong>Tidy up</strong> by archiving, flagging or deleting, or swipe to archive or mark as read.</li>
+<li><strong>Glance</strong> at your unread count on a watch face or in the Smart Stack.</li>
+</ul>
+<p class="wrist-note">You set it up from Jamie on your iPhone. Mail sent to a masked address is answered on your iPhone, so your own address stays private.</p>
+</div>
+<div class="watches">
+<figure><div class="watch"><img src="jamie/images/watch/inbox.jpg" width="422" height="514" loading="lazy" alt="Jamie’s inbox on Apple Watch, with unread messages from Ava Chen and Sam Okafor"></div><figcaption>Inbox</figcaption></figure>
+<figure><div class="watch"><img src="jamie/images/watch/message.jpg" width="422" height="514" loading="lazy" alt="A message from Ava Chen about lunch on Thursday, open on Apple Watch"></div><figcaption>Message</figcaption></figure>
+<figure><div class="watch"><img src="jamie/images/watch/reply.jpg" width="422" height="514" loading="lazy" alt="Replying on Apple Watch, with Write Reply and a list of short replies"></div><figcaption>Reply</figcaption></figure>
 </div>
 </div>
 </section>
@@ -275,6 +331,18 @@
 <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span>
 <span><strong>Writing</strong><span class="sub">Formatting, attachments and more</span></span>
 </button>
+<button class="tab" role="tab" id="tab-warning" aria-controls="panel-warning" aria-selected="false" tabindex="-1">
+<span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M12 8v4M12 15.5v.1"/></svg></span>
+<span><strong>Warnings</strong><span class="sub">Mail that may not be what it seems</span></span>
+</button>
+<button class="tab" role="tab" id="tab-trackers" aria-controls="panel-trackers" aria-selected="false" tabindex="-1">
+<span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c2.5-4 5.5-6 9-6s6.5 2 9 6c-2.5 4-5.5 6-9 6s-6.5-2-9-6z"/><path d="M4 4l16 16"/></svg></span>
+<span><strong>Tracker blocking</strong><span class="sub">Read without being watched</span></span>
+</button>
+<button class="tab" role="tab" id="tab-subscriptions" aria-controls="panel-subscriptions" aria-selected="false" tabindex="-1">
+<span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.1M4 12h.1M4 18h.1"/></svg></span>
+<span><strong>Subscriptions</strong><span class="sub">Every mailing list, and a way out</span></span>
+</button>
 </div>
 <div>
 <div class="panel" role="tabpanel" id="panel-mail" aria-labelledby="tab-mail">
@@ -304,6 +372,33 @@
 <li>On Mac, each message you write has its own window.</li>
 </ul>
 </div>
+<div class="panel" role="tabpanel" id="panel-warning" aria-labelledby="tab-warning" hidden>
+<figure><img class="shot" data-shot="warning" src="jamie/images/ipad/warning.jpg" width="1600" height="1200" loading="lazy" alt="A message that claims to be from Ava Chen, with a warning that Fastmail couldn’t confirm the sender."></figure>
+<h3>Know when to be careful</h3>
+<ul>
+<li>Jamie warns you when Fastmail couldn’t confirm who sent a message.</li>
+<li>It also notices a contact or VIP’s name on an address you haven’t seen before.</li>
+<li>If you know why, choose <strong>It’s Them</strong>. No warning doesn’t mean a message is safe.</li>
+</ul>
+</div>
+<div class="panel" role="tabpanel" id="panel-trackers" aria-labelledby="tab-trackers" hidden>
+<figure><img class="shot" data-shot="trackers" src="jamie/images/ipad/trackers.jpg" width="1600" height="1200" loading="lazy" alt="A newsletter with two trackers blocked and its remote images not loaded."></figure>
+<h3>Open mail without telling the sender</h3>
+<ul>
+<li>Trackers stay out, even when you load a message’s other images.</li>
+<li>Remote images wait until you ask for them, or always load from senders you trust.</li>
+<li>Any picture can be used for tracking, so leaving remote images off is the surest protection.</li>
+</ul>
+</div>
+<div class="panel" role="tabpanel" id="panel-subscriptions" aria-labelledby="tab-subscriptions" hidden>
+<figure><img class="shot" data-shot="subscriptions" src="jamie/images/ipad/subscriptions.jpg" width="1600" height="1200" loading="lazy" alt="A list of mailing lists, with how often each one wrote in the last month and an Unsubscribe button."></figure>
+<h3>Leave the lists you’re tired of</h3>
+<ul>
+<li>Lists are in order of how often they wrote in the last month.</li>
+<li>Before you unsubscribe, Jamie tells you how it will ask the sender to stop.</li>
+<li>A list that keeps writing moves to <strong>Still Sending</strong>, where you can block it.</li>
+</ul>
+</div>
 </div>
 </div>
 </div>
@@ -321,6 +416,7 @@
 <ul>
 <li>iPhone or iPad with iOS or iPadOS 26 or later</li>
 <li>Mac with macOS 26 or later</li>
+<li>Apple Watch with watchOS 26 or later, set up from your iPhone</li>
 <li>A Fastmail account</li>
 </ul>
 </div>
@@ -336,7 +432,7 @@
 </div>
 <ul>
 <li>Sign-in details are stored in the Keychain</li>
-<li>Sorting, summaries and suggested replies are worked out on your device</li>
+<li>Sorting, summaries, suggested replies and translations are worked out on your device</li>
 <li>Your contacts and calendar aren’t uploaded by Jamie</li>
 <li><a href="Jamie-Privacy-Page.html" style="color: inherit">Read the privacy policy</a></li>
 </ul>
@@ -351,7 +447,7 @@
 <span><a href="Jamie-Privacy-Page.html">Privacy policy</a> · <a href="mailto:appsupport@app.sdmail.net">Contact</a></span>
 </div>
 </footer>
-<p class="wrap" style="color: var(--secondary); font-size: .8rem; padding-bottom: 32px">Jamie is an independent app and is not affiliated with, sponsored or endorsed by Fastmail, SimpleLogin or Apple. Fastmail and SimpleLogin are trademarks of their respective owners. Apple, the Apple logo, Apple Intelligence, iPhone, iPad, Mac, Keychain and Siri are trademarks of Apple Inc., registered in the U.S. and other countries and regions.</p>
+<p class="wrap" style="color: var(--secondary); font-size: .8rem; padding-bottom: 32px">Jamie is an independent app and is not affiliated with, sponsored or endorsed by Fastmail, SimpleLogin or Apple. Fastmail and SimpleLogin are trademarks of their respective owners. Apple, the Apple logo, Apple Intelligence, Apple Watch, Face ID, iPhone, iPad, Mac, Keychain, Siri, Spotlight and Touch ID are trademarks of Apple Inc., registered in the U.S. and other countries and regions.</p>
 <dialog class="lightbox" aria-label="Screenshot"><button class="close" type="button" aria-label="Close">×</button><img alt=""><p></p></dialog>
 
   <script>
@@ -383,7 +479,10 @@
       hero: { iphone: ['iphone/conversation.jpg', 660, 1434], duo: ['duo/mail.jpg', 1600, 1125], ipad: ['ipad/mail.jpg', 1600, 1200], mac: ['mac/mail.png', 1392, 912] },
       mail: { iphone: ['iphone/inbox.jpg', 660, 1434], duo: ['duo/mail.jpg', 1600, 1125], ipad: ['ipad/mail.jpg', 1600, 1200], mac: ['mac/mail.png', 1392, 912] },
       masked: { iphone: ['iphone/masked.jpg', 660, 1434], duo: ['duo/masked.jpg', 1600, 1125], ipad: ['ipad/masked.jpg', 1600, 1200], mac: ['mac/masked.png', 1392, 912] },
-      compose: { iphone: ['iphone/compose.jpg', 660, 1434], duo: ['duo/compose.jpg', 1600, 1125], ipad: ['ipad/compose.jpg', 1600, 1200], mac: ['mac/compose.png', 792, 732] }
+      compose: { iphone: ['iphone/compose.jpg', 660, 1434], duo: ['duo/compose.jpg', 1600, 1125], ipad: ['ipad/compose.jpg', 1600, 1200], mac: ['mac/compose.png', 792, 732] },
+      warning: { iphone: ['iphone/warning.jpg', 660, 1434], duo: ['duo/warning.jpg', 1600, 1125], ipad: ['ipad/warning.jpg', 1600, 1200], mac: ['mac/warning.png', 1392, 912] },
+      trackers: { iphone: ['iphone/trackers.jpg', 660, 1434], duo: ['duo/trackers.jpg', 1600, 1125], ipad: ['ipad/trackers.jpg', 1600, 1200], mac: ['mac/trackers.png', 1392, 912] },
+      subscriptions: { iphone: ['iphone/subscriptions.jpg', 660, 1434], duo: ['duo/subscriptions.jpg', 1600, 1125], ipad: ['ipad/subscriptions.jpg', 1600, 1200], mac: ['mac/subscriptions.png', 1392, 912] }
     };
     function setDevice(device, animate) {
       document.querySelectorAll('.device-switch [role="radio"]').forEach(b => {

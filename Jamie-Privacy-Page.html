@@ -84,8 +84,8 @@
     </header>
     <main id="content" tabindex="-1">
       <h1>Jamie privacy policy</h1>
-      <p><strong>Updated:</strong> 1 January 2027</p>
-      <p><strong>App:</strong> Jamie for iPhone, iPad and Mac<br>
+      <p><strong>Updated:</strong> 2 January 2027</p>
+      <p><strong>App:</strong> Jamie for iPhone, iPad, Mac and Apple Watch<br>
 <strong>Developer:</strong> Stewart Dunn<br>
 <strong>Privacy contact:</strong> <a href="mailto:appsupport@app.sdmail.net">appsupport@app.sdmail.net</a></p>
       <h2 id="summary">Summary</h2>
@@ -97,6 +97,11 @@
       <h2 id="on-your-device">What’s kept on your device</h2>
       <p>Jamie keeps a copy of your mail on your device, so you can read and search it without a connection. This copy, the images from your messages and any mail waiting to be sent are left out of device backups. Backups may include your settings, lists such as VIPs and blocked senders, and the short summary of your inbox that widgets show. That depends on Apple’s backup settings.</p>
       <p>Inbox widgets and alerts can show who a message is from and what it says, including on your Lock Screen. To leave out what it says from alerts, turn on <strong>Hide Subject and Text</strong> in Jamie’s settings.</p>
+      <p>Recent mail can also be found in Spotlight on your device. To keep it out, turn off <strong>Find Mail in Spotlight</strong> in Jamie’s settings. It’s also kept out while Jamie’s own lock is on. If you lock Jamie with Face ID or Touch ID, your device checks who you are, and Jamie only learns whether it succeeded.</p>
+      <p>Notes you write about conversations and people are kept in Jamie’s settings. They aren’t added to your mail or sent to anyone. If you <a href="#icloud">share settings with iCloud</a>, they’re kept there too.</p>
+      <h2 id="apple-watch">Apple Watch</h2>
+      <p>If you set up Jamie on Apple Watch, you sign in to Fastmail for it on your iPhone, and your iPhone passes that access to the watch. If you use an API token, it passes the token. The watch stores it in its own Keychain and then connects directly to Fastmail. Your iPhone also tells it who your VIPs are.</p>
+      <p>The watch keeps a copy of the newest mail in your inbox. Its watch face display can show how many messages are unread and who the newest is from. To end its access, choose <strong>Sign Out on Apple Watch</strong> in Jamie’s settings on your iPhone. Signing out of Jamie on your iPhone ends it too.</p>
       <h2 id="prompt-alerts">Prompt Alerts</h2>
       <p>iOS and iPadOS decide when a closed app can check for mail, so alerts can be late. If you turn on <strong>Prompt Alerts</strong>, Fastmail tells Jamie’s notification service when something arrives, and the service asks Apple to wake your device. Jamie then asks Fastmail directly what’s new, and shows the alert. It’s off until you turn it on, and isn’t used on a Mac.</p>
       <ul>
@@ -106,7 +111,7 @@
       <li><strong>When it’s deleted:</strong> when you turn off Prompt Alerts or sign out. If your device can’t reach the service then, or you delete Jamie, it goes when Apple reports that the address no longer works, or after about 30 days without use.</li>
       </ul>
       <h2 id="senders">Images, links and mailing lists</h2>
-      <p>Images from the internet can tell a sender that you opened a message. Jamie doesn’t load them until you choose to, or choose to always load them from that sender. When they load, your device gets them straight from the sender’s server, which receives your IP address. Jamie sends no cookies, and doesn’t say which app or device you use.</p>
+      <p>Images from the internet can tell a sender that you opened a message. Jamie doesn’t load them until you choose to, or choose to always load them from that sender. When they load, your device gets them straight from the sender’s server, which receives your IP address. Jamie sends no cookies, and doesn’t say which app or device you use. It leaves out known trackers and hidden images even then, but can’t recognize every one.</p>
       <p>If you choose <strong>Unsubscribe</strong>, Jamie contacts the mailing list in the way its message asks for: directly, by a message you send, or on its web page. Links you open are handled by your browser and the website.</p>
       <h2 id="contacts-calendar">Contacts, calendar and reminders</h2>
       <ul>
@@ -116,11 +121,11 @@
       <li><strong>AgendeX:</strong> if it’s installed and you choose it, Jamie gives it the details of an event you add.</li>
       </ul>
       <h2 id="apple-intelligence">Sorting, summaries and suggestions</h2>
-      <p>Sorting your inbox, summaries, suggested replies and suggested names for masked addresses are all worked out on your device. Summaries and suggested replies use Apple’s on-device model where Apple Intelligence is available. Your mail isn’t sent anywhere for these.</p>
+      <p>Sorting your inbox, summaries, suggested replies and suggested names for masked addresses are all worked out on your device. Summaries and suggested replies use Apple’s on-device model where Apple Intelligence is available. Your mail isn’t sent anywhere for these. Translations are also made on your device, which may download a language from Apple first.</p>
       <h2 id="simplelogin">SimpleLogin</h2>
       <p>Masked addresses from Fastmail are managed through your Fastmail account. If you also add a SimpleLogin API key, it’s stored in the Keychain on your device and sent only to SimpleLogin. Jamie uses it to list, create and change your addresses, along with their notes, and to write from them. SimpleLogin handles these under <a href="https://simplelogin.io/privacy/">its own privacy policy</a>.</p>
       <h2 id="icloud">Sharing settings with iCloud</h2>
-      <p>If you turn on <strong>Share Settings with iCloud</strong>, Jamie keeps some settings in your iCloud account so they match on your devices. These include your VIPs, blocked senders and the senders whose images always load, so they contain email addresses. They also include your mailbox order, and your choices for lists and writing. Your messages and sign-in details aren’t included, and the developer can’t see any of it. Turning this off leaves what’s already shared in iCloud. See <a href="https://www.apple.com/legal/privacy/">Apple’s privacy policy</a>.</p>
+      <p>If you turn on <strong>Share Settings with iCloud</strong>, Jamie keeps some settings in your iCloud account so they match on your devices. These include your VIPs, blocked senders and the senders whose images always load, so they contain email addresses. They also include senders you’ve allowed or confirmed, mailing lists you’ve left, your notes and message templates, your mailbox order, and your choices for lists and writing. Your messages and sign-in details aren’t included, and the developer can’t see any of it. Turning this off leaves what’s already shared in iCloud. See <a href="https://www.apple.com/legal/privacy/">Apple’s privacy policy</a>.</p>
       <h2 id="permissions">Permissions</h2>
       <p>Jamie asks for <strong>notifications</strong>, <strong>contacts</strong>, <strong>calendars</strong> and <strong>reminders</strong> only when you use something that needs them. It uses the <strong>camera</strong> when you take a photo or video, or scan a document, to attach to a message, and the <strong>microphone</strong> to record sound with those videos. You can change these at any time in your device’s settings.</p>
       <h2 id="deleting-your-data">Deleting your data</h2>
